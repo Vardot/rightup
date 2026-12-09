@@ -680,6 +680,8 @@ workflow:
         FEATURES_GLOB: "tests/features/09-drupal-canvas/09-05-*.feature"
       - SUITE: "09-drupal-canvas-d"
         FEATURES_GLOB: "tests/features/09-drupal-canvas/09-06-*.feature"
+      - SUITE: "09-drupal-canvas-e"
+        FEATURES_GLOB: "tests/features/09-drupal-canvas/09-08-*.feature"
       - SUITE: "08-content-homepage-a"
         FEATURES_GLOB: "tests/features/08-content-homepage/08-{01,02}-*.feature"
       - SUITE: "08-content-homepage-b"

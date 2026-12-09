@@ -48,7 +48,7 @@ default:
       label: 'News: Lead story'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 1
       exposed:
         filter-name:
           value: Culture
@@ -64,7 +64,7 @@ default:
       label: 'News: Side stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 2
       exposed:
         filter-name:
           value: Culture
@@ -96,7 +96,7 @@ default:
       label: 'News: More stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Culture
@@ -129,7 +129,7 @@ default:
       label: 'News: Editors'' picks'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Culture
@@ -190,7 +190,7 @@ default:
       label: 'News: Latest stories list'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 10
       exposed: {}
   - parent_uuid: cf7e99af-a6bb-5136-aa6e-21c25cc0b54f
     slot: col_2

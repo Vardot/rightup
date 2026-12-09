@@ -48,7 +48,7 @@ default:
       label: 'News: Lead story'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 1
       exposed:
         filter-name:
           value: Product
@@ -64,7 +64,7 @@ default:
       label: 'News: Side stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 2
       exposed:
         filter-name:
           value: Product
@@ -96,7 +96,7 @@ default:
       label: 'News: More stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Product
@@ -129,7 +129,7 @@ default:
       label: 'News: Editors'' picks'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Product
@@ -190,7 +190,7 @@ default:
       label: 'News: Latest stories list'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 10
       exposed: {}
   - parent_uuid: 1e09f4a9-fcba-52c7-b576-488c8e3be1df
     slot: col_2

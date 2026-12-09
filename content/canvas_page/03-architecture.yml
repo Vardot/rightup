@@ -48,7 +48,7 @@ default:
       label: 'News: Lead story'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 1
       exposed:
         filter-name:
           value: Architecture
@@ -64,7 +64,7 @@ default:
       label: 'News: Side stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 2
       exposed:
         filter-name:
           value: Architecture
@@ -96,7 +96,7 @@ default:
       label: 'News: More stories'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Architecture
@@ -129,7 +129,7 @@ default:
       label: 'News: Editors'' picks'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 3
       exposed:
         filter-name:
           value: Architecture
@@ -190,7 +190,7 @@ default:
       label: 'News: Latest stories list'
       label_display: '0'
       views_label: ''
-      items_per_page: null
+      items_per_page: 10
       exposed: {}
   - parent_uuid: d49f394a-84f4-52b5-bef0-a2574a7a6142
     slot: col_2

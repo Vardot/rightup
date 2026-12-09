@@ -939,6 +939,13 @@ config:
             exposed_block: true
             display_extenders: []
             block_description: Search results
+            # The display sets its own pager, so the block needs no items-per-page
+            # override. With ctools_views that override is a number field whose
+            # empty default is 'none', which made publishing the Canvas Search page
+            # fail with "Items per block must be a number". Varbase Search Base
+            # sets the same, but this recipe replaces the whole display.
+            allow:
+              items_per_page: false
           cache_metadata:
             max-age: -1
             contexts:

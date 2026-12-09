@@ -86,7 +86,7 @@ default:
       label_display: '0'
       label: Podcasts
       views_label: ''
-      items_per_page: null
+      items_per_page: 12
       exposed: {}
   path:
   - alias: /podcasts
