@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-12-09
+### Fixed
+- Publishing the Home page and other pages in Canvas fails with "Items per block must be a number" ([#3639431](https://git.drupalcode.org/project/rightup/-/work_items/3639431)).
+
+### Changed
+- Require Vartheme BS5 Rightup 1.0.14, which requires Drupal Canvas 1.14 or later.
+
 ## [1.0.12] - 2026-11-26
 ### Fixed
 - Install fails on Drupal 11.5: the Navigation Shortcuts Canvas component needs the removed navigation_shortcuts block ([#3639429](https://git.drupalcode.org/project/rightup/-/work_items/3639429)).
