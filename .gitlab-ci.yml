@@ -311,6 +311,17 @@ workflow:
     - rm -rf "$SITE_DIR"
     - composer create-project drupal/cms "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
+    - |
+      php -r '
+        $c = json_decode(file_get_contents("composer.json"));
+        foreach (["post-update-cmd", "post-install-cmd"] as $k) {
+          if (isset($c->scripts->$k)) {
+            $c->scripts->$k = array_values(array_diff((array) $c->scripts->$k, ["@composer drupal:recipe-unpack"]));
+          }
+        }
+        file_put_contents("composer.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+      '
+    - "! grep -q 'drupal:recipe-unpack' composer.json"
     # = Wire the plain Drupal CMS root for a Site recipe, inline (formerly
     #   scripts/drupal-cms-wiring.php, which this recipe no longer ships): dev
     #   stability, the allow-plugins + patches allowlist and
