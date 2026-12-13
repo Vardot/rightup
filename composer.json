@@ -15,7 +15,7 @@
     "drupal/drupal_cms_seo_basic": "^2",
     "drupal/drupal_cms_forms": "^2",
     "drupal/drupal_cms_seo_tools": "^2",
-    "drupal/drupal_cms_accessibility_tools": "~2.2.0",
+    "drupal/drupal_cms_accessibility_tools": "^2",
     "drupal/drupal_cms_ai": "^2",
     "drupal/drupal_cms_google_analytics": "^2",
     "drupal/entityqueue": "^1.7",

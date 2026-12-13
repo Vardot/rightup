@@ -1150,15 +1150,23 @@ config:
       disable: []
     canvas.component.block.user_login_block:
       disable: []
-    canvas.component.block.views_block.a11y_tools_editoria11y_results-block_a11y_alerts:
+    ?canvas.component.block.views_block.a11y_tools_editoria11y_results-block_a11y_alerts:
       disable: []
-    canvas.component.block.views_block.editoria11y_dismissals-recent_dismissals:
+    ?canvas.component.block.views_block.ed11y_action-recent_dismissals:
       disable: []
-    canvas.component.block.views_block.editoria11y_results-block_recent_issues:
+    ?canvas.component.block.views_block.ed11y_result-block_most_issues:
       disable: []
-    canvas.component.block.views_block.editoria11y_results-block_top_issues:
+    ?canvas.component.block.views_block.ed11y_result-block_recent_issues:
       disable: []
-    canvas.component.block.views_block.editoria11y_results-block_top_results:
+    ?canvas.component.block.views_block.ed11y_result-block_top_issues:
+      disable: []
+    ?canvas.component.block.views_block.editoria11y_dismissals-recent_dismissals:
+      disable: []
+    ?canvas.component.block.views_block.editoria11y_results-block_recent_issues:
+      disable: []
+    ?canvas.component.block.views_block.editoria11y_results-block_top_issues:
+      disable: []
+    ?canvas.component.block.views_block.editoria11y_results-block_top_results:
       disable: []
     canvas.component.block.views_block.publishing_content-block_drafts:
       disable: []
