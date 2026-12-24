@@ -2,8 +2,8 @@
 # installs the site, AFTER the AI recipes are applied. The same file in Varbase
 # Project Template, Varbase Starter and The Rightup: copy it unchanged.
 #
-# Set before sourcing it: DRUSH (drush for the site), DR (core's recipe
-# runner), DRUPAL_CMS_AI (the drupal_cms_ai recipe path), AI_RECIPES (the AI
+# Set before sourcing it: DPHP (PHP against the booted site), DR (core's dr
+# CLI), DRUPAL_CMS_AI (the drupal_cms_ai recipe path), AI_RECIPES (the AI
 # recipe paths to apply again once amazee.ai answers) and SETTINGS_PHP.
 #
 # Varbase AI Base applies Drupal CMS AI, which sets up an amazee.ai trial.
@@ -17,7 +17,7 @@
 # Exports AI_PROVIDER: amazeeio or echoai.
 
 ai_default() {
-  $DRUSH php:eval "echo \Drupal::config('ai.settings')->get('default_providers.$1.provider_id');"
+  $DPHP "echo \Drupal::config('ai.settings')->get('default_providers.$1.provider_id');"
 }
 
 ai_ready() {
@@ -29,11 +29,11 @@ ai_ready() {
 for try in 2 3; do
   if ai_ready; then break; fi
   sleep 30
-  $DRUSH cache:rebuild
+  $DR cache:rebuild
   $DR recipe "$DRUPAL_CMS_AI" || true
-  $DRUSH cache:rebuild
+  $DR cache:rebuild
   if ai_ready; then
-    for r in $AI_RECIPES; do $DR recipe "$r" || true; $DRUSH cache:rebuild; done
+    for r in $AI_RECIPES; do $DR recipe:apply "$r" || true; $DR cache:rebuild; done
   fi
 done
 
@@ -44,12 +44,12 @@ if ! ai_ready; then
   # Echo lives in the AI module's tests folder.
   chmod u+w "$(dirname "$SETTINGS_PHP")" "$SETTINGS_PHP"
   echo "\$settings['extension_discovery_scan_tests'] = TRUE;" >> "$SETTINGS_PHP"
-  $DRUSH cache:rebuild
-  $DRUSH pm:enable ai_test -y
+  $DR cache:rebuild
+  $DR ex:install ai_test -y
   # The operations amazee.ai sets up. Not moderation: Echo flags everything.
   # With no key, amazee.ai is not usable, so no page asks it for models.
-  $DRUSH php:eval '$c = \Drupal::configFactory()->getEditable("ai.settings"); foreach (["chat", "chat_with_tools", "chat_with_structured_response", "chat_with_complex_json", "chat_with_image_vision", "translate_text", "embeddings", "text_to_image"] as $op) { $c->set("default_providers.$op", ["provider_id" => "echoai", "model_id" => "gpt-test"]); } $c->save(); $a = \Drupal::configFactory()->getEditable("ai_provider_amazeeio.settings"); if (!$a->isNew()) { $a->set("api_key", "")->save(); }'
-  $DRUSH cache:rebuild
+  $DPHP '$c = \Drupal::configFactory()->getEditable("ai.settings"); foreach (["chat", "chat_with_tools", "chat_with_structured_response", "chat_with_complex_json", "chat_with_image_vision", "translate_text", "embeddings", "text_to_image"] as $op) { $c->set("default_providers.$op", ["provider_id" => "echoai", "model_id" => "gpt-test"]); } $c->save(); $a = \Drupal::configFactory()->getEditable("ai_provider_amazeeio.settings"); if (!$a->isNew()) { $a->set("api_key", "")->save(); }'
+  $DR cache:rebuild
   if [ "$(ai_default chat)" != "echoai" ]; then echo "Could not set up the Echo test provider."; return 1; fi
 fi
 AI_PROVIDER=$(ai_default chat)

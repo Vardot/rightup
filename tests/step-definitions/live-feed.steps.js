@@ -122,9 +122,9 @@ async function openQueueForm(world) {
 /**
  * Click a control inside the subqueue form.
  *
- * Gin's sticky top bar and sticky form actions float over the page, so a plain
- * click on a control scrolled to the edge of the viewport is intercepted by
- * them. Centring the control first puts it clear of both bars.
+ * The admin Navigation's sticky top bar floats over the page, so a plain click
+ * on a control scrolled to the edge of the viewport is intercepted by it.
+ * Centring the control first puts it clear of the bar.
  */
 async function clickInForm(world, locator) {
   await locator.evaluate((el) => el.scrollIntoView({ block: 'center' }));
@@ -132,14 +132,14 @@ async function clickInForm(world, locator) {
 }
 
 /**
- * Submit the form on screen, the way Gin presents it.
+ * Submit the form on screen, the way Default Admin presents it.
  *
- * Gin lifts the form actions into a sticky bar and leaves the original Save
- * button in the page, under that bar — so clicking the original is a click on
- * the bar. Click Gin's own button when it is there.
+ * Default Admin lifts the form actions into a sticky bar and leaves the
+ * original Save button in the page, hidden. Click the sticky button when it is
+ * there.
  */
 async function submitForm(world) {
-  const sticky = world.page.locator(sel('gin-sticky-edit-submit'));
+  const sticky = world.page.locator(sel('sticky-edit-submit'));
   const target = (await sticky.count()) > 0 ? sticky : world.page.locator(sel('edit-submit'));
   await clickInForm(world, target.first());
 }

@@ -578,7 +578,7 @@ const onNodeForm = (url) => /\/node\/(add\/[^/?]+|\d+\/edit)/.test(url);
  * Example #5: Given I save the content
  */
 async function submitNodeForm(page) {
-  // Gin's sticky top bar covers the form's own Save button, so click it in-page.
+  // The admin sticky top bar can cover the form's own Save button, so click it in-page.
   const button = page.locator('form.node-form #edit-submit').first();
   // The browser itself refuses a form with an empty required field: no request.
   if (!(await button.evaluate((el) => el.form.checkValidity()))) {
@@ -920,7 +920,8 @@ After(async function () {
       await page.goto(`${this.launchUrl}/node/${nid}/delete`, { waitUntil: 'domcontentloaded' });
       const confirm = page.locator('form[id$="-delete-form"] #edit-submit');
       if (await confirm.count()) {
-        await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), confirm.click()]);
+        // Default Admin moves the form actions to its sticky bar: click the form's own button in-page.
+        await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), confirm.first().evaluate((el) => el.click())]);
       }
     }
   } finally {

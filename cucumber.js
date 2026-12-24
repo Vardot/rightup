@@ -90,7 +90,7 @@ module.exports = {
         // Per-navigation settle budget. varbase-e2e's `I go to` waits up to this
         // long for the page to reach a quiet edge (DOM ready + network idle),
         // returning as soon as it settles. The full Varbase install is heavy
-        // (Gin admin + AI widgets); 8s gives slow admin pages time to render
+        // (admin theme + AI widgets); 8s gives slow admin pages time to render
         // before the next step's fixed 5s `should see` assertion runs.
         page: 8000,
         before_scenario: 0,

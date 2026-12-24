@@ -37,7 +37,7 @@ config:
     # the templates and the header region below pin. Keep the English version
     # beside it as an older version. Only blocks whose label is translated.
     canvas.component.block.system_branding_block:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.7d528e00f56b3abf:
           settings:
             default_settings:
@@ -51,7 +51,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.system_breadcrumb_block:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.0d7e961dd03aa710:
           settings:
             default_settings:
@@ -62,7 +62,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.webform_block:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.b5dca6ca0519bf1b:
           settings:
             default_settings:
@@ -77,7 +77,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.news-latest:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.6815ab2dcfe29656:
           settings:
             default_settings:
@@ -91,7 +91,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.podcast_episodes-by_podcast:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.5896723e32df506f:
           settings:
             default_settings:
@@ -105,7 +105,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.podcast_episodes-count_by_podcast:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.573b7f68699a04e1:
           settings:
             default_settings:
@@ -119,7 +119,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.podcasts-more:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.fa919fed33225238:
           settings:
             default_settings:
@@ -133,7 +133,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.content_template.node.podcast.full:
-      simpleConfigUpdate:
+      setProperties:
         component_tree:
           6380a2e0-8e65-4364-a476-48f9fdf894be:
             uuid: 6380a2e0-8e65-4364-a476-48f9fdf894be
@@ -276,7 +276,7 @@ config:
               items_per_page: null
               exposed: {}
     canvas.content_template.node.podcast_episode.full:
-      simpleConfigUpdate:
+      setProperties:
         component_tree:
           69de13ac-39e5-565e-b5c8-606e1516d5e3:
             uuid: 69de13ac-39e5-565e-b5c8-606e1516d5e3
@@ -610,14 +610,14 @@ config:
         default: vartheme_bs5_rightup
     # An article shows its image's title as the caption, so editors need the field.
     field.field.media.image.field_media_image:
-      simpleConfigUpdate:
+      setProperties:
         settings.title_field: true
     # The contact form lives in a Canvas page. There its Ajax submit gets the
     # whole page back and shows "Oops, something went wrong", and a redirect
     # confirmation throws inside the component and renders as an error. Submit
     # normally and confirm inline, in place of the form.
     webform.webform.business_contact:
-      simpleConfigUpdate:
+      setProperties:
         settings.ajax: false
         settings.confirmation_type: inline
         settings.confirmation_message: 'Thank you for contacting us. We will get back to you soon.'
@@ -625,7 +625,7 @@ config:
     # carries the header design's wording instead of the Drupal CMS Search
     # default. Set here rather than by patching that third-party recipe.
     views.view.search:
-      simpleConfigUpdate:
+      setProperties:
         # The search results page is a Drupal Canvas page (see
         # content/canvas_page), so this view supplies blocks rather than a page:
         #  - header_search  the keyword box the site header places. It overrides
@@ -1017,7 +1017,7 @@ config:
             - config:search_api.index.content
             - search_api_list:content
     search_api.index.content:
-      simpleConfigUpdate:
+      setProperties:
         # Index on cron, not on save. The install imports this recipe's content
         # before the active theme has been rebuilt, so indexing it inline renders
         # every node under the theme the request started with.
@@ -1074,9 +1074,11 @@ config:
           drupalorg_jsonapi: []
           varbase_recipes: []
         default_source: recommended
-    # The admin base recipe points Gin and Navigation at Varbase profile and
+    # The admin base recipe points Default Admin and Navigation at Varbase profile and
     # starter-theme images, which do not exist on a Drupal CMS site and 404.
-    gin.settings:
+    # Brand core's Default Admin, the administration theme on Drupal 12, and
+    # the Gin Login page. Varbase Admin Base installs both.
+    default_admin.settings:
       simpleConfigUpdate:
         favicon.path: themes/contrib/vartheme_bs5_rightup/favicon.ico
         favicon.mimetype: image/vnd.microsoft.icon
@@ -1183,7 +1185,7 @@ config:
     views.view.news:
       setViewsComponentStyleTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         # The listing's filters sit on one row, the way Educare and Horizon Aid
         # lay theirs out. Better Exposed Filters draws each control inline; the
         # bar itself is styled by the theme through `.vb-filter-bar`.
@@ -1219,7 +1221,7 @@ config:
     views.view.podcasts:
       setViewsComponentStyleTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         display.default.display_options.style.options.component_id: vartheme_bs5_rightup:views-view-grid
         display.default.display_options.style.options.prop_mappings.grid_utility_classes: g-6
     # The share row follows the design: Facebook, X, Instagram, copy link.
@@ -1235,7 +1237,7 @@ config:
     views.view.podcast_episodes:
       setViewsComponentStyleTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         display.all.display_options.style.options.component_id: vartheme_bs5_rightup:grid
         display.latest.display_options.style.options.component_id: vartheme_bs5_rightup:views-view-grid
         display.featured.display_options.style.options.component_id: vartheme_bs5_rightup:views-view-grid
@@ -1262,7 +1264,7 @@ config:
     # and share sit beside the picture, the story runs next to an editor's picks
     # rail, and the subscribe band and latest stories close the page.
     canvas.content_template.node.news.full:
-      simpleConfigUpdate:
+      setProperties:
         component_tree:
           974e483a-6f58-53c6-b7c2-fbf7d819e4c7:
             uuid: 974e483a-6f58-53c6-b7c2-fbf7d819e4c7
@@ -1603,7 +1605,7 @@ config:
     canvas.content_template.node.news.impressed_card_medium:
       repointComponentTreeToTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         # Listing cards sit straight under the page h1.
         component_tree.10923ba4-b5af-4fa1-918e-143feb8ca8c4.inputs.level: 2
     canvas.content_template.node.news.impressed_card_small:
@@ -2045,7 +2047,7 @@ config:
     # site already ships, so they sit beside the picture rather than replacing
     # the upstream displays.
     core.entity_form_display.user.user.default:
-      simpleConfigUpdate:
+      setProperties:
         content.field_author_role:
           type: string_textfield
           weight: 1
@@ -2063,7 +2065,7 @@ config:
             placeholder: ''
           third_party_settings: {  }
     core.entity_view_display.user.user.default:
-      simpleConfigUpdate:
+      setProperties:
         content.field_author_role:
           type: string
           label: hidden
@@ -2270,7 +2272,7 @@ config:
         source_local_id: views_exposed_filter_block:search-header_search
       # Canvas may have made it already when header_search appeared, labelled
       # in the install language: keep the English version, as at the top.
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.7bcf8ab13aa5d5d0:
           settings:
             default_settings:
@@ -2542,7 +2544,7 @@ config:
     # black-bordered input joined to a black button. Varbase Webform Base ships
     # it as a pill; The Rightup replaces the element attributes.
     webform.webform.newsletter_subscribe:
-      simpleConfigUpdate:
+      setProperties:
         elements: |
           subscribe:
             '#type': container

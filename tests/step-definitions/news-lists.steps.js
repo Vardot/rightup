@@ -76,7 +76,7 @@ async function openQueue(world, id) {
   });
 }
 
-/** Click a form control clear of Gin's sticky bars. */
+/** Click a form control clear of the admin Navigation's sticky top bar. */
 async function click(world, locator) {
   await locator.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await locator.click({ timeout: 15000 });
@@ -102,7 +102,7 @@ async function fillQueue(world, id, titles) {
     await suggestion.click();
     await click(world, world.page.locator(sel('edit-items-add-more-submit')));
   }
-  const sticky = world.page.locator(sel('gin-sticky-edit-submit'));
+  const sticky = world.page.locator(sel('sticky-edit-submit'));
   await click(world, ((await sticky.count()) > 0 ? sticky : world.page.locator(sel('edit-submit'))).first());
 }
 

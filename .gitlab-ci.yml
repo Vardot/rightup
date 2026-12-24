@@ -5,11 +5,12 @@
 # validate - lint YAML, spell-check + ESLint the suite, and a Cucumber dry-run
 #            that proves every step phrasing in the Varbase functional testing
 #            suite resolves (all reproducible offline in gitlab-ci-local).
-# pre-test - 🧩 Drupal CMS - The Rightup: build a plain
-#            drupal/cms host project, wire it for a Site recipe, require the
-#            checked-out copy of The Rightup, install it through the Drupal
-#            CMS installer, prepare it for deterministic testing, then DUMP the
-#            DB (gzip). The built site (cmssite/), the varbase-e2e node_modules
+# pre-test - 🧩 Drupal CMS - The Rightup: build a plain Drupal 12
+#            host project (drupal/recommended-project:^12; drupal/cms has no
+#            Drupal 12 release yet), wire it for a Site recipe, require the
+#            checked-out copy of The Rightup, install it with core's dr on
+#            SQLite (Drupal 12 has no Drush), prepare it for deterministic
+#            testing, then keep the DB (gzip). The built site (cmssite/), the varbase-e2e node_modules
 #            and the Playwright browser are cached so the test jobs reuse them
 #            instead of rebuilding per job.
 #
@@ -21,6 +22,11 @@
 #            through the browser. No composer create-project / require /
 #            site:install / npm install per job.
 # report   - merge every bucket's cucumber JSON into one HTML + PDF report.
+#
+# The host is CI only: Drupal Lenient admits the packages that do not declare
+# Drupal 12 yet (the varbase_project 11.1.x allowed-list) and
+# vardot/varbase-patches 11.1.x-dev carries their fixes. The install and
+# functional jobs must pass: a skipped suite must never report green.
 #
 # = Automated Functional Acceptance Testing (varbase-e2e) =
 ################################################################################
@@ -39,9 +45,12 @@ variables:
   DRUPAL_ADMIN_USERNAME: "webmaster"
   DRUPAL_ADMIN_PASSWORD: "dD.123123ddd"
   # Host site is built under cmssite/ (this repo is a recipe, not a docroot).
+  # Drupal 12 has no Drush: $DR is core's dr, and $DPHP runs PHP against the
+  # booted site through scripts/ci/drupal-php.php.
   SITE_DIR: "$CI_PROJECT_DIR/cmssite"
   WEB_ROOT: "$CI_PROJECT_DIR/cmssite/web"
-  DB_URL: "mysql://drupal:drupal@database/drupal"
+  DR: "php $CI_PROJECT_DIR/cmssite/vendor/bin/dr"
+  DPHP: "php $CI_PROJECT_DIR/scripts/ci/drupal-php.php $CI_PROJECT_DIR/cmssite/web"
   LAUNCH_URL: "http://127.0.0.1:8888"
   FORCE_COLOR: "1"
   VARBASE_E2E_REPORT_DISABLE: "1"
@@ -111,15 +120,15 @@ workflow:
 # = Reusable before_script fragments =
 .fragments:
   # The Playwright image is Ubuntu noble (PHP 8.3 default); add ondrej/php for
-  # PHP 8.5, then PHP + Composer + ImageMagick/WebP + a MySQL client. Needed by
-  # the Install job (build + drush) and by every test job (drush restore/serve).
+  # PHP 8.5, then PHP + Composer + ImageMagick/WebP + a SQLite driver. Needed by
+  # the Install job (build + dr) and by every test job (restore + dr server).
   host_php_setup:
     - export DEBIAN_FRONTEND=noninteractive
     - apt-get update -y
     - apt-get install -y --no-install-recommends software-properties-common ca-certificates curl gnupg lsb-release
     - add-apt-repository -y ppa:ondrej/php
     - apt-get update -y
-    - apt-get install -y --no-install-recommends php8.5-cli php8.5-mysql php8.5-gd php8.5-curl php8.5-xml php8.5-mbstring php8.5-zip php8.5-intl unzip git default-mysql-client webp imagemagick libmagickcore-6.q16-6-extra
+    - apt-get install -y --no-install-recommends php8.5-cli php8.5-sqlite3 php8.5-mysql php8.5-gd php8.5-curl php8.5-xml php8.5-mbstring php8.5-zip php8.5-intl unzip git webp imagemagick libmagickcore-6.q16-6-extra
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
     - corepack enable || true
     - composer --version && php --version
@@ -133,10 +142,10 @@ workflow:
   # only version of this package Composer can see is the one the path repo
   # advertises, and by default that is whatever `version` composer.json carries.
   #
-  # A release MR must set `"version": "1.0.0-rc1"` in composer.json. Left alone,
-  # the path repo would then advertise 1.0.0-rc1 as the ONLY available version,
-  # while the host project's graph (vardot/varbase 11.0.x-dev) requires
-  # drupal/rightup 1.0.x-dev — unsatisfiable, and every release would go
+  # A release MR must set `"version": "2.0.0-rc1"` in composer.json. Left alone,
+  # the path repo would then advertise 2.0.0-rc1 as the ONLY available version,
+  # while the host project's graph (vardot/varbase 11.1.x-dev) requires
+  # drupal/rightup 2.0.x-dev — unsatisfiable, and every release would go
   # red on its own version bump.
   #
   # Override the advertised version instead of removing the `version` key: the
@@ -267,11 +276,10 @@ workflow:
     - VARBASE_E2E_REPORT_DISABLE=1 ./node_modules/.bin/cucumber-js --config cucumber.js --dry-run
 
 # = pre-test = the ONLY pre-test job, and the only base this recipe is tested on.
-# Build a plain drupal/cms codebase, wire it inline (dev stability, allow-plugins
+# Build a plain Drupal 12 codebase, wire it inline (dev stability, allow-plugins
 # and the patches allowlist), require this recipe from the branch checkout and
-# install the site template through the Drupal CMS installer. The Rightup is
-# a Drupal CMS site template, so Drupal CMS is the base it has to work on; the
-# former varbase_project lane was removed. This job also guards the
+# install the site template with core's dr. drupal/cms has no Drupal 12 release
+# yet; the former varbase_project lane was removed. This job also guards the
 # vardot/varbase-patches wiring against drifting out of use.
 "🧩 Drupal CMS - The Rightup":
   stage: pre-test
@@ -293,14 +301,6 @@ workflow:
       - runner_system_failure
       - stuck_or_timeout_failure
   cache: *varbase_cache
-  services:
-    - name: mariadb:10.11
-      alias: database
-      variables:
-        MARIADB_DATABASE: drupal
-        MARIADB_USER: drupal
-        MARIADB_PASSWORD: drupal
-        MARIADB_ROOT_PASSWORD: root
   before_script:
     - !reference [.fragments, host_php_setup]
     - !reference [.fragments, recipe_dev_version]
@@ -309,19 +309,8 @@ workflow:
     # composer create-project refuses a non-empty target, so start clean on every
     # run (idempotent across retries), mirroring the Varbase Install job.
     - rm -rf "$SITE_DIR"
-    - composer create-project drupal/cms "$SITE_DIR" --no-interaction --no-install --no-scripts
+    - composer create-project drupal/recommended-project:^12 "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
-    - |
-      php -r '
-        $c = json_decode(file_get_contents("composer.json"));
-        foreach (["post-update-cmd", "post-install-cmd"] as $k) {
-          if (isset($c->scripts->$k)) {
-            $c->scripts->$k = array_values(array_diff((array) $c->scripts->$k, ["@composer drupal:recipe-unpack"]));
-          }
-        }
-        file_put_contents("composer.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
-      '
-    - "! grep -q 'drupal:recipe-unpack' composer.json"
     # = Wire the plain Drupal CMS root for a Site recipe, inline (formerly
     #   scripts/drupal-cms-wiring.php, which this recipe no longer ships): dev
     #   stability, the allow-plugins + patches allowlist and
@@ -332,13 +321,24 @@ workflow:
     - composer config allow-plugins.cweagans/composer-patches true
     - composer config allow-plugins.vardot/varbase-patches true
     - composer config allow-plugins.oomphinc/composer-installers-extender true
+    # CI only: contrib without a Drupal 12 release yet (the drupal_cms_* recipes
+    # and others) resolves through Drupal Lenient, with the allowed-list of the
+    # Drupal 12 varbase_project branch (11.1.x). The plugin is loaded globally
+    # before the first resolve and required in the project so Drupal lets those
+    # extensions install.
+    - composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0
+    - composer config allow-plugins.mglaman/composer-drupal-lenient true
+    - composer require mglaman/composer-drupal-lenient:^2.0 --no-update
+    - curl -fsSL "https://git.drupalcode.org/project/varbase_project/-/raw/11.1.x/composer.json" -o /tmp/varbase_project.composer.json
+    - |
+      composer config --json extra.drupal-lenient.allowed-list "$(php -r 'echo json_encode(json_decode(file_get_contents("/tmp/varbase_project.composer.json"), TRUE)["extra"]["drupal-lenient"]["allowed-list"]);')"
     - composer config --json extra.enable-patching true
     - composer config --json extra.composer-exit-on-patch-failure true
     - composer config --json extra.composer-patches.allowed-dependency-patches '["vardot/varbase-patches","vardot/drupal-core-patches"]'
     - composer config --json extra.drupal-recipe-unpack.on-require false
-    - composer require vardot/varbase-patches:~11.0.0 --no-update
-    # Byte needs an untagged drupal_cms_helper, which pulls its dev branch.
-    - composer remove drupal/byte --no-update
+    # The Drupal 12 line of the curated Varbase patches.
+    - composer require vardot/varbase-patches:11.1.x-dev --no-update
     # = Point at the checked-out recipe and require it. --with-all-dependencies is
     #   required: a partial update keeps the locked symfony/css-selector, which
     #   drupal/storybook (via varbase_dev_base) conflicts with.
@@ -351,6 +351,13 @@ workflow:
     - composer config repositories.rightup
         '{"type":"path","url":"'"$CI_PROJECT_DIR"'","options":{"symlink":false,"versions":{"drupal/rightup":"'"$RECIPE_DEV_VERSION"'"}}}'
         --json
+    # Until its 2.0.x-dev release node exists, read the theme from git.
+    - composer config repositories.vartheme_bs5_rightup vcs https://git.drupalcode.org/project/vartheme_bs5_rightup.git
+    # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which does
+    # not install on Drupal 12; resolve it from upstream MR !26 (#3574343) until
+    # that is merged and released.
+    - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
+    - composer require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
     - composer require drupal/rightup:@dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # The Rightup recipe deliberately does not compose the API / Auth /
     # i18n / AI stacks, and no longer requires those recipe packages. Pull them
@@ -367,9 +374,11 @@ workflow:
     # 14-07-ai-guardrails.feature assert the Context Control Center and the
     # global AI guardrails, and those scenarios fail on a Drupal CMS host that
     # has not had these two applied.
+    # Pinned to the Drupal 12 dev line: with prefer-stable, an open constraint
+    # resolves the 1.0.x releases, which also allow Drupal 12 in composer.json.
     - composer require
-        drupal/varbase_ai_base drupal/varbase_ai_context drupal/varbase_ai_safety
-        drupal/varbase_api_base drupal/varbase_auth_base drupal/varbase_i18n_base
+        drupal/varbase_ai_base:1.1.x-dev drupal/varbase_ai_context:1.1.x-dev drupal/varbase_ai_safety:1.1.x-dev
+        drupal/varbase_api_base:1.1.x-dev drupal/varbase_auth_base:1.1.x-dev drupal/varbase_i18n_base:1.1.x-dev
         --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # = Assert the wiring took effect, so a silent no-op cannot pass =
     - test -d recipes/rightup || (echo "❌ recipes/rightup missing" && exit 1)
@@ -449,18 +458,21 @@ workflow:
     # = Install the site template from the recipe =
     - mkdir -p web/sites/default/files
     - chmod 777 web/sites/default web/sites/default/files
-    - ./vendor/bin/drush site:install recipes/rightup
-      --db-url=$DB_URL
-      --account-name=$DRUPAL_ADMIN_USERNAME --account-pass=$DRUPAL_ADMIN_PASSWORD
-      --account-mail=webmaster@vardot.com --site-name="The Rightup on Drupal CMS" --locale=en -y
+    # dr builds its request from the globals: without a host, the file URLs of
+    # the default content come out as "http://:/..." and fail validation
+    # ("Invalid URL format"). Drush set the host to "default".
+    - export HTTP_HOST=default
+    - $DR install "$SITE_DIR/recipes/rightup" --password="$DRUPAL_ADMIN_PASSWORD" --site-name="The Rightup on Drupal 12" --langcode=en
+    # dr install always names user 1 "admin"; the suite logs in as $DRUPAL_ADMIN_USERNAME.
+    - $DPHP '\Drupal\user\Entity\User::load(1)->setUsername(getenv("DRUPAL_ADMIN_USERNAME"))->setEmail("webmaster@vardot.com")->save();'
     # = Prove the template is applied, not merely that the install exited 0 =
-    - ./vendor/bin/drush status --fields=drupal-version,theme,db-status
+    - $DR system:status
     - |
-      THEME=$(./vendor/bin/drush config:get system.theme default --format=string)
+      THEME=$($DPHP 'print \Drupal::config("system.theme")->get("default");')
       echo "default theme: $THEME"
       test "$THEME" = "vartheme_bs5_rightup" || (echo "❌ vartheme_bs5_rightup is not the default theme" && exit 1)
     - |
-      PAGES=$(./vendor/bin/drush php:eval 'print \Drupal::entityQuery("canvas_page")->accessCheck(FALSE)->count()->execute();')
+      PAGES=$($DPHP 'print \Drupal::entityQuery("canvas_page")->accessCheck(FALSE)->count()->execute();')
       echo "canvas pages: ${PAGES:-0}"
       test "${PAGES:-0}" -ge 5 || (echo "❌ site template content missing: ${PAGES:-0} canvas pages" && exit 1)
     # = Apply the base recipes the copied suites exercise ====================
@@ -472,10 +484,8 @@ workflow:
     # so a recipe sees what the previous one enabled.
     #
     # `dr` is core's own CLI (drupal/core declares bin: scripts/dr), so
-    # vendor/bin/dr exists on a drupal/cms root and resolves the site from the
-    # PROJECT root, not the docroot. `recipe` is a registered alias of
-    # `recipe:apply` on Drupal 11.4. Drush 13.x has no `recipe` command of its
-    # own, which is why the applies go through `dr`.
+    # vendor/bin/dr exists on the Drupal 12 root and resolves the site from
+    # the PROJECT root, not the docroot.
     #
     # A missing install path is FATAL, not a skip: each of these packages is
     # required a few lines above, so an unresolvable path means the require did
@@ -498,8 +508,8 @@ workflow:
           exit 1
         fi
         echo "Applying recipe $R from $RP"
-        ./vendor/bin/drush cache:rebuild
-        if ./vendor/bin/dr recipe "$RP"; then
+        $DR cache:rebuild
+        if $DR recipe:apply "$RP"; then
           echo "✅ applied $R"
         else
           echo "⚠️  $R did not apply cleanly (exit $?) — continuing; see the summary below." >&2
@@ -511,14 +521,14 @@ workflow:
       else
         echo "✅ every base recipe applied cleanly"
       fi
-    - ./vendor/bin/drush cache:rebuild
+    - $DR cache:rebuild
     # The AI safety/taxonomy sub-recipes abort on config actions that need a live
     # AI provider (unavailable in CI), so enable their modules explicitly.
-    - ./vendor/bin/drush pm:enable ai_logging ai_observability ai_automators -y || true
+    - $DR ex:install ai_logging,ai_observability,ai_automators -y || true
     # amazee.ai through Drupal CMS AI, or the Echo test provider when amazee.ai
     # cannot be reached (see tests/README.md, "AI provider").
     - |
-      export DRUSH=./vendor/bin/drush DR=./vendor/bin/dr SETTINGS_PHP="$WEB_ROOT/sites/default/settings.php"
+      export SETTINGS_PHP="$WEB_ROOT/sites/default/settings.php"
       export DRUPAL_CMS_AI="$(composer info drupal/drupal_cms_ai --path | awk '{print $2}')"
       export AI_RECIPES="$(for R in varbase_ai_base varbase_ai_context varbase_ai_safety; do composer info "drupal/$R" --path | awk '{print $2}'; done | tr '\n' ' ')"
     - . "$CI_PROJECT_DIR/tests/scripts/ai-provider.sh"
@@ -527,22 +537,22 @@ workflow:
     # firewalled runner and times out the text-format page. Carried over from the
     # removed varbase lane — the AI stack is applied on this host too, so the
     # hang applies here unchanged.
-    - ./vendor/bin/drush php:eval 'foreach(\Drupal::entityTypeManager()->getStorage("editor")->loadMultiple() as $e){$s=$e->getSettings();$c=false;if(!empty($s["toolbar"]["items"])&&is_array($s["toolbar"]["items"])){$n=array_values(array_filter($s["toolbar"]["items"],function($i){return stripos((string)$i,"ai_ckeditor")===false&&stripos((string)$i,"aickeditor")===false;}));if($n!==$s["toolbar"]["items"]){$s["toolbar"]["items"]=$n;$c=true;}}if(!empty($s["plugins"])&&is_array($s["plugins"])){foreach(array_keys($s["plugins"]) as $k){if(stripos($k,"ai_ckeditor")!==false){unset($s["plugins"][$k]);$c=true;}}}if($c){$e->setSettings($s);$e->save();}}' || true
-    - ./vendor/bin/drush cache:rebuild
+    - $DPHP 'foreach(\Drupal::entityTypeManager()->getStorage("editor")->loadMultiple() as $e){$s=$e->getSettings();$c=false;if(!empty($s["toolbar"]["items"])&&is_array($s["toolbar"]["items"])){$n=array_values(array_filter($s["toolbar"]["items"],function($i){return stripos((string)$i,"ai_ckeditor")===false&&stripos((string)$i,"aickeditor")===false;}));if($n!==$s["toolbar"]["items"]){$s["toolbar"]["items"]=$n;$c=true;}}if(!empty($s["plugins"])&&is_array($s["plugins"])){foreach(array_keys($s["plugins"]) as $k){if(stripos($k,"ai_ckeditor")!==false){unset($s["plugins"][$k]);$c=true;}}}if($c){$e->setSettings($s);$e->save();}}' || true
+    - $DR cache:rebuild
     # Fill the search index for the search page scenarios; cron never runs here.
-    - ./vendor/bin/drush search-api:index
+    - $DPHP 'foreach (\Drupal\search_api\Entity\Index::loadMultiple() as $i) { if ($i->status()) { $i->indexItems(); } }'
     # = Prepare for deterministic testing =
-    - ./vendor/bin/drush pm:uninstall antibot -y || true
+    - $DPHP '\Drupal::service("module_installer")->uninstall(["antibot"]);' || true
     # Neutralize Honeypot (added by drupal_cms_anti_spam): its time-restriction
     # rejects a form submitted faster than N seconds ("There was a problem with
     # your form submission. Please wait N seconds and try again."), which the
     # deterministic tests trip on. Mirror varbase_project's CI, which neutralizes
     # antibot/honeypot/flood. Uninstall it, or fall back to disabling the timer.
-    - ./vendor/bin/drush pm:uninstall honeypot -y || ./vendor/bin/drush config:set honeypot.settings time_limit 0 -y || true
-    - ./vendor/bin/drush config:set user.flood ip_limit 1000000 -y
-    - ./vendor/bin/drush config:set user.flood user_limit 1000000 -y
-    - ./vendor/bin/drush config:set system.logging error_level all -y
-    - ./vendor/bin/drush cache:rebuild
+    - $DPHP '\Drupal::service("module_installer")->uninstall(["honeypot"]);' || $DPHP '\Drupal::configFactory()->getEditable("honeypot.settings")->set("time_limit", 0)->save();' || true
+    - $DPHP '\Drupal::configFactory()->getEditable("user.flood")->set("ip_limit", 1000000)->save();'
+    - $DPHP '\Drupal::configFactory()->getEditable("user.flood")->set("user_limit", 1000000)->save();'
+    - $DPHP '\Drupal::configFactory()->getEditable("system.logging")->set("error_level", "all")->save();'
+    - $DR cache:rebuild
     # = Seed the per-role testing users the permission/role features log in as.
     #   varbase-e2e's "I am a logged in user with the ..." step only submits the
     #   login form; it does not create the user. Without these, every role-scoped
@@ -550,9 +560,12 @@ workflow:
     #   this mirrors scripts/add-testing-users.sh (adapted to the CI web/ layout).
     - |
       seed_user () {
-        ./vendor/bin/drush user:create "$1" --mail="$2" --password="dD.123123ddd" || \
-          ./vendor/bin/drush user:password "$1" "dD.123123ddd" || true
-        if [ "$3" != "_none_" ]; then ./vendor/bin/drush user:role:add "$3" "$1" || true; fi
+        U_NAME="$1" U_MAIL="$2" U_ROLE="$3" $DPHP '
+          $s = \Drupal::entityTypeManager()->getStorage("user");
+          $u = current($s->loadByProperties(["name" => getenv("U_NAME")])) ?: $s->create(["name" => getenv("U_NAME"), "mail" => getenv("U_MAIL"), "status" => 1]);
+          $u->setPassword("dD.123123ddd");
+          if (getenv("U_ROLE") !== "_none_") { $u->addRole(getenv("U_ROLE")); }
+          $u->save();' || true
       }
       seed_user "Normal user"    "test.authenticated@vardot.com"  "_none_"
       seed_user "Content editor" "test.content_editor@vardot.com" "content_editor"
@@ -565,16 +578,16 @@ workflow:
     - npm install --no-audit --no-fund
     - ./node_modules/.bin/playwright install chromium
     # Answer the Drupal CMS telemetry prompt. Unanswered, its dialog form takes
-    # Gin's sticky actions on admin pages, so node forms lose "Published".
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT state:set drupal_cms_telemetry false --input-format=json
-    # = Dump the prepared DB for the parallel test jobs =
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT sql:dump --gzip --result-file=$CI_PROJECT_DIR/rightup-db.sql
+    # the sticky actions on admin pages, so node forms lose "Published".
+    - $DPHP '\Drupal::state()->set("drupal_cms_telemetry", FALSE);'
+    # = Keep the prepared SQLite DB for the parallel test jobs =
+    - gzip -c $WEB_ROOT/sites/default/files/.sqlite > $CI_PROJECT_DIR/rightup-db.sqlite.gz
   artifacts:
     when: always
     expire_in: 1 day
     paths:
       - cmssite/composer.json
-      - rightup-db.sql.gz
+      - rightup-db.sqlite.gz
   allow_failure: false
 
 # = Smoke canary = a single fast pre-flight test that does the same runtime-only
@@ -603,14 +616,6 @@ workflow:
       - runner_system_failure
       - stuck_or_timeout_failure
   cache: *test_cache
-  services:
-    - name: mariadb:10.11
-      alias: database
-      variables:
-        MARIADB_DATABASE: drupal
-        MARIADB_USER: drupal
-        MARIADB_PASSWORD: drupal
-        MARIADB_ROOT_PASSWORD: root
   variables:
     SUITE: "00-smoke"
     CUCUMBER_JSON: "cucumber_report--00-smoke"
@@ -624,10 +629,12 @@ workflow:
     expire_in: 30 days
   before_script:
     - !reference [.fragments, host_php_setup]
-    - gunzip -c $CI_PROJECT_DIR/rightup-db.sql.gz | $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT sql:cli
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT cache:rebuild
+    - mkdir -p $WEB_ROOT/sites/default/files && gunzip -c $CI_PROJECT_DIR/rightup-db.sqlite.gz > $WEB_ROOT/sites/default/files/.sqlite
+    - $DR cache:rebuild
   script:
-    - PHP_CLI_SERVER_WORKERS=8 $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT runserver 127.0.0.1:8888 > $CI_PROJECT_DIR/runserver.log 2>&1 &
+    # Not "dr server": its boot does not load the .module files, and it stops
+    # on a procedural hook_entity_type_build() (Inline Entity Form).
+    - (cd "$WEB_ROOT" && PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver.log" 2>&1 &)
     - sleep 8
     - cd "$CI_PROJECT_DIR"
     - FEATURES="${FEATURES_GLOB}" VARBASE_E2E_REPORT_DISABLE=1 CUCUMBER_JSON="${CUCUMBER_JSON}" ./node_modules/.bin/cucumber-js --config cucumber.js --tags "not @wip"
@@ -709,14 +716,6 @@ workflow:
         FEATURES_GLOB: "tests/features/17-content-podcasts/17-{01,02}-*.feature"
       - SUITE: "17-content-podcasts-b"
         FEATURES_GLOB: "tests/features/17-content-podcasts/17-{03,04,05,06,07,08}-*.feature"
-  services:
-    - name: mariadb:10.11
-      alias: database
-      variables:
-        MARIADB_DATABASE: drupal
-        MARIADB_USER: drupal
-        MARIADB_PASSWORD: drupal
-        MARIADB_ROOT_PASSWORD: root
   variables:
     CUCUMBER_JSON: "cucumber_report--${SUITE}"
     # Whole-suite jobs glob their whole folder; split jobs override this.
@@ -730,13 +729,15 @@ workflow:
     expire_in: 30 days
   before_script:
     # cmssite/ + node_modules + the browser arrive from the pull-only cache;
-    # only PHP (for drush) is added, then the seeded DB dump is restored.
+    # only PHP is added, then the seeded SQLite DB is restored.
     - !reference [.fragments, host_php_setup]
-    - gunzip -c $CI_PROJECT_DIR/rightup-db.sql.gz | $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT sql:cli
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT cache:rebuild
+    - mkdir -p $WEB_ROOT/sites/default/files && gunzip -c $CI_PROJECT_DIR/rightup-db.sqlite.gz > $WEB_ROOT/sites/default/files/.sqlite
+    - $DR cache:rebuild
   script:
     # Serve the restored site (parallel workers for the Canvas editor mounts).
-    - PHP_CLI_SERVER_WORKERS=8 $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT runserver 127.0.0.1:8888 > $CI_PROJECT_DIR/runserver.log 2>&1 &
+    # Not "dr server": its boot does not load the .module files, and it stops
+    # on a procedural hook_entity_type_build() (Inline Entity Form).
+    - (cd "$WEB_ROOT" && PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver.log" 2>&1 &)
     - sleep 8
     - cd "$CI_PROJECT_DIR"
     # One feature bucket per matrix job. cucumber.js reads FEATURES.

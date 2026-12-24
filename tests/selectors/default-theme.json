@@ -45,7 +45,7 @@
     "architecture tab": "[data-drupal-facet-id=\"search_tabs_category\"] a[data-drupal-facet-item-value=\"Architecture\"]",
     "category filter": "[data-drupal-facet-id=\"search_category\"]",
     "active category filter": "[data-drupal-facet-id=\"search_category\"] input:checked + label",
-    "selected sort": "[data-drupal-selector=\"views-exposed-form-search-results-block\"] .bef-links a[aria-current=\"true\"]"
+    "selected sort": "[data-drupal-selector=\"views-exposed-form-search-results-block\"] .bef-links [aria-current=\"true\"]"
   },
   "xpath": {}
 }

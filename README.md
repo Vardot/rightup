@@ -1,11 +1,15 @@
 [![Varbase](https://raw.githubusercontent.com/Vardot/varbase/11.0.x/images/varbase-logo.png)](https://www.drupal.org/project/varbase)
 
 # The Rightup
-[![pipeline status](https://git.drupalcode.org/project/rightup/badges/1.0.x/pipeline.svg)](https://git.drupalcode.org/project/rightup/-/pipelines)
+[![pipeline status](https://git.drupalcode.org/project/rightup/badges/2.0.x/pipeline.svg)](https://git.drupalcode.org/project/rightup/-/pipelines)
 [![The Rightup](https://img.shields.io/badge/The%20Rightup-1.0.14-0d6efc?labelColor=001d38&style=flat-square)](https://git.drupalcode.org/project/rightup/-/pipelines?ref=1.0.14)
 [![Automated Functional Testing](https://git.drupalcode.org/project/varbase_project/badges/11.0.x/pipeline.svg)](https://git.drupalcode.org/project/varbase_project/-/pipelines)
 
 A media, news and magazine site template recipe for Varbase, providing a modern recipe-first approach to initializing editorial and newsroom sites.
+
+> **2.0.x is the Drupal 12 line** (`2.0.x-dev`, no release yet). Use 1.0.x on Drupal 11.
+> Drupal CMS and the Drupal CMS recipes have no Drupal 12 release yet, so 2.0.x installs on
+> `drupal/recommended-project:^12` once its dependencies resolve.
 
 ## Overview
 
@@ -35,28 +39,27 @@ This recipe bundles:
 
 Install via Drupal Recipe Installer Kit. After installation, you'll be redirected to `/admin/dashboard/welcome`.
 
-## Install on Drupal CMS
+## Install on Drupal 12
 
 ```bash
-composer create-project drupal/cms PROJECT_DIR_NAME
+composer create-project drupal/recommended-project:^12 PROJECT_DIR_NAME
 cd PROJECT_DIR_NAME
-composer require drupal/rightup
+composer require drupal/rightup:2.0.x-dev
 ```
 
-The `1.0.x-dev` branch needs dev stability first; tagged releases do not:
+The `2.0.x-dev` branch needs dev stability first; tagged releases do not:
 
 ```bash
 composer config minimum-stability dev
 composer config prefer-stable true
-composer require drupal/rightup:1.0.x-dev
+composer require drupal/rightup:2.0.x-dev
 ```
 
 Then install the site in the browser and choose **The Rightup** in the *Choose a site template* step,
-or with Drush:
+or with core's `dr` (SQLite):
 
 ```bash
-vendor/bin/drush site:install recipes/rightup \
-  --db-url=mysql://USER:PASSWORD@HOST/DATABASE
+vendor/bin/dr install "$PWD/recipes/rightup"
 ```
 
 ## After install
@@ -73,7 +76,7 @@ parameters:
 ```
 
 Keep the other `session.storage.options` keys: this parameter replaces core's whole set. Then
-rebuild the cache with `vendor/bin/drush cache:rebuild`.
+rebuild the cache with `vendor/bin/dr cache:rebuild`.
 
 ## Brand kit
 
@@ -96,8 +99,8 @@ apply Taxonomy Tagging again:
 
 ```bash
 ddev composer require drupal/varbase_ai_base:~1
-ddev drush recipe ../recipes/varbase_ai_base
-ddev drush recipe ../recipes/varbase_ai_taxonomy_tagging \
+ddev exec vendor/bin/dr recipe:apply ../recipes/varbase_ai_base
+ddev exec vendor/bin/dr recipe:apply ../recipes/varbase_ai_taxonomy_tagging \
   --input=varbase_ai_taxonomy_tagging.content_type=news
 ```
 
