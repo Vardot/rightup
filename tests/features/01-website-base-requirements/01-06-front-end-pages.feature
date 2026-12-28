@@ -72,3 +72,11 @@ Feature: Website Base Requirements - Front-end pages
       | name                     | path                           |
       | Privacy policy           | /privacy-policy                |
       | Accessibility tools demo | /accessibility-tools-demo-page |
+
+  # Reads the recipe's own files, because the patterns are on no page of a new
+  # site: only an editor who inserts one would meet a dead link.
+  @check @local @development @staging @production
+  Scenario: Every link and button in the pages, patterns and menus leads somewhere
+    Given I am an anonymous user
+     Then every button the recipe ships should have an address
+      And every internal link the recipe ships should open

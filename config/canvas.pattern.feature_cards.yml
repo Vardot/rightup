@@ -26,7 +26,7 @@ component_tree:
       padding_block_start: pt-0
       padding_block_end: pb-5
       vertical_alignment: align-items-stretch
-      section_header: false
+      section_header: true
       section_footer: false
       aos_once: false
     label: Section
@@ -70,7 +70,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
     inputs:
-      heading_text: Multilingual
+      heading_text: Newsletter
       level: 3
     label: Heading
   6bcb2e3a-20d5-46c6-b189-6c88281039e4:
@@ -90,7 +90,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Build and translate content in multiple languages, with localization ready out of the box.</p>'
+        value: '<p>One email a week with studio breakdowns, process notes and the projects we are watching.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -125,7 +125,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
     inputs:
-      heading_text: 'Enterprise Security'
+      heading_text: Podcasts
       level: 3
     label: Heading
   26c6f4db-c179-4aa5-858d-e54c604e81b4:
@@ -145,7 +145,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Hardened with security best practices, spam protection, and access controls.</p>'
+        value: '<p>Conversations with the designers, architects and makers behind the work.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -180,7 +180,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
     inputs:
-      heading_text: Accessibility
+      heading_text: Contributors
       level: 3
     label: Heading
   4f10d25b-a1fc-4536-acb3-15edeb3eb0cd:
@@ -200,7 +200,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Built to current web standards so your site stays usable for everyone.</p>'
+        value: '<p>Most of our writers have worked inside the studios and teams they write about.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text

@@ -73,7 +73,7 @@ component_tree:
       title_size: h1
       overlay_bg: none
       button_text: 'Read the News'
-      button_url: /about-us
+      button_url: /news
     label: 'Hero Slide'
   c3feefad-fcdc-4c1a-829e-235d58291003:
     parent_uuid: dd0b7632-e33a-4cec-8882-8969355dac0b
@@ -86,7 +86,7 @@ component_tree:
       active: false
       title: 'Six sections, one publication'
       content:
-        value: '<p>Assemble your site from composable Drupal recipes, applied on their own or grouped together. Start from an enterprise-ready baseline instead of wiring everything up by hand.</p>'
+        value: '<p>Studios, architecture, product, branding, process and culture. Start with the part of the work you care about.</p>'
         format: canvas_html_block
       media:
         target_uuid: 3fe49026-d9f1-4749-855a-5a573459cae6
@@ -105,17 +105,17 @@ component_tree:
     inputs:
       enabled: true
       active: false
-      title: 'Design pages without code'
+      title: 'How the work gets made'
       content:
-        value: '<p>Build and arrange pages visually with Drupal Canvas, no code required. The Bootstrap 5 based Vartheme keeps every layout responsive and on brand.</p>'
+        value: '<p>Process notes, abandoned versions and the decisions that usually get cut from the case study.</p>'
         format: canvas_html_block
       media:
         target_uuid: 797fea71-ec14-46bb-a796-b74b5b3e0ae5
       title_tag: h2
       title_size: h1
       overlay_bg: none
-      button_text: 'Browse the Sections'
-      button_url: /features
+      button_text: 'See the Process'
+      button_url: /process
     label: 'Hero Slide'
   035c2ad1-4dad-4517-a333-51234879c65e:
     parent_uuid: dd0b7632-e33a-4cec-8882-8969355dac0b
@@ -128,13 +128,13 @@ component_tree:
       active: false
       title: 'Conversations with the people making things'
       content:
-        value: '<p>Security hardening, accessibility, and SEO come configured out of the box. Launch with confidence on a foundation built for real-world production sites.</p>'
+        value: '<p>Podcast shows with the designers, architects and makers behind the work, in their own words.</p>'
         format: canvas_html_block
       media:
         target_uuid: 157504de-26e6-4c11-ae7a-cdb685af89cc
       title_tag: h2
       title_size: h1
       overlay_bg: none
-      button_text: 'Contact us'
-      button_url: /contact-us
+      button_text: 'Listen to the Podcasts'
+      button_url: /podcasts
     label: 'Hero Slide'

@@ -86,7 +86,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Start with the newsletter, then browse a section or a podcast show. See our <a href="/documentation">documentation</a> for step-by-step setup instructions.</p>'
+        value: '<p>Start with the <a href="/newsletter">newsletter</a>, then browse a section or a <a href="/podcasts">podcast show</a>.</p>'
         format: canvas_html_block
       text_size: none
       text_color: text-body
@@ -108,7 +108,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Reach the community through the issue queues and forums, or <a href="/contact-us">contact our team</a> for professional support and services.</p>'
+        value: '<p>Tell us what the project is, who made it and why it matters now, through our <a href="/contact-us">contact page</a>. We read everything.</p>'
         format: canvas_html_block
       text_size: none
       text_color: text-body

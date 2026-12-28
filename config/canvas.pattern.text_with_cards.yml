@@ -40,7 +40,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
     inputs:
-      heading_text: 'Everything you need to build'
+      heading_text: 'Everything we cover'
       level: 2
     label: Heading
   42e2f7f2-cd8a-494b-b49c-96d78e31590b:
@@ -86,7 +86,7 @@ component_tree:
       size: btn-md
       label: 'Read the News'
       href:
-        uri: 'internal:/about-us'
+        uri: 'internal:/news'
         options: {  }
       target: self
       disabled: false
@@ -145,7 +145,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Optional AI recipes add content and workflow automation, like alt text and tagging.</p>'
+        value: '<p>How a studio works, what it turns down and what a project really took to make.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -200,7 +200,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>A mobile-first, responsive theme that adapts to every screen size.</p>'
+        value: '<p>A new conversation every week with the people behind the work.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text

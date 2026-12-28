@@ -88,7 +88,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p><strong>US &amp; Canada</strong></p><p>Phone Number: (408) 329 9888<br>Address: 3080 Olcott St, Suite A115, Santa Clara, CA 95054</p>'
+        value: '<p><strong>Editorial</strong></p><p>Pitches, tips and corrections: <a href="mailto:hello@example.com">hello@example.com</a></p><p><strong>Advertising</strong></p><p>Partnerships and sponsorships: <a href="mailto:partners@example.com">partners@example.com</a></p>'
         format: canvas_html_block
       text_size: none
       text_color: text-body
