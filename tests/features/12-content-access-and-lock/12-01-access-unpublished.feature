@@ -24,6 +24,7 @@ Feature: Content Management - Access Unpublished
      Then I should see "Create News post"
      When I fill in "Test Unpublished News Post" for "Title"
       And I fill in "Test description for unpublished news post." for "#edit-field-description-0-value" by attr
+      And I select "Culture" from "Categories"
       And I scroll to the bottom
       And I press the "Save" button
       And wait

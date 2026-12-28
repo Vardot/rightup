@@ -38,7 +38,7 @@ default:
 
       <p>The company says the old dial is not nostalgia: people find stations faster when they can see them.</p>
 
-      <blockquote><p>The dial is a map. A screen is a list.</p><footer>Signe Holm, design director</footer></blockquote>'
+      <blockquote><p>The dial is a map. A screen is a list.</p><p><strong>Signe Holm</strong>, design director</p></blockquote>'
     format: full_html
   field_description:
   - value: 'The reissue keeps the walnut case and the dial, and hides a modern receiver behind both.'

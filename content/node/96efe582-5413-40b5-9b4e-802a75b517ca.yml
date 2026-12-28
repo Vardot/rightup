@@ -42,7 +42,7 @@ default:
 
       <p>The client''s facilities team pushed back hard, and the compromise is a cleaning schedule for the ground floor only.</p>
 
-      <blockquote><p>A building that cannot get dirty has nowhere to go.</p><footer>the project architect</footer></blockquote>
+      <blockquote><p>A building that cannot get dirty has nowhere to go.</p><p>The project architect</p></blockquote>
 
       <h2>How it works</h2>
 
@@ -59,6 +59,6 @@ default:
   field_news_categories:
   - entity: 8a80b689-1574-4def-8d9b-9f8edc647557
   created:
-  - value: 1782982800
+  - value: 1782986400
   changed:
   - value: 1782982800

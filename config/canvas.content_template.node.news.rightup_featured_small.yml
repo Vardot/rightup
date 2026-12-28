@@ -33,15 +33,15 @@ component_tree:
       media_image:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}'
-      ratio: ratio-4x3
+      ratio: ratio-16x9
       link_url:
         sourceType: host-entity-url
         absolute: false
       content_vertical_alignment: align-items-start
-      columns_md_size: '07_05'
-      columns_lg_size: '07_05'
-      columns_xl_size: '07_05'
-      columns_xxl_size: '07_05'
+      columns_md_size: '12_12'
+      columns_lg_size: '12_12'
+      columns_xl_size: '06_06'
+      columns_xxl_size: '06_06'
   9d4e3700-aade-4e3a-87d7-6c4376b0cf74:
     parent_uuid: bead7a7c-85d8-4670-8b88-ac054e463b7e
     slot: content

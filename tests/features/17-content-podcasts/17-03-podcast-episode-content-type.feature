@@ -22,7 +22,7 @@ Feature: Content Structure - Podcast episode content type
         | Tags           |
         | Save as        |
 
-  @check @wip @local @development @staging @production
+  @check @local @development @staging @production
   Scenario: Check that the cover art of a podcast episode can only be an image
     Given I am a logged in user with the "Content editor" user
      When I go to "/node/add/podcast_episode"
@@ -36,8 +36,21 @@ Feature: Content Structure - Podcast episode content type
       And I fill in "Title" with "Sketchbooks on the Night Bus"
       And I fill in "Summary" with "Why three illustrators still draw on the commute home."
       And I add the "Microphone with headphones" image as the cover art
+      And I open the "Audio" tab of the content form
+      And I fill in "Episode number" with "11"
       And I try to save the content
      Then saving should be refused because "Podcast" is required
+
+  @check @local @development @staging @production
+  Scenario: Check that a podcast episode is not saved until it is given its number
+    Given I am a logged in user with the "Content editor" user
+     When I go to "/node/add/podcast_episode"
+      And I fill in "Title" with "Sketchbooks on the Night Bus"
+      And I fill in "Podcast" with "Office Hours"
+      And I fill in "Summary" with "Why three illustrators still draw on the commute home."
+      And I add the "Microphone with headphones" image as the cover art
+      And I try to save the content
+     Then saving should be refused because "Episode number" is required
 
   @check @local @development @staging
   Scenario: Check that a published episode gets its page under its podcast and is counted
@@ -69,6 +82,8 @@ Feature: Content Structure - Podcast episode content type
       And I fill in "Summary" with "Why three illustrators still draw on the commute home."
       And I add the "Microphone with headphones" image as the cover art
       And I select "Draft" from "Save as"
+      And I open the "Audio" tab of the content form
+      And I fill in "Episode number" with "11"
       And I save the content
      Then I should see "Sketchbooks on the Night Bus"
      When I am an anonymous user

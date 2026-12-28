@@ -38,7 +38,7 @@ default:
 
       <p>The studio says the absence keeps the work local and the clients patient.</p>
 
-      <blockquote><p>If someone has to ask a friend about us, they already trust the friend.</p><footer>Ada Okoro</footer></blockquote>'
+      <blockquote><p>If someone has to ask a friend about us, they already trust the friend.</p><p><strong>Ada Okoro</strong></p></blockquote>'
     format: full_html
   field_description:
   - value: 'The Lagos interiors studio has never had a homepage, and its waiting list runs into next year.'

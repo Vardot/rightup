@@ -38,7 +38,7 @@ default:
 
       <p>It ships flat, in an envelope.</p>
 
-      <blockquote><p>We wanted the packaging to be thinner than the lamp.</p><footer>Giulia Ferri</footer></blockquote>'
+      <blockquote><p>We wanted the packaging to be thinner than the lamp.</p><p><strong>Giulia Ferri</strong></p></blockquote>'
     format: full_html
   field_description:
   - value: 'No screws, no glue: a Milan studio folds its new lamp from one laser-cut blank.'

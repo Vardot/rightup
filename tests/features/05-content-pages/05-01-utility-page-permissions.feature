@@ -54,3 +54,18 @@ Feature: Content Structure - Utility Page
      Then I should see "Create Utility page"
       And I should see "Title"
       And I should see "Content"
+
+  @check @local @development @staging
+  Scenario: Check that visitors see the title and the text of a Utility page
+    Given I am a logged in user with the "Content admin" user
+     When I go to "/node/add/page"
+      And I fill in "Title" with "House rules for studio visits"
+      And I fill in the field "#edit-field-description-0-value" with "What to bring, and when to ring the bell."
+      And I fill in the WYSIWYG field "Content" with the "<p>Ring twice and wait for the buzzer.</p>"
+      And I select "Published" from "Save as"
+      And I save the content
+    Given I am an anonymous user
+     When I go to the content I saved
+     Then "h1" should have text "House rules for studio visits"
+      And the page should have exactly one h1
+      And I should see "Ring twice and wait for the buzzer."

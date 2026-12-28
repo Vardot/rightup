@@ -38,7 +38,7 @@ default:
 
       <p>The founders retired last year, and the handover took a single afternoon.</p>
 
-      <blockquote><p>The bench teaches you what the drawing cannot.</p><footer>Mariana Vega, partner</footer></blockquote>'
+      <blockquote><p>The bench teaches you what the drawing cannot.</p><p><strong>Mariana Vega</strong>, partner</p></blockquote>'
     format: full_html
   field_description:
   - value: 'Taller Vega hands every partnership to someone who started at the bench.'

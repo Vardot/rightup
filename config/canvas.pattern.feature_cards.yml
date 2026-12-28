@@ -50,7 +50,7 @@ component_tree:
       card_border: false
       background_color: bg-secondary-subtle
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'
@@ -105,7 +105,7 @@ component_tree:
       card_border: false
       background_color: bg-secondary-subtle
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'
@@ -160,7 +160,7 @@ component_tree:
       card_border: false
       background_color: bg-secondary-subtle
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'

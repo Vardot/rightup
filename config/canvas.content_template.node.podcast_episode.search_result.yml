@@ -22,7 +22,6 @@ dependencies:
   - media
   - node
   - options
-  - user
 id: node.podcast_episode.search_result
 content_entity_type_id: node
 content_entity_type_bundle: podcast_episode
@@ -65,6 +64,7 @@ component_tree:
       label:
         sourceType: entity-field
         expression: "\u2139\uFE0E\u241Centity:node:podcast_episode\u241Dfield_podcast\u241E0\u241Fentity\u241C\u241Centity:node:podcast\u241Dtitle\u241E\u241Fvalue"
+      no_padding: true
   77987d9d-e675-4dbd-9ed3-a9086dd4d6b7:
     parent_uuid: a2373e16-07f7-466d-b4bc-19eb7dcfd014
     slot: content
@@ -98,9 +98,6 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.byline
     component_version: cc4869187f83aa8b
     inputs:
-      author:
-        sourceType: entity-field
-        expression: "\u2139\uFE0E\u241Centity:node:podcast_episode\u241Duid\u241E\u241Fentity\u241C\u241Centity:user\u241Dname\u241E\u241Fvalue"
       date:
         sourceType: entity-field
         expression: "\u2139\uFE0E\u241Centity:node:podcast_episode\u241Dcreated\u241E\u241Fvalue"

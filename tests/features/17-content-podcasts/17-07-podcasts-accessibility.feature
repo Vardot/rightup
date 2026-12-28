@@ -41,13 +41,13 @@ Feature: Quality - Podcasts accessibility
       And the page should not violate the accessibility rule "label"
       And every form field should have an accessible label
 
-  @a11y @wip @local @development @staging @production
+  @a11y @local @development @staging @production
   Scenario: The episode rows announce their titles as written
     Given I am an anonymous user
      When I go to "/podcasts/last-call"
      Then every link in the "episodes list" should have a readable accessible name
 
-  @a11y @wip @local @development @staging @production
+  @a11y @local @development @staging @production
   Scenario: The View Show links are announced by their label alone
     Given I am an anonymous user
      When I go to "/podcasts"

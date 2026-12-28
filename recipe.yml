@@ -31,6 +31,13 @@ install:
 config:
   strict: false
   actions:
+    # The layouts show the first category of a news post and the number of an
+    # episode, and Canvas prints an error where one is missing, so both fields
+    # have to be filled in.
+    field.field.node.news.field_news_categories:
+      setRequired: true
+    field.field.node.podcast_episode.field_episode_number:
+      setRequired: true
     # Canvas makes a component for every block as soon as the block exists, and
     # labels it in the install language, so on a non-English install a component
     # Canvas made before this recipe has another version than the English one
@@ -74,20 +81,6 @@ config:
               default_data: ''
               redirect: false
               lazy: false
-          fallback_metadata:
-            slot_definitions: null
-    canvas.component.block.views_block.news-latest:
-      setProperties:
-        versioned_properties.6815ab2dcfe29656:
-          settings:
-            default_settings:
-              id: 'views_block:news-latest'
-              label: 'News: Latest news posts'
-              label_display: '0'
-              provider: views
-              views_label: ''
-              items_per_page: null
-              exposed: {  }
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.podcast_episodes-by_podcast:
@@ -766,6 +759,20 @@ config:
               label: Newest
               field_identifier: newest
             exposed: true
+          # Results with the same relevance keep one order, so that none is on two pages.
+          search_api_id:
+            id: search_api_id
+            table: search_api_index_content
+            field: search_api_id
+            relationship: none
+            group_type: group
+            admin_label: ''
+            plugin_id: search_api
+            order: ASC
+            expose:
+              label: ''
+              field_identifier: ''
+            exposed: false
         display.header_search:
           id: header_search
           display_title: Header search
@@ -1395,7 +1402,7 @@ config:
             inputs:
               direction: horizontal
               gap: gap-3
-              wrap: nowrap
+              wrap: wrap
               align_items: align-items-center
               justify_content: justify-content-between
             parent_uuid: 34c8efaa-df32-5b34-83c0-65a42ea532af
@@ -1517,10 +1524,10 @@ config:
             slot: col_2
           16461c26-7f4a-5519-ac9f-f1af44698cb4:
             uuid: 16461c26-7f4a-5519-ac9f-f1af44698cb4
-            component_id: block.views_block.news-featured
-            component_version: e096bc92df683e11
+            component_id: block.views_block.rightup_news-editors_picks_list
+            component_version: 07302a7a238a5d2a
             inputs:
-              label: 'News: Featured'
+              label: "News: Editors' picks: list"
               label_display: '0'
               views_label: ''
               items_per_page: 3
@@ -1572,7 +1579,7 @@ config:
               bg_edge2edge: false
               section_header: true
               padding_block_start: pt-5
-              padding_block_end: pb-0
+              padding_block_end: pb-5
               margin_block_start: mt-4
           b2253e91-df8b-57c6-ac7a-aa35201c46dc:
             uuid: b2253e91-df8b-57c6-ac7a-aa35201c46dc
@@ -1586,10 +1593,10 @@ config:
             slot: header_slot
           e8788926-7a29-5bd6-bcf9-0854e2a23fe1:
             uuid: e8788926-7a29-5bd6-bcf9-0854e2a23fe1
-            component_id: block.views_block.news-latest
-            component_version: 6815ab2dcfe29656
+            component_id: block.views_block.rightup_news-featured_grid
+            component_version: cc2b4a08cbb07304
             inputs:
-              label: 'News: Latest'
+              label: 'News: Featured: grid'
               label_display: '0'
               views_label: ''
               items_per_page: 3
@@ -2540,6 +2547,212 @@ config:
               level: 1
               depth: null
               expand_all_items: false
+    canvas.pattern.header_global:
+      createIfNotExists:
+        status: true
+        dependencies:
+          config:
+            - canvas.component.block.system_branding_block
+            - canvas.component.block.system_menu_block.main
+            - canvas.component.block.system_menu_block.secondary
+            - canvas.component.block.views_exposed_filter_block.search-header_search
+            - canvas.component.sdc.vartheme_bs5_rightup.button
+            - canvas.component.sdc.vartheme_bs5_rightup.group
+            - canvas.component.sdc.vartheme_bs5_rightup.icon-toggle
+            - canvas.component.sdc.vartheme_bs5_rightup.offcanvas-menu
+            - canvas.component.sdc.vartheme_bs5_rightup.section
+          module:
+            - link
+            - options
+        id: header_global
+        label: 'Site Header'
+        component_tree:
+          8154a9e3-1a38-47a0-8a7a-6e257423771c:
+            uuid: 8154a9e3-1a38-47a0-8a7a-6e257423771c
+            component_id: sdc.vartheme_bs5_rightup.section
+            component_version: 038d91867e142dd2
+            inputs:
+              bg_edge2edge: true
+              container_type: container
+              background_color: bg-primary
+              text_color: text-white
+              columns: 33-33-33
+              gutter: 'gx-3 gy-3'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              vertical_alignment: align-items-center
+              section_header: false
+              section_footer: true
+              aos_once: false
+          218d19e9-dd3b-4111-b960-7cddde7e6da5:
+            parent_uuid: 8154a9e3-1a38-47a0-8a7a-6e257423771c
+            slot: col_1
+            uuid: 218d19e9-dd3b-4111-b960-7cddde7e6da5
+            component_id: sdc.vartheme_bs5_rightup.offcanvas-menu
+            component_version: b15fbf5fea2cb26b
+            inputs:
+              label: 'Open menu'
+              close_label: 'Close menu'
+              placement: start
+              expand_in_editor: false
+          ac3fc745-0202-47f6-936e-c7ef42740267:
+            parent_uuid: 218d19e9-dd3b-4111-b960-7cddde7e6da5
+            slot: menu
+            uuid: ac3fc745-0202-47f6-936e-c7ef42740267
+            component_id: block.system_menu_block.main
+            component_version: 322535c0078cf59c
+            inputs:
+              label: 'Menu panel navigation'
+              label_display: '0'
+              level: 1
+              depth: null
+              expand_all_items: true
+          371d0d7b-f47f-4241-9ba7-3d373a8b7d60:
+            parent_uuid: 218d19e9-dd3b-4111-b960-7cddde7e6da5
+            slot: utility
+            uuid: 371d0d7b-f47f-4241-9ba7-3d373a8b7d60
+            component_id: block.system_menu_block.secondary
+            component_version: 7206ccf6a90c8941
+            inputs:
+              label: 'Secondary menu'
+              label_display: '0'
+              level: 1
+              depth: null
+              expand_all_items: true
+          76ce7ea3-85e7-4349-9dd1-211d6bd8b462:
+            parent_uuid: 218d19e9-dd3b-4111-b960-7cddde7e6da5
+            slot: search
+            uuid: 76ce7ea3-85e7-4349-9dd1-211d6bd8b462
+            component_id: block.views_exposed_filter_block.search-header_search
+            component_version: 7bcf8ab13aa5d5d0
+            inputs:
+              label: 'Exposed form: search-page'
+              label_display: '0'
+              views_label: ''
+          891b0449-5f47-45ba-b00b-ecd016b0edd7:
+            parent_uuid: 8154a9e3-1a38-47a0-8a7a-6e257423771c
+            slot: col_2
+            uuid: 891b0449-5f47-45ba-b00b-ecd016b0edd7
+            component_id: block.system_branding_block
+            component_version: 7d528e00f56b3abf
+            inputs:
+              label: 'Site branding'
+              label_display: '0'
+              use_site_logo: true
+              use_site_name: false
+              use_site_slogan: false
+          d3dd0200-3334-477f-a3d7-2153fe98f07c:
+            parent_uuid: 8154a9e3-1a38-47a0-8a7a-6e257423771c
+            slot: col_3
+            uuid: d3dd0200-3334-477f-a3d7-2153fe98f07c
+            component_id: sdc.vartheme_bs5_rightup.group
+            component_version: aef7f7b22127c944
+            inputs:
+              background_color: none
+              direction: horizontal
+              gap: gap-3
+              wrap: nowrap
+              align_items: align-items-center
+              justify_content: justify-content-end
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_block_start: mt-0
+              margin_block_end: mb-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              border: none
+              border_color: none
+              border_width: none
+              aos_animation: none
+              aos_duration: default
+              aos_delay: '0'
+              aos_once: true
+          10e63a75-7cd1-40ed-b5e8-810f2f3bbb01:
+            parent_uuid: d3dd0200-3334-477f-a3d7-2153fe98f07c
+            slot: content
+            uuid: 10e63a75-7cd1-40ed-b5e8-810f2f3bbb01
+            component_id: sdc.vartheme_bs5_rightup.icon-toggle
+            component_version: 0ac23c069b0597ee
+            inputs:
+              icon: search
+              label: Search
+              open_label: 'Close search'
+              icon_color: text-white
+              panel_width: full
+              placement: end
+              expand_in_editor: false
+          59194258-38f5-4aca-8869-462f59c77342:
+            parent_uuid: 10e63a75-7cd1-40ed-b5e8-810f2f3bbb01
+            slot: content
+            uuid: 59194258-38f5-4aca-8869-462f59c77342
+            component_id: block.views_exposed_filter_block.search-header_search
+            component_version: 7bcf8ab13aa5d5d0
+            inputs:
+              label: 'Exposed form: search-page'
+              label_display: '0'
+              views_label: ''
+          de08c097-56ab-4d74-af0a-8179c7b528f7:
+            parent_uuid: d3dd0200-3334-477f-a3d7-2153fe98f07c
+            slot: content
+            uuid: de08c097-56ab-4d74-af0a-8179c7b528f7
+            component_id: sdc.vartheme_bs5_rightup.button
+            component_version: 7c8b7b626a4fbd83
+            inputs:
+              variant: btn-accent
+              outline: false
+              size: btn-sm
+              label: Newsletter
+              href: /newsletter
+              target: self
+              disabled: false
+              icon: none
+              icon_first: false
+              alignment: right
+              full_width: false
+              radius: rounded-0
+          a30e940f-e6b5-49c3-a4e9-c8a3b73f90ca:
+            parent_uuid: 8154a9e3-1a38-47a0-8a7a-6e257423771c
+            slot: footer_slot
+            uuid: a30e940f-e6b5-49c3-a4e9-c8a3b73f90ca
+            component_id: sdc.vartheme_bs5_rightup.group
+            component_version: aef7f7b22127c944
+            inputs:
+              background_color: none
+              direction: vertical
+              gap: gap-3
+              align_items: align-items-center
+              justify_content: justify-content-start
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_block_start: mt-0
+              margin_block_end: mb-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              border: none
+              border_color: none
+              border_width: none
+              aos_animation: none
+              aos_duration: default
+              aos_delay: '0'
+              aos_once: true
+          29b0e1e4-8154-465d-ad1b-558ff9ff8f4e:
+            parent_uuid: a30e940f-e6b5-49c3-a4e9-c8a3b73f90ca
+            slot: content
+            uuid: 29b0e1e4-8154-465d-ad1b-558ff9ff8f4e
+            component_id: block.system_menu_block.main
+            component_version: 322535c0078cf59c
+            inputs:
+              label: 'Main navigation'
+              label_display: '0'
+              level: 1
+              depth: null
+              expand_all_items: false
     # The newsletter form as the design draws it (VBN 13142:10908): a square,
     # black-bordered input joined to a black button. Varbase Webform Base ships
     # it as a pill; The Rightup replaces the element attributes.
@@ -2553,8 +2766,10 @@ config:
                 - d-flex
                 - flex-column
                 - flex-sm-row
+                - flex-sm-wrap
                 - align-items-stretch
                 - gap-0
+              style: 'max-width:27rem'
             email:
               '#type': email
               '#title': Email
@@ -2564,9 +2779,8 @@ config:
               '#required': true
               '#wrapper_attributes':
                 class:
-                  - flex-grow-1
                   - mb-0
-                style: 'max-width:304px;margin-right:-1px'
+                style: 'flex:999 1 0;min-width:10rem;margin-right:-1px'
               '#attributes':
                 class:
                   - w-100
@@ -2580,6 +2794,9 @@ config:
             actions:
               '#type': webform_actions
               '#title': 'Submit button(s)'
+              '#attributes':
+                class:
+                  - flex-grow-1
               '#submit__label': Subscribe
               '#submit__attributes':
                 class:
@@ -2587,8 +2804,6 @@ config:
                   - rounded-0
                   - fs-5
                   - w-100
-                  - w-sm-auto
-                  - flex-shrink-0
                 style: 'padding:12px 24px'
 
 extra:

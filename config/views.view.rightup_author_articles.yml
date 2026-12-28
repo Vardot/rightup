@@ -320,7 +320,11 @@ display:
     position: 1
     display_options:
       display_description: 'The author page: one author''s banner and everything they have published.'
-      display_extenders: {}
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            title: '[view:title] | [site:name]'
+          tokenize: false
       path: author/%user
     cache_metadata:
       max-age: -1

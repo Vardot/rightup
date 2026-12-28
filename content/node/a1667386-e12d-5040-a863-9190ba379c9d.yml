@@ -38,7 +38,7 @@ default:
 
       <p>Clients wait, sometimes for months. Most of them come back.</p>
 
-      <blockquote><p>The table is the business plan. When it is full, we are full.</p><footer>Lúcia Moraes</footer></blockquote>'
+      <blockquote><p>The table is the business plan. When it is full, we are full.</p><p><strong>Lúcia Moraes</strong></p></blockquote>'
     format: full_html
   field_description:
   - value: 'A small practice with a long client list explains why it refuses to grow past one table.'

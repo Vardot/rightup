@@ -2,103 +2,151 @@ langcode: en
 status: true
 dependencies:
   config:
-  - canvas.component.block.system_menu_block.footer
-  - canvas.component.block.system_menu_block.secondary
-  - canvas.component.block.system_menu_block.social-media-menu
-  - canvas.component.sdc.vartheme_bs5_rightup.divider
-  - canvas.component.sdc.vartheme_bs5_rightup.html-code
-  - canvas.component.sdc.vartheme_bs5_rightup.section
+    - canvas.component.block.system_menu_block.footer
+    - canvas.component.block.system_menu_block.main
+    - canvas.component.block.system_menu_block.social-media-menu
+    - canvas.component.sdc.vartheme_bs5_rightup.divider
+    - canvas.component.sdc.vartheme_bs5_rightup.group
+    - canvas.component.sdc.vartheme_bs5_rightup.html-code
+    - canvas.component.sdc.vartheme_bs5_rightup.section
+    - canvas.component.sdc.vartheme_bs5_rightup.text
+    - filter.format.canvas_html_block
   module:
-  - options
+    - options
+    - text
 id: footer_global
-label: Site Footer
+label: 'Site Footer'
 component_tree:
-  ba428658-ceb8-4d57-8242-ab9b9a338068:
-    uuid: ba428658-ceb8-4d57-8242-ab9b9a338068
+  c41c397b-c04a-4cf5-aa17-436be0577a28:
+    uuid: c41c397b-c04a-4cf5-aa17-436be0577a28
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 038d91867e142dd2
     inputs:
       bg_edge2edge: true
       container_type: container
-      background_color: bg-light
-      text_color: text-dark
-      columns: 50-50
-      gutter: gx-3 gy-3
-      padding_block_start: pt-5
+      background_color: bg-black
+      text_color: text-white
+      columns: '100'
+      gutter: 'gx-3 gy-3'
+      padding_block_start: pt-0
       padding_block_end: pb-0
+      column_divider: false
       section_header: false
       section_footer: true
       aos_once: false
-  70940a20-064d-48e6-8c09-34c5819c5c31:
-    parent_uuid: ba428658-ceb8-4d57-8242-ab9b9a338068
+  4118ae3d-cfbc-41ac-856d-71600fd8af57:
+    parent_uuid: c41c397b-c04a-4cf5-aa17-436be0577a28
     slot: col_1
-    uuid: 70940a20-064d-48e6-8c09-34c5819c5c31
-    component_id: block.system_menu_block.secondary
-    component_version: 31ecc6cc06f17d4e
+    uuid: 4118ae3d-cfbc-41ac-856d-71600fd8af57
+    component_id: sdc.vartheme_bs5_rightup.group
+    component_version: aef7f7b22127c944
     inputs:
-      label: Footer sitemap menu
-      label_display: '0'
-      level: 1
-      depth: 2
-      expand_all_items: true
-  4cb551a2-b88f-4a4a-a0fe-03839b486b1d:
-    parent_uuid: ba428658-ceb8-4d57-8242-ab9b9a338068
-    slot: col_2
-    uuid: 4cb551a2-b88f-4a4a-a0fe-03839b486b1d
+      background_color: none
+      direction: horizontal
+      gap: gap-3
+      wrap: nowrap
+      align_items: align-items-center
+      justify_content: justify-content-between
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      padding_inline_start: ps-0
+      padding_inline_end: pe-0
+      margin_block_start: mt-0
+      margin_block_end: mb-0
+      margin_inline_start: ms-0
+      margin_inline_end: me-0
+      radius: none
+      border: none
+      border_color: none
+      border_width: none
+      aos_animation: none
+      aos_duration: default
+      aos_delay: '0'
+      aos_once: true
+  beaecab7-245e-4c4c-b1c2-0c40e1ad35d9:
+    parent_uuid: 4118ae3d-cfbc-41ac-856d-71600fd8af57
+    slot: content
+    uuid: beaecab7-245e-4c4c-b1c2-0c40e1ad35d9
     component_id: sdc.vartheme_bs5_rightup.html-code
     component_version: 656471f14c4594ec
     inputs:
-      code: '<img class="footer-logo-image" src="/themes/contrib/vartheme_bs5_rightup/rightup-logo-white.svg" alt="The Rightup logo" style="height: auto;">'
-  f7ac0051-4994-494b-9564-7759fba8e0ec:
-    parent_uuid: ba428658-ceb8-4d57-8242-ab9b9a338068
-    slot: col_2
-    uuid: f7ac0051-4994-494b-9564-7759fba8e0ec
+      code: '<img class="footer-logo-image" src="/themes/contrib/vartheme_bs5_rightup/rightup-logo-white.svg" alt="The Rightup logo" style ="height: auto;">'
+  3e068c16-99e1-4765-8b32-6c9f2b8b1ebf:
+    parent_uuid: 4118ae3d-cfbc-41ac-856d-71600fd8af57
+    slot: content
+    uuid: 3e068c16-99e1-4765-8b32-6c9f2b8b1ebf
     component_id: block.system_menu_block.social-media-menu
     component_version: 0fcdbc0a997e263a
     inputs:
-      label: Social media menu
+      label: 'Social media menu'
       label_display: '0'
       level: 1
       depth: null
       expand_all_items: true
-  a54027d7-f341-4d6e-aac5-05b7556c15c5:
-    parent_uuid: ba428658-ceb8-4d57-8242-ab9b9a338068
+  d971d993-c65f-42b6-b04f-ded6cc367551:
+    parent_uuid: c41c397b-c04a-4cf5-aa17-436be0577a28
     slot: footer_slot
-    uuid: a54027d7-f341-4d6e-aac5-05b7556c15c5
+    uuid: d971d993-c65f-42b6-b04f-ded6cc367551
     component_id: sdc.vartheme_bs5_rightup.divider
-    component_version: 62f9294bba931609
+    component_version: 3351739a2f3f46b5
     inputs:
       border_width: border-1
-      border_color: border-light
-      opacity: opacity-50
+      border_color: border-tertiary
+      opacity: opacity-75
       margin_top: mt-0
       margin_bottom: mb-0
-  581161a3-f2d7-41b8-b65d-1bb2a8d2570a:
-    uuid: 581161a3-f2d7-41b8-b65d-1bb2a8d2570a
+  a60d5fcd-d8d5-412e-9888-0b7b98d68aab:
+    uuid: a60d5fcd-d8d5-412e-9888-0b7b98d68aab
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 038d91867e142dd2
     inputs:
       bg_edge2edge: true
       container_type: container
-      background_color: bg-light
-      text_color: text-dark
-      columns: 50-50
-      gutter: gx-3 gy-3
-      padding_block_start: pt-3
-      padding_block_end: pb-4
+      background_color: bg-black
+      text_color: text-white
+      columns: '100'
+      gutter: 'gx-3 gy-3'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      column_divider: false
       vertical_alignment: align-items-center
       section_header: false
       section_footer: false
       aos_once: false
-  c6e766c3-abdf-473c-a7a7-442fceb4245e:
-    parent_uuid: 581161a3-f2d7-41b8-b65d-1bb2a8d2570a
+  c0c20f23-0ab6-4992-9dc7-28df179fe5e7:
+    parent_uuid: a60d5fcd-d8d5-412e-9888-0b7b98d68aab
     slot: col_1
-    uuid: c6e766c3-abdf-473c-a7a7-442fceb4245e
+    uuid: c0c20f23-0ab6-4992-9dc7-28df179fe5e7
+    component_id: block.system_menu_block.main
+    component_version: 322535c0078cf59c
+    inputs:
+      label: 'Footer navigation'
+      label_display: '0'
+      level: 1
+      depth: 1
+      expand_all_items: false
+  9dabf9dc-10a2-459f-81a6-0b4534004387:
+    parent_uuid: a60d5fcd-d8d5-412e-9888-0b7b98d68aab
+    slot: col_1
+    uuid: 9dabf9dc-10a2-459f-81a6-0b4534004387
     component_id: block.system_menu_block.footer
     component_version: 075503dbc228a45c
     inputs:
-      label: Footer menu
+      label: 'Footer menu'
       label_display: '0'
       level: 1
       depth: null
       expand_all_items: true
+  1fab4edf-ab73-4552-9ce1-530926314cb9:
+    parent_uuid: a60d5fcd-d8d5-412e-9888-0b7b98d68aab
+    slot: col_1
+    uuid: 1fab4edf-ab73-4552-9ce1-530926314cb9
+    component_id: sdc.vartheme_bs5_rightup.text
+    component_version: 34499abda8277068
+    inputs:
+      text:
+        value: '<p>©2026, The Rightup. All Rights Reserved.</p>'
+        format: canvas_html_block
+      text_size: fs-6
+      text_color: text-white
+      opacity: opacity-50

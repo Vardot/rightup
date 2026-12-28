@@ -20,7 +20,6 @@ component_tree:
     inputs:
       bg_edge2edge: false
       container_type: container
-      text_color: text-dark
       columns: 33-33-33
       padding_block_start: pt-5
       padding_block_end: pb-5
@@ -50,7 +49,6 @@ component_tree:
       heading_text: 469+
       level: 3
       text_size: display-1
-      text_color: text-dark
     label: Heading
   856d0fa4-652e-4823-ae24-b9440663cb64:
     parent_uuid: 104c62e6-e984-4695-b62f-30209c443092
@@ -63,7 +61,6 @@ component_tree:
         value: '<p>Stories published</p>'
         format: canvas_html_block
       text_size: fs-6
-      text_color: text-dark
     label: Text
   a78ad87e-2248-4543-a2cf-34dd327b6e3c:
     parent_uuid: 3c12918d-a55c-4a09-aba9-15324a6681e1

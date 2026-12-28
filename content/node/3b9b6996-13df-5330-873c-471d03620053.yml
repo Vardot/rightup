@@ -38,7 +38,7 @@ default:
 
       <p>The rest start faster, because the hardest conversation has already happened.</p>
 
-      <blockquote><p>A brief is a promise about what success looks like.</p><footer>Design director, Berlin</footer></blockquote>'
+      <blockquote><p>A brief is a promise about what success looks like.</p><p>Design director, Berlin</p></blockquote>'
     format: full_html
   field_description:
   - value: 'Clients rarely write them down. These studios now ask before they quote.'

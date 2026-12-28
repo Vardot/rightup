@@ -14,11 +14,11 @@ Feature: Pre-check important administrator and development pages
      Then I should see "Content"
 
 
+  # Files are managed in the media library.
   @check @local @development @staging @production
-  Scenario: Check Files admin page
+  Scenario: Check that the list of files is turned off
      When I go to "/admin/content/files"
-      And wait
-     Then I should see "Files"
+     Then I should see "The requested page could not be found."
 
   @check @local @development @staging @production
   Scenario: Check Media Grid admin page

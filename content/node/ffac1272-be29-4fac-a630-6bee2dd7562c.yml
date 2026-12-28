@@ -42,7 +42,7 @@ default:
 
       <p>The acoustic consultant asked for eleven changes to the fold geometry; nine were accepted.</p>
 
-      <blockquote><p>One element doing three jobs is cheaper than three elements doing one each. It is also much harder to draw.</p><footer>Dvořák</footer></blockquote>
+      <blockquote><p>One element doing three jobs is cheaper than three elements doing one each. It is also much harder to draw.</p><p><strong>Dvořák</strong></p></blockquote>
 
       <h2>In practice</h2>
 
@@ -59,6 +59,6 @@ default:
   field_news_categories:
   - entity: 8a80b689-1574-4def-8d9b-9f8edc647557
   created:
-  - value: 1783328400
+  - value: 1783332000
   changed:
   - value: 1783328400

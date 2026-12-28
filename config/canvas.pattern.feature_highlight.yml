@@ -51,10 +51,10 @@ component_tree:
       media_position: end
       media_image:
         target_uuid: de02f379-7c66-479a-be1b-7497651dab4d
-      ratio: ratio-auto
-      fit: object-fit-contain
+      ratio: ratio-4x3
+      fit: object-fit-cover
       card_border: false
-      corner_style: rounded-3
+      corner_style: rounded-0
       padded: false
       equal_height: true
       stretched_link: false

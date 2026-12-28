@@ -38,7 +38,7 @@ default:
 
       <p>Clients pay a fixed fee for the week and can walk away at the end of it.</p>
 
-      <blockquote><p>Five days is long enough to be honest and short enough to stay focused.</p><footer>Mia Tran, founder</footer></blockquote>'
+      <blockquote><p>Five days is long enough to be honest and short enough to stay focused.</p><p><strong>Mia Tran</strong>, founder</p></blockquote>'
     format: full_html
   field_description:
   - value: 'A Melbourne practice compresses months of research into five days in the same room.'

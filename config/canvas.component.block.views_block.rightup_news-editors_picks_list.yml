@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.rightup_news
+  module:
+    - views
+active_version: 07302a7a238a5d2a
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:rightup_news-editors_picks_list'
+        label: "News: Editors' picks: list"
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: "News: Editors' picks: list"
+id: block.views_block.rightup_news-editors_picks_list
+provider: views
+source: block
+source_local_id: 'views_block:rightup_news-editors_picks_list'
+

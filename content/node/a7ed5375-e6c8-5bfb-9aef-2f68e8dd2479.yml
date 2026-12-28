@@ -38,7 +38,7 @@ default:
 
       <p>The designers walked the route with visitor counters for a month before drawing anything.</p>
 
-      <blockquote><p>We drew the museum people use, not the one on the architect''s plan.</p><footer>Lead designer</footer></blockquote>'
+      <blockquote><p>We drew the museum people use, not the one on the architect''s plan.</p><p>Lead designer</p></blockquote>'
     format: full_html
   field_description:
   - value: 'The new mark for a harbour museum traces the route visitors actually walk.'

@@ -38,7 +38,7 @@ default:
 
       <p>The partners say it replaced three project management tools and a weekly meeting.</p>
 
-      <blockquote><p>If it is not on the wall, it is not happening.</p><footer>Mette Brink, partner</footer></blockquote>'
+      <blockquote><p>If it is not on the wall, it is not happening.</p><p><strong>Mette Brink</strong>, partner</p></blockquote>'
     format: full_html
   field_description:
   - value: 'Studio Brink pins every live job to one wall and lets nobody take anything down.'
