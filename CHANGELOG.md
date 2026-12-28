@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ([#3622687](https://git.drupalcode.org/project/rightup/-/work_items/3622687), [#3638954](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638954)).
 - A visit during the installation no longer leaves the search and the sitemap empty for three hours:
   Varbase Recipes 1.0.5 makes the first visit after the installation run cron
-  ([#3622790](https://git.drupalcode.org/project/rightup/-/work_items/3622790), [#3638958](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638958)).
+  ([#3638958](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638958)).
 - A new site on Drupal CMS no longer shows errors in the status report: supported ImageMagick, Sophron and
   CKEditor Media Resize releases, and the session cookie lifetime that Persistent Login needs
   ([#3636078](https://git.drupalcode.org/project/varbase_performance_base/-/work_items/3636078), [#3634041](https://git.drupalcode.org/project/varbase_admin_base/-/work_items/3634041)).
