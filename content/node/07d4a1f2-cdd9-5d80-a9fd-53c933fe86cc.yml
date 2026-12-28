@@ -38,7 +38,7 @@ default:
 
       <p>The plates are slightly thicker than usual, which the studio has chosen to show rather than hide.</p>
 
-      <blockquote><p>Thicker is honest. It tells you how it was made.</p><footer>Hannah Price, ceramicist</footer></blockquote>'
+      <blockquote><p>Thicker is honest. It tells you how it was made.</p><p><strong>Hannah Price</strong>, ceramicist</p></blockquote>'
     format: full_html
   field_description:
   - value: 'A ceramic studio in Stoke cuts its kiln energy without losing strength.'

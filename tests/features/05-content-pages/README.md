@@ -12,13 +12,13 @@ FEATURES="tests/features/05-content-pages/**/*.feature" ddev yarn test:chromium
 
 | Feature file | Description | Scenarios |
 | --- | --- | --- |
-| `05-01-utility-page-permissions.feature` | Content Structure - Utility Page | 7 |
+| `05-01-utility-page-permissions.feature` | Content Structure - Utility Page | 8 |
 | `05-02-standard-breadcrumbs.feature` | Content Structure - Standard Breadcrumbs | 2 |
 | `05-03-category-landing-pages.feature` | Frontend Pages - Category landing pages | 9 |
-| `05-04-search-page.feature` | Frontend Pages - Search page | 9 |
+| `05-04-search-page.feature` | Frontend Pages - Search page | 10 |
 | `05-05-search-page-accessibility.feature` | Quality - Search page accessibility | 7 |
 
-**Total: 34 scenarios across 5 feature files** (1 of them `@wip`, see below).
+**Total: 36 scenarios across 5 feature files.**
 
 ## Notes
 
@@ -29,6 +29,3 @@ FEATURES="tests/features/05-content-pages/**/*.feature" ddev yarn test:chromium
   on a local site run `ddev drush search-api:index` once.
 - **Active and selected are read the way assistive technology reads them**: the active
   tab and the chosen sort by `aria-current`, the Category list by its checked box.
-- **`@wip` scenarios** pin known site defects and stay out of CI (`not @wip`) until fixed:
-  - "Check that a Date Published choice keeps the chosen category" (05-04): the Date
-    Published filter is a form of its own, so choosing an option drops the chosen category.

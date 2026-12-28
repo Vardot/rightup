@@ -9,32 +9,38 @@ Feature: Admin management - Standard Back-End Navigation - Navigate through the 
     Given I am a logged in user with the "Super admin" user
      When I go to the homepage
       And wait
-     Then I should see "Go to"
+      And I press the keys "Alt+d"
+     Then "#coffee-q" should be visible within 10 seconds
 
   @check @local @development @staging @production
   Scenario: Check if Site Admins can access the Coffee search box
     Given I am a logged in user with the "Site admin" user
      When I go to the homepage
       And wait
-     Then I should see "Go to"
+      And I press the keys "Alt+d"
+     Then "#coffee-q" should be visible within 10 seconds
 
   @check @local @development @staging @production
   Scenario: Check if Content Admins can access the Coffee search box
     Given I am a logged in user with the "Content admin" user
      When I go to the homepage
       And wait
-     Then I should see "Go to"
+      And I press the keys "Alt+d"
+     Then "#coffee-q" should be visible within 10 seconds
 
 @check @local @development @staging @production
   Scenario: Check if Editors can access the Coffee search box
     Given I am a logged in user with the "Content editor" user
      When I go to the homepage
       And wait
-     Then I should see "Go to"
+      And I press the keys "Alt+d"
+     Then "#coffee-q" should be visible within 10 seconds
 
   @check @local @development @staging @production
   Scenario: Check if Authenticated users can NOT access the Coffee search box
     Given I am a logged in user with the "Normal user" user
      When I go to the homepage
       And wait
-     Then I should not see "Go to"
+      And I press the keys "Alt+d"
+      And wait
+     Then "#coffee-q" should have a count of 0

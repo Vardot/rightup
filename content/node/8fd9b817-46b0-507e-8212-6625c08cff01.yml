@@ -38,7 +38,7 @@ default:
 
       <p>The logo, they argue, should say less and last longer.</p>
 
-      <blockquote><p>A tagline is a campaign that forgot to end.</p><footer>Brand strategist, London</footer></blockquote>'
+      <blockquote><p>A tagline is a campaign that forgot to end.</p><p>Brand strategist, London</p></blockquote>'
     format: full_html
   field_description:
   - value: 'Four rebrands this year shipped without a line under the logo. We asked why.'

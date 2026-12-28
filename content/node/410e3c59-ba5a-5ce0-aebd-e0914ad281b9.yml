@@ -38,7 +38,7 @@ default:
 
       <p>Projects finish eleven days sooner on average, and revision requests have fallen by half.</p>
 
-      <blockquote><p>Weekly reviews were teaching clients to design by committee.</p><footer>Owen Clarke, creative director</footer></blockquote>'
+      <blockquote><p>Weekly reviews were teaching clients to design by committee.</p><p><strong>Owen Clarke</strong>, creative director</p></blockquote>'
     format: full_html
   field_description:
   - value: 'A Toronto agency moved to two client reviews per project, and timelines got shorter.'

@@ -38,7 +38,7 @@ default:
 
       <p>Customer complaints about paperwork fell by a third in the first year.</p>
 
-      <blockquote><p>The logo was never the problem. The forms were.</p><footer>Kari Nordvik, head of brand</footer></blockquote>'
+      <blockquote><p>The logo was never the problem. The forms were.</p><p><strong>Kari Nordvik</strong>, head of brand</p></blockquote>'
     format: full_html
   field_description:
   - value: 'A regional lender kept its mark and rebuilt everything around it, from forms to signage.'

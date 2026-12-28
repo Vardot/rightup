@@ -38,7 +38,7 @@ default:
 
       <p>The model shop sits where the ticket hall used to be, so the noise stays on the ground floor and the drawing desks get the light from the water.</p>
 
-      <blockquote><p>We wanted a room where everyone can see what everyone else is making.</p><footer>Ingrid Halden, co-founder</footer></blockquote>'
+      <blockquote><p>We wanted a room where everyone can see what everyone else is making.</p><p><strong>Ingrid Halden</strong>, co-founder</p></blockquote>'
     format: full_html
   field_description:
   - value: 'The Oslo practice traded a city-centre loft for a timber shed on the water, and kept the departure boards.'

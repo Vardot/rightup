@@ -40,7 +40,7 @@ default:
 
       <p>The red flag is unanimous: a client who cannot name the person who will own the work.</p>
 
-      <blockquote><p>If I am writing, I am not listening, and they can tell.</p><footer>one founder</footer></blockquote>
+      <blockquote><p>If I am writing, I am not listening, and they can tell.</p><p>One founder</p></blockquote>
 
       <h2>How it works</h2>
 
@@ -59,6 +59,6 @@ default:
   field_news_categories:
   - entity: 98932ae0-060a-4811-8c93-dcea81871372
   created:
-  - value: 1765875600
+  - value: 1765879200
   changed:
   - value: 1765875600

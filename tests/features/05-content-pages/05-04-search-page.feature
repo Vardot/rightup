@@ -97,7 +97,15 @@ Feature: Frontend Pages - Search page
       And I should see "Newest" in the "selected sort"
       And the search results should be listed newest first
 
-  @check @wip @local @development @staging @production
+  # Many results share one relevance. Without a second order they would move
+  # between the pages: some shown twice, others never.
+  @check @local @development
+  Scenario: Check that every result is on one page of the results only
+    Given I am an anonymous user
+     Then no ".view-search .view-content a.stretched-link" link should be on two pages of "/search?keywords=the"
+      And no ".view-search .view-content a.stretched-link" link should be on two pages of "/search?keywords=the&sort_by=newest"
+
+  @check @local @development @staging @production
   Scenario: Check that a Date Published choice keeps the chosen category
     Given I am an anonymous user
      When I go to "/search?keywords=client&f[0]=category:Architecture"

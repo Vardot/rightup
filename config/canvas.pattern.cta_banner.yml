@@ -38,9 +38,9 @@ component_tree:
     component_version: e029fefa26d20f4f
     inputs:
       card_border: false
-      background_color: bg-dark
+      background_color: bg-tertiary
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'
@@ -103,7 +103,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.button
     component_version: de3d2ab04711f861
     inputs:
-      variant: btn-primary
+      variant: btn-accent
       outline: false
       size: btn-md
       label: 'Get the Newsletter'
@@ -115,7 +115,7 @@ component_tree:
       icon_first: false
       alignment: center
       full_width: false
-      radius: rounded-1
+      radius: rounded-0
     label: Button
   adec4b28-34ab-4bfc-b21d-7ba34c471477:
     parent_uuid: 0f9eae57-57e6-4e19-ad4f-9a1044d312ed

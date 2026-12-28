@@ -38,7 +38,7 @@ default:
 
       <p>The studio says the first round of work is now closer to the final answer.</p>
 
-      <blockquote><p>Pictures of other people''s work kept pulling us toward other people''s answers.</p><footer>Field Office</footer></blockquote>'
+      <blockquote><p>Pictures of other people''s work kept pulling us toward other people''s answers.</p><p><strong>Field Office</strong></p></blockquote>'
     format: full_html
   field_description:
   - value: 'A London studio replaced the mood board with a single written paragraph and a site visit.'

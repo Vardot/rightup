@@ -3,6 +3,8 @@ status: true
 dependencies:
   config:
   - canvas.component.block.system_breadcrumb_block
+  - canvas.component.block.views_block.rightup_news-editors_picks_list
+  - canvas.component.block.views_block.rightup_news-featured_grid
   - core.entity_view_mode.node.full
   - field.field.media.image.field_media_image
   - field.field.node.news.field_content
@@ -149,7 +151,7 @@ component_tree:
     inputs:
       direction: horizontal
       gap: gap-3
-      wrap: nowrap
+      wrap: wrap
       align_items: align-items-center
       justify_content: justify-content-between
     parent_uuid: 34c8efaa-df32-5b34-83c0-65a42ea532af
@@ -271,10 +273,10 @@ component_tree:
     slot: col_2
   16461c26-7f4a-5519-ac9f-f1af44698cb4:
     uuid: 16461c26-7f4a-5519-ac9f-f1af44698cb4
-    component_id: block.views_block.news-featured
-    component_version: e096bc92df683e11
+    component_id: block.views_block.rightup_news-editors_picks_list
+    component_version: 07302a7a238a5d2a
     inputs:
-      label: 'News: Featured'
+      label: "News: Editors' picks: list"
       label_display: '0'
       views_label: ''
       items_per_page: 3
@@ -326,7 +328,7 @@ component_tree:
       bg_edge2edge: false
       section_header: true
       padding_block_start: pt-5
-      padding_block_end: pb-0
+      padding_block_end: pb-5
       margin_block_start: mt-4
   b2253e91-df8b-57c6-ac7a-aa35201c46dc:
     uuid: b2253e91-df8b-57c6-ac7a-aa35201c46dc
@@ -340,10 +342,10 @@ component_tree:
     slot: header_slot
   e8788926-7a29-5bd6-bcf9-0854e2a23fe1:
     uuid: e8788926-7a29-5bd6-bcf9-0854e2a23fe1
-    component_id: block.views_block.news-latest
-    component_version: 6815ab2dcfe29656
+    component_id: block.views_block.rightup_news-featured_grid
+    component_version: cc2b4a08cbb07304
     inputs:
-      label: 'News: Latest'
+      label: 'News: Featured: grid'
       label_display: '0'
       views_label: ''
       items_per_page: 3

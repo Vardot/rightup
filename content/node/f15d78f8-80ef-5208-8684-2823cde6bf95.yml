@@ -38,7 +38,7 @@ default:
 
       <p>Only two clients refused. The rest, the studio says, were curious to see how they had been read.</p>
 
-      <blockquote><p>People hire you for how you think. The losing work shows that better than the winning work.</p><footer>Anders Kessler, partner</footer></blockquote>'
+      <blockquote><p>People hire you for how you think. The losing work shows that better than the winning work.</p><p><strong>Anders Kessler</strong>, partner</p></blockquote>'
     format: full_html
   field_description:
   - value: 'The Copenhagen studio puts its losing pitches online, budgets included, and says it wins more work because of it.'

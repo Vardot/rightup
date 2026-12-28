@@ -38,7 +38,7 @@ default:
 
       <p>Two of the studios have started bidding for work together, which none of them could have won alone.</p>
 
-      <blockquote><p>Nobody here could afford the router. Together we can afford two.</p><footer>Femke de Wit, furniture maker</footer></blockquote>'
+      <blockquote><p>Nobody here could afford the router. Together we can afford two.</p><p><strong>Femke de Wit</strong>, furniture maker</p></blockquote>'
     format: full_html
   field_description:
   - value: 'Nine small practices split the rent, the tools and the night shifts in a converted tram depot.'

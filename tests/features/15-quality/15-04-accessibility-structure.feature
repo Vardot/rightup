@@ -40,6 +40,7 @@ Feature: Quality - Accessibility structure
       | news listing      | /news                                                           |
       | news article      | /news/architecture-unease-how-brutalism-became-beautiful-again  |
       | podcast episode   | /podcasts/last-call/no-straight-walls                                      |
+      | tag page          | /taxonomy/term/1                                                |
 
   @a11y @local @development @staging @production
   Scenario Outline: Every control and image on the <page> page can be identified

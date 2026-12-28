@@ -67,7 +67,7 @@ component_tree:
       padding_block_end: pb-5
       padding_inline_start: ps-5
       padding_inline_end: pe-5
-      radius: rounded-2
+      radius: rounded-0
       aos_once: true
     label: Group
   06914e88-8bb5-4caa-9676-234439736ca6:

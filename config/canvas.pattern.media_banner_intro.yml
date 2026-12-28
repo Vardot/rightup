@@ -38,7 +38,7 @@ component_tree:
       object_position: center
       padding_inline_start: ps-5
       padding_inline_end: pe-5
-      radius: rounded-2
+      radius: rounded-0
       media:
         target_uuid: 8235799f-3a5b-4c70-958d-df36f4bdcd44
     label: 'Media banner'

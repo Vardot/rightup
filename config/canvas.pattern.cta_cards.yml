@@ -51,7 +51,7 @@ component_tree:
       card_border: false
       background_color: bg-secondary-subtle
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'
@@ -106,7 +106,7 @@ component_tree:
       icon_first: false
       alignment: left
       full_width: false
-      radius: rounded
+      radius: rounded-0
     label: Button
   ca76a503-e3fd-4fc8-bf54-8eb7f7b592d4:
     parent_uuid: aa4cd243-a564-405d-83fb-27454c5db46f
@@ -118,7 +118,7 @@ component_tree:
       card_border: false
       background_color: bg-secondary-subtle
       padded: true
-      corner_style: rounded-3
+      corner_style: rounded-0
       equal_height: true
       stretched_link: false
     label: 'Text Card'
@@ -173,5 +173,5 @@ component_tree:
       icon_first: false
       alignment: left
       full_width: false
-      radius: rounded
+      radius: rounded-0
     label: Button

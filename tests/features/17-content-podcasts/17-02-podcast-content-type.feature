@@ -39,7 +39,7 @@ Feature: Content Structure - Podcast content type
       And I try to save the content
      Then saving should be refused because "Cover art" is required
 
-  @check @wip @local @development @staging @production
+  @check @local @development @staging @production
   Scenario: Check that the cover art of a podcast can only be an image
     Given I am a logged in user with the "Content editor" user
      When I go to "/node/add/podcast"

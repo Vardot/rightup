@@ -40,7 +40,7 @@ default:
 
       <p>The client tested it against their old set with 400 users, and comprehension went up on 14 icons and down on three.</p>
 
-      <blockquote><p>Consistency is a way of avoiding decisions. We made 60 decisions instead.</p><footer>the studio''s founder</footer></blockquote>
+      <blockquote><p>Consistency is a way of avoiding decisions. We made 60 decisions instead.</p><p>The studio''s founder</p></blockquote>
 
       <h2>The method</h2>
 
@@ -57,6 +57,6 @@ default:
   field_news_categories:
   - entity: 50114c5e-67f5-4532-bf45-6a65b755a79e
   created:
-  - value: 1783155600
+  - value: 1783159200
   changed:
   - value: 1783155600

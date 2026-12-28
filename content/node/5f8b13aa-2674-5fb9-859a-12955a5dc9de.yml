@@ -38,7 +38,7 @@ default:
 
       <p>Early buyers have already replaced lids and switches at home, and the company says that was the point.</p>
 
-      <blockquote><p>A kettle should outlive the warranty by twenty years.</p><footer>Jonas Brandt, product lead</footer></blockquote>'
+      <blockquote><p>A kettle should outlive the warranty by twenty years.</p><p><strong>Jonas Brandt</strong>, product lead</p></blockquote>'
     format: full_html
   field_description:
   - value: 'A Berlin start-up publishes the parts list and sells every component on its own.'

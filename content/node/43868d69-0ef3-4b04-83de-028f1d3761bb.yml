@@ -42,7 +42,7 @@ default:
 
       <p>They are candid that the decision was affordable because they had eight months of runway.</p>
 
-      <blockquote><p>We could not find the version of ourselves that would have been at the end of it.</p><footer>one of the partners</footer></blockquote>
+      <blockquote><p>We could not find the version of ourselves that would have been at the end of it.</p><p>One of the partners</p></blockquote>
 
       <h2>The method</h2>
 
@@ -59,6 +59,6 @@ default:
   field_news_categories:
   - entity: 4190771e-e477-4d78-a6bf-1fcef05f99e1
   created:
-  - value: 1767430800
+  - value: 1767434400
   changed:
   - value: 1767430800

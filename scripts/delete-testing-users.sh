@@ -1,4 +1,4 @@
-#!/bin/usr/env bash
+#!/usr/bin/env bash
 
 ## cd PROJECT_DIR_NAME/recipes/rightup/scripts
 ## bash delete-testing-users.sh
@@ -21,7 +21,7 @@ users=(
   "Super admin|test.super_admin@vardot.com|dD.123123ddd|administrator"
 )
 
-cd "${project_root}/docroot" ;
+cd "${project_root}" ;
 for user_entry in "${users[@]}"
 do
   IFS='|' read -r user_name user_mail user_password user_role <<< "${user_entry}"

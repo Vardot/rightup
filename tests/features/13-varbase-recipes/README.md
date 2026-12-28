@@ -29,4 +29,4 @@ FEATURES="tests/features/13-varbase-recipes/**/*.feature" ddev yarn test:chromiu
 | `13-15-varbase-i18n-base.feature` | Varbase Recipe - i18n Base (languages + translation) | 1 |
 | `13-16-varbase-dev-base.feature` | Varbase Recipe - Dev Base (config sync tooling) | 1 |
 
-**Total: 18 scenarios across 17 feature files.**
+**Total: 17 scenarios across 16 feature files.**
