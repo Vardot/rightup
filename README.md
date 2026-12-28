@@ -62,22 +62,6 @@ or with core's `dr` (SQLite):
 vendor/bin/dr install "$PWD/recipes/rightup"
 ```
 
-## After install
-
-Persistent Login (from Varbase Users Base) needs a session cookie lifetime of 0, or the status
-report shows a *Session cookie lifetime* error. A recipe cannot set this. Copy
-`web/sites/default/default.services.yml` to `web/sites/default/services.yml` if it does not exist,
-and set:
-
-```yaml
-parameters:
-  session.storage.options:
-    cookie_lifetime: 0
-```
-
-Keep the other `session.storage.options` keys: this parameter replaces core's whole set. Then
-rebuild the cache with `vendor/bin/dr cache:rebuild`.
-
 ## Brand kit
 
 Change the site's colours in Canvas, **Brand kit**. The kit's colours are Bootstrap 5.3's own
