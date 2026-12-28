@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-28
+### Fixed
+- A visit during the installation no longer leaves the new site on an HTTP 500 until the caches are rebuilt:
+  Varbase Recipes 1.0.4 clears the caches at the end
+  ([#3622687](https://git.drupalcode.org/project/rightup/-/work_items/3622687), [#3638954](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638954)).
+- A visit during the installation no longer leaves the search and the sitemap empty for three hours:
+  Varbase Recipes 1.0.5 makes the first visit after the installation run cron
+  ([#3622790](https://git.drupalcode.org/project/rightup/-/work_items/3622790), [#3638958](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638958)).
+- A new site on Drupal CMS no longer shows errors in the status report: supported ImageMagick, Sophron and
+  CKEditor Media Resize releases, and the session cookie lifetime that Persistent Login needs
+  ([#3636078](https://git.drupalcode.org/project/varbase_performance_base/-/work_items/3636078), [#3634041](https://git.drupalcode.org/project/varbase_admin_base/-/work_items/3634041)).
+- Images show on a server without ImageMagick ([#3636075](https://git.drupalcode.org/project/varbase_performance_base/-/work_items/3636075)).
+- The reason of a form error shows under the field again ([#3639253](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639253)).
+- The Drupal CMS installer shows the site template as "The Rightup" ([#3639441](https://git.drupalcode.org/project/rightup/-/work_items/3639441)).
+### Changed
+- Remove the manual session cookie step from the README ([#3639439](https://git.drupalcode.org/project/rightup/-/work_items/3639439)).
+- Require Varbase Admin Base 1.0.10, Varbase Performance Base 1.0.3 and Vartheme BS5 Rightup 1.0.16.
+
 ## [1.0.14] - 2026-12-13
 ### Fixed
 - Install fails with Editoria11y 3 (`drupal_cms_accessibility_tools` 2.3.0): drop the Canvas
