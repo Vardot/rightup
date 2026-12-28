@@ -267,12 +267,13 @@ workflow:
     - VARBASE_E2E_REPORT_DISABLE=1 ./node_modules/.bin/cucumber-js --config cucumber.js --dry-run
 
 # = pre-test = the ONLY pre-test job, and the only base this recipe is tested on.
-# Build a plain drupal/cms codebase, wire it inline (dev stability, allow-plugins
-# and the patches allowlist), require this recipe from the branch checkout and
-# install the site template through the Drupal CMS installer. The Rightup is
+# Build a plain drupal/cms codebase, require this recipe from the branch checkout
+# and install the site template through the Drupal CMS installer. The Rightup is
 # a Drupal CMS site template, so Drupal CMS is the base it has to work on; the
-# former varbase_project lane was removed. This job also guards the
-# vardot/varbase-patches wiring against drifting out of use.
+# former varbase_project lane was removed.
+#
+# No patches of any kind: the template has to work on Drupal CMS as it is
+# released, and the job fails when a patch package gets in.
 "🧩 Drupal CMS - The Rightup":
   stage: pre-test
   rules:
@@ -322,21 +323,13 @@ workflow:
         file_put_contents("composer.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
       '
     - "! grep -q 'drupal:recipe-unpack' composer.json"
-    # = Wire the plain Drupal CMS root for a Site recipe, inline (formerly
-    #   scripts/drupal-cms-wiring.php, which this recipe no longer ships): dev
-    #   stability, the allow-plugins + patches allowlist and
-    #   vardot/varbase-patches. The front-end libraries need nothing here:
-    #   each drupal-library package places itself.
+    # = Wire the plain Drupal CMS root for a Site recipe, inline: dev stability,
+    #   and recipe unpacking left off so the recipe stays a managed package.
+    #   The front-end libraries need nothing here: each drupal-library package
+    #   places itself.
     - composer config minimum-stability dev
     - composer config prefer-stable true
-    - composer config allow-plugins.cweagans/composer-patches true
-    - composer config allow-plugins.vardot/varbase-patches true
-    - composer config allow-plugins.oomphinc/composer-installers-extender true
-    - composer config --json extra.enable-patching true
-    - composer config --json extra.composer-exit-on-patch-failure true
-    - composer config --json extra.composer-patches.allowed-dependency-patches '["vardot/varbase-patches","vardot/drupal-core-patches"]'
     - composer config --json extra.drupal-recipe-unpack.on-require false
-    - composer require vardot/varbase-patches:~11.0.0 --no-update
     # Byte needs an untagged drupal_cms_helper, which pulls its dev branch.
     - composer remove drupal/byte --no-update
     # = Point at the checked-out recipe and require it. --with-all-dependencies is
@@ -396,32 +389,21 @@ workflow:
         exit(1);
       '
     - test -d web/modules/contrib/canvas || (echo "❌ drupal/canvas missing" && exit 1)
-    - composer show vardot/varbase-patches
     - |
       php -r '
         $c = json_decode(file_get_contents("composer.json"), TRUE);
-        $p = $c["config"]["allow-plugins"] ?? [];
-        $need = ["cweagans/composer-patches", "vardot/varbase-patches", "oomphinc/composer-installers-extender"];
-        foreach ($need as $k) {
-          if (($p[$k] ?? FALSE) !== TRUE) {
-            fwrite(STDERR, "❌ allow-plugins missing: $k\n");
-            exit(1);
-          }
-        }
         if (($c["minimum-stability"] ?? "") !== "dev") {
           fwrite(STDERR, "❌ minimum-stability is not dev\n");
           exit(1);
         }
-        // The curated Vardot patch sets must be allowed to apply their
-        // patches; anything else a dependency declares is left to Composer.
-        $cp = $c["extra"]["composer-patches"] ?? [];
-        foreach (["vardot/varbase-patches", "vardot/drupal-core-patches"] as $a) {
-          if (!in_array($a, $cp["allowed-dependency-patches"] ?? [], TRUE)) {
-            fwrite(STDERR, "❌ allowed-dependency-patches missing: $a\n");
-            exit(1);
-          }
+        $l = json_decode(file_get_contents("composer.lock"), TRUE);
+        $names = array_column(array_merge($l["packages"], $l["packages-dev"]), "name");
+        $patches = array_intersect($names, ["cweagans/composer-patches", "vardot/varbase-patches", "vardot/drupal-core-patches"]);
+        if ($patches) {
+          fwrite(STDERR, "❌ patch packages installed: " . implode(", ", $patches) . "\n");
+          exit(1);
         }
-        print "✅ composer wiring in place\n";
+        print "✅ Drupal CMS without patches\n";
       '
     # = Assert the front-end libraries the recipe components expect are on disk =
     #   They come from Composer now: each varbase_* recipe requires its own
