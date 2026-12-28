@@ -32,15 +32,11 @@ default:
   field_content:
   - value: '<p>Forty years on, it is still the first object first-year students are asked to take apart and rebuild.</p>
 
-      <p>Reissues are a particular kind of risk. The original has already been judged, and every deviation reads as a correction of somebody else''s work.</p>
-
-      <p>Alex Suskind, who spent a week in three workshops, has been close to it from the start.</p>
+      <p>Alex Suskind spent a week in three workshops.</p>
 
       <h2>The decision</h2>
 
       <p>Eleven components, four joints, and one of them is deliberately harder than it needs to be.</p>
-
-      <p>Budget was fixed before the brief was finished, which is the wrong order and, everyone involved agrees, the usual one.</p>
 
       <p>The manufacturer has never changed the design, and has twice refused to licence a simplified version for teaching.</p>
 
@@ -50,15 +46,9 @@ default:
 
       <p>Most students get the joinery wrong at the first attempt in the same place: the rear leg, where the grain direction matters more than the drawing suggests.</p>
 
-      <p>Whether it sells is almost beside the point for the archive. The chair exists again, and the drawings are complete for the first time since 1971.</p>
-
-      <p>The first week brought the kind of attention nobody plans for, and the second brought the criticism that actually changed something.</p>
-
-      <p>What they will not say, on the record, is how close it came to being cancelled in the spring.</p>
-
       <h2>What comes next</h2>
 
-      <p>Which is, the tutors agree, the reason it still works.</p>'
+      <p>The hard joint stays. It is, the tutors agree, the reason the exercise still works.</p>'
     format: full_html
   field_description:
   - value: Forty years on, it's still the first thing students are asked to take apart and rebuild, and most of them still get the joinery wrong the first time.

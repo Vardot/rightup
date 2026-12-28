@@ -129,7 +129,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Years building Drupal</p>'
+        value: '<p>Years of design reporting</p>'
         format: canvas_html_block
       text_size: fs-6
     label: Text

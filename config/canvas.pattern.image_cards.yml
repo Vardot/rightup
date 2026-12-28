@@ -65,7 +65,7 @@ component_tree:
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
     inputs:
-      heading_text: 'Made for the people who make things '
+      heading_text: 'Made for the people who make things'
       level: 2
       align: text-center
     label: Heading
@@ -119,7 +119,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Launching multilingual sites and need translation ready from day one.</p>'
+        value: '<p>Architects who want to know how a building was argued over before it was built.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -165,7 +165,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Responsible for security and compliance on every project you ship.</p>'
+        value: '<p>Product designers looking for the material, the process and the parts that failed.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -211,7 +211,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Required to meet accessibility standards for every user.</p>'
+        value: '<p>Artists and curators following the work that fills a room.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -257,7 +257,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Tired of wiring up the same modules and settings on every new site.</p>'
+        value: '<p>Studios deciding what to make next, and what to leave out.</p>'
         format: canvas_html_block
       text_size: fs-6
       text_color: text-subtle-text
@@ -281,7 +281,10 @@ component_tree:
       variant: btn-primary
       outline: true
       size: btn-md
-      label: 'Browse the Sections'
+      label: 'Read the News'
+      href:
+        uri: 'internal:/news'
+        options: {  }
       target: self
       disabled: false
       icon: none

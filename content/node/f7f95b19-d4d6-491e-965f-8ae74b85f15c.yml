@@ -30,18 +30,15 @@ default:
   path:
   - alias: /news/fen-marble-reveal-first-look-rotterdam-flagship
   field_content:
-  - value: '<p>The hoarding came down on a Tuesday morning, and the first thing visible from the street was the stair: a single spiral of blackened steel, rising through three floors without touching a
-      wall.</p>
+  - value: '<p>The hoarding came down on a Tuesday morning, and the first thing visible from the street was the stair: a single spiral of blackened steel, rising through three floors without touching a wall.</p>
 
       <p>The site had been empty for nine years, long enough for the neighbourhood to form a settled opinion about what should happen to it, and long enough for two previous schemes to be abandoned at planning.</p>
 
-      <p>Tomas Weir, a partner at Fen & Marble and the project lead on the Rotterdam space, has been close to it from the start.</p>
+      <p>Tomas Weir, a partner at Fen &amp; Marble, leads the project in Rotterdam.</p>
 
       <h2>The decision</h2>
 
       <p>The ground floor is deliberately unprogrammed. No desks, no fixed counter, nothing bolted down except the stair and a twelve-metre bench cast from the same concrete as the slab.</p>
-
-      <p>Two of the people who started the project had left by the time it finished, and the handover notes are now part of the studio''s standard kit.</p>
 
       <p>The decision to leave the ground floor open cost them roughly a third of their lettable area.</p>
 
@@ -52,10 +49,6 @@ default:
       <p>Upstairs the studio put its model shop behind glass rather than in a back room, so the first thing a visiting client sees is unfinished work.</p>
 
       <p>The detail that will matter in ten years is the one nobody photographed: the junction where the new work meets the old, and who is expected to maintain it.</p>
-
-      <p>Peers have been generous in public and more pointed in private, mostly about cost.</p>
-
-      <p>There is no shortage of people willing to call it inevitable in hindsight. Nobody involved describes it that way.</p>
 
       <h2>What comes next</h2>
 

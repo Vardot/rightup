@@ -90,7 +90,7 @@ Feature: Drupal Canvas - default Canvas patterns
       | FAQ Accordion         | faq         | Frequently Asked Questions             |
       | Hero Slider           | hero-slider | Design news before it’s polished       |
       | Counters              | counters    | Stories published                      |
-      | Feature Cards         | feature     | Multilingual                           |
+      | Feature Cards         | feature     | More From The Rightup                  |
       | Call to Action Banner | cta-banner  | Get the Work Before It’s Polished      |
 
   # The same pattern can be inserted more than once from the Library, each copy

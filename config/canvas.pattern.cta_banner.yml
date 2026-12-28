@@ -106,9 +106,9 @@ component_tree:
       variant: btn-primary
       outline: false
       size: btn-md
-      label: 'Contact Us'
+      label: 'Get the Newsletter'
       href:
-        uri: 'internal:/contact-us'
+        uri: 'internal:/newsletter'
         options: {  }
       disabled: false
       icon: none

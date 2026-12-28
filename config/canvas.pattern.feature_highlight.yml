@@ -89,7 +89,7 @@ component_tree:
     component_version: c4ddb22de87220b3
     inputs:
       text:
-        value: '<p>Every story is reported first-hand, with the studio named and the work shown. You will find Password Policy, Security Review, Security Kit, and Username Enumeration Prevention are installed and configured to secure your site. Honeypot is also being used to lock your forms from spam bots.</p>'
+        value: '<p>Every story is reported first-hand, with the studio named and the work shown. Quotes are checked with the people who said them, and corrections stay on the page.</p>'
         format: canvas_html_block
       text_size: none
       text_color: text-subtle-text
