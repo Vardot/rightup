@@ -46,7 +46,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 2
-      pager_offset: 1
       exposed: {}
   - parent_uuid: c0462517-32da-53ad-80e1-f3e0585ec463
     slot: col_2
@@ -85,7 +84,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 2
-      pager_offset: 3
       exposed: {}
   - parent_uuid: d2151ce1-2792-5420-81a1-81f003cf87c8
     slot: col_2
@@ -96,7 +94,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 5
-      pager_offset: 5
       exposed: {}
   - uuid: 15a1e1ce-7c86-5a22-bacc-f425096c97e4
     component_id: sdc.vartheme_bs5_rightup.section
@@ -186,7 +183,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 3
-      pager_offset: 1
       exposed: {}
   - uuid: 2d6cab47-5a13-5b63-9558-f5f4a61e230b
     component_id: sdc.vartheme_bs5_rightup.section
@@ -258,13 +254,12 @@ default:
   - parent_uuid: b55335df-9a09-53a6-b74e-017792e3c579
     slot: col_1
     uuid: 360a8636-a8ec-55c4-bf50-509c3bdffcda
-    component_id: block.views_block.rightup_news-latest_grid
+    component_id: block.views_block.rightup_news-latest_more
     inputs:
-      label: 'News: Latest stories grid'
+      label: 'News: Latest stories: more'
       label_display: '0'
       views_label: ''
       items_per_page: 6
-      pager_offset: 10
       exposed: {}
   - uuid: 939ae392-a6ff-5ffa-92ae-697b3f56d091
     component_id: sdc.vartheme_bs5_rightup.section
@@ -285,7 +280,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 4
-      pager_offset: 4
       exposed: {}
   - uuid: 86f8c8f4-f3f9-5e09-81a2-662ebcd1e22f
     component_id: sdc.vartheme_bs5_rightup.section
