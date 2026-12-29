@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Follow the components of Vartheme BS5 Rightup 1.0.20
   ([#3639445](https://git.drupalcode.org/project/rightup/-/work_items/3639445)).
 
+### Fixed
+- Show other stories in every list of the homepage after the page is published in Drupal Canvas. Before, the
+  lists repeated the same stories
+  ([#3639446](https://git.drupalcode.org/project/rightup/-/work_items/3639446)).
+
 ## [1.0.16] - 2026-12-29
 ### Fixed
 - Give the patterns and the articles their own text and working links
