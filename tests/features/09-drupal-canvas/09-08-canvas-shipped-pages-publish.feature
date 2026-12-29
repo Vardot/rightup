@@ -8,7 +8,8 @@ Feature: Drupal Canvas - the shipped pages publish after an edit
   # block that allows the items-per-page override, but stores no count, fails
   # that check with "Items per block must be a number" (Chaos Tools Views makes the
   # override a number field). Each scenario edits a shipped page that carries
-  # such lists, publishes it through the editor and renders it for a visitor.
+  # such lists, publishes it through the editor and renders it for a visitor. The
+  # pattern starts with a second level heading, so the headings stay in order.
 
   Background:
     Given I am a logged in user with the "webmaster" user
@@ -17,12 +18,12 @@ Feature: Drupal Canvas - the shipped pages publish after an edit
   Scenario Outline: a shipped page with Views lists publishes after an edit - <title>
      When I open the "<title>" Canvas page in the editor
       And I open the "Patterns" tab in the Canvas Library
-      And I insert the "Counters" pattern from the Canvas Library
+      And I insert the "Feature Highlight" pattern from the Canvas Library
       And I publish the Canvas page changes through the editor
      Then I am an anonymous user
       And I go to "<path>"
       And wait
-      And I should see "Stories published"
+      And I should see "Reporting Standards"
       And I should not see "The website encountered an unexpected error"
 
     Examples:
