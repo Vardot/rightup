@@ -1,0 +1,34 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_result
+    - field.field.node.podcast.field_content
+    - field.field.node.podcast.field_description
+    - field.field.node.podcast.field_featured_image
+    - field.field.node.podcast.field_host
+    - field.field.node.podcast.field_listen_links
+    - field.field.node.podcast.field_tags
+    - node.type.podcast
+  module:
+    - user
+id: node.podcast.search_result
+targetEntityType: node
+bundle: podcast
+mode: search_result
+content:
+  field_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  content_moderation_control: true
+  field_content: true
+  field_featured_image: true
+  field_host: true
+  field_listen_links: true
+  field_tags: true
+  links: true

@@ -1,0 +1,70 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.vartheme_bs5_rightup.card-featured
+    - canvas.component.sdc.vartheme_bs5_rightup.heading
+    - canvas.component.sdc.vartheme_bs5_rightup.rich-text
+    - core.entity_view_mode.node.search_result
+    - field.field.node.page.field_description
+    - node.type.page
+  module:
+    - node
+    - options
+id: node.page.search_result
+content_entity_type_id: node
+content_entity_type_bundle: page
+content_entity_type_view_mode: search_result
+component_tree:
+  bfb97e5d-e881-5dbc-b606-6732b0c44591:
+    uuid: bfb97e5d-e881-5dbc-b606-6732b0c44591
+    component_id: sdc.vartheme_bs5_rightup.card-featured
+    component_version: 760a4a6c1117384e
+    inputs:
+      media_position: no-media
+      ratio: ratio-4x3
+      fit: object-fit-cover
+      card_border: false
+      corner_style: rounded-0
+      padded: false
+      equal_height: false
+      stretched_link: true
+      link_url:
+        sourceType: host-entity-url
+        absolute: false
+      content_vertical_alignment: align-items-start
+      gutters_between: g-4
+      columns_xs_size: '12_12'
+      columns_sm_size: '12_12'
+      columns_md_size: '04_08'
+      columns_lg_size: '04_08'
+      columns_xl_size: '04_08'
+      columns_xxl_size: '04_08'
+  9e0ee243-ad43-5560-8f38-28e0d0a8cd70:
+    parent_uuid: bfb97e5d-e881-5dbc-b606-6732b0c44591
+    slot: content
+    uuid: 9e0ee243-ad43-5560-8f38-28e0d0a8cd70
+    component_id: sdc.vartheme_bs5_rightup.heading
+    component_version: 0889e2ce906c3164
+    inputs:
+      heading_text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:page␝title␞␟value'
+      level: 2
+  0c17f32e-2f5b-52e4-ba67-1f1cbfaa46b4:
+    parent_uuid: bfb97e5d-e881-5dbc-b606-6732b0c44591
+    slot: content
+    uuid: 0c17f32e-2f5b-52e4-ba67-1f1cbfaa46b4
+    component_id: sdc.vartheme_bs5_rightup.rich-text
+    component_version: 82cd1f087fd469f4
+    inputs:
+      text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:page␝field_description␞␟value'
+      trim: true
+      trim_length: 30
+      trim_units: words
+      suffix: ' ...'
+      strip_html: true
+exposed_slots: {  }
+page_variant: null
