@@ -3,9 +3,39 @@ status: true
 dependencies:
   theme:
     - vartheme_bs5_rightup
-active_version: f5657c2c005b5815
+active_version: d17cd3d44f62984c
 versioned_properties:
   active:
+    settings:
+      prop_field_definitions:
+        container_utility_classes:
+          required: false
+          field_type: string
+          cardinality: -1
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        withContainer:
+          required: false
+          field_type: boolean
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: boolean_checkbox
+          default_value:
+            -
+              value: false
+          expression: ℹ︎boolean␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions:
+        children:
+          title: Children
+          description: 'The content placed inside the container.'
+  f5657c2c005b5815:
     settings:
       prop_field_definitions:
         container_utility_classes:
