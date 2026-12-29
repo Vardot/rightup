@@ -1,0 +1,89 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.vartheme_bs5_rightup.card-featured
+    - canvas.component.sdc.vartheme_bs5_rightup.heading
+    - canvas.component.sdc.vartheme_bs5_rightup.rich-text
+    - canvas.component.sdc.vartheme_bs5_rightup.taxonomy
+    - core.entity_view_mode.node.search_result
+    - field.field.media.image.field_media_image
+    - field.field.node.podcast.field_description
+    - field.field.node.podcast.field_featured_image
+    - image.style.canvas_parametrized_width
+    - media.type.image
+    - node.type.podcast
+  module:
+    - file
+    - media
+    - node
+    - options
+id: node.podcast.search_result
+content_entity_type_id: node
+content_entity_type_bundle: podcast
+content_entity_type_view_mode: search_result
+component_tree:
+  0054376b-ea18-598d-a5f6-2fa041c70321:
+    uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
+    component_id: sdc.vartheme_bs5_rightup.card-featured
+    component_version: 760a4a6c1117384e
+    inputs:
+      media_position: start
+      media_image:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:podcast␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}'
+      ratio: ratio-4x3
+      fit: object-fit-cover
+      card_border: false
+      corner_style: rounded-0
+      padded: false
+      equal_height: false
+      stretched_link: true
+      link_url:
+        sourceType: host-entity-url
+        absolute: false
+      content_vertical_alignment: align-items-start
+      gutters_between: g-4
+      columns_xs_size: '12_12'
+      columns_sm_size: '12_12'
+      columns_md_size: '04_08'
+      columns_lg_size: '04_08'
+      columns_xl_size: '04_08'
+      columns_xxl_size: '04_08'
+  c13f0da8-ea72-5ca3-bd58-58cd6d5e6b24:
+    parent_uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
+    slot: content
+    uuid: c13f0da8-ea72-5ca3-bd58-58cd6d5e6b24
+    component_id: sdc.vartheme_bs5_rightup.taxonomy
+    component_version: 6c96c2405efc9655
+    inputs:
+      label: Podcast
+      no_padding: true
+  751a5a4b-c944-5653-8513-f44fd3561149:
+    parent_uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
+    slot: content
+    uuid: 751a5a4b-c944-5653-8513-f44fd3561149
+    component_id: sdc.vartheme_bs5_rightup.heading
+    component_version: 0889e2ce906c3164
+    inputs:
+      heading_text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:podcast␝title␞␟value'
+      level: 2
+  0b2b8a2f-b757-595f-9917-440e402160b9:
+    parent_uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
+    slot: content
+    uuid: 0b2b8a2f-b757-595f-9917-440e402160b9
+    component_id: sdc.vartheme_bs5_rightup.rich-text
+    component_version: 82cd1f087fd469f4
+    inputs:
+      text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:podcast␝field_description␞␟value'
+      trim: true
+      trim_length: 30
+      trim_units: words
+      suffix: ' ...'
+      strip_html: true
+exposed_slots: {  }
+page_variant: null

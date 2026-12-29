@@ -62,6 +62,14 @@ Feature: Frontend Pages - Search page
       And current url should have the "keywords" parameter with the "client" value
 
   @check @local @development @staging @production
+  Scenario: Check that a podcast in the results shows its picture and its description
+    Given I am an anonymous user
+     When I go to "/search?keywords=material+world&f[0]=content_type:podcast"
+     Then ".view-display-id-results_block .views-row .card h2" should have text "Material World"
+      And ".view-display-id-results_block .views-row .card img" should have a count of 1
+      And I should see "A deep dive into one material, one fabricator, one episode at a time."
+
+  @check @local @development @staging @production
   Scenario: Check that sorting by Newest keeps the chosen Category tab
     Given I am an anonymous user
      When I go to "/search?keywords=client&f[0]=category:Architecture"

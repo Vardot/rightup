@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ([#3639445](https://git.drupalcode.org/project/rightup/-/work_items/3639445)).
 
 ### Fixed
+- Lay out the search results of Utility pages and podcasts. Before, a page showed its whole text, and a podcast
+  only its name
+  ([#3639447](https://git.drupalcode.org/project/rightup/-/work_items/3639447)).
 - Show other stories in every list of the homepage after the page is published in Drupal Canvas. Before, the
   lists repeated the same stories
   ([#3639446](https://git.drupalcode.org/project/rightup/-/work_items/3639446)).
