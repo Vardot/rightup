@@ -7,6 +7,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.16] - 2026-12-29
+### Fixed
+- Give the patterns and the articles their own text and working links
+  ([#3636084](https://git.drupalcode.org/project/rightup/-/work_items/3636084)).
+- Require the category of a news post and the number of an episode. Without them, visitors saw an error on
+  the page and on the front page
+  ([#3639443](https://git.drupalcode.org/project/rightup/-/work_items/3639443)).
+- Give Utility pages a title, and name the author in the browser title of an author page
+  ([#3639443](https://git.drupalcode.org/project/rightup/-/work_items/3639443)).
+- Follow the design on articles: the lists beside and below, the name under a quote, the share icons, and
+  the space above the footer
+  ([#3639443](https://git.drupalcode.org/project/rightup/-/work_items/3639443)).
+- Make the patterns copies of the header, the footer, the cards and the banner of the site
+  ([#3639443](https://git.drupalcode.org/project/rightup/-/work_items/3639443)).
+- Keep one order in the search results. Before, some results showed twice, and others never
+  ([#3639443](https://git.drupalcode.org/project/rightup/-/work_items/3639443)).
+- Show the title of every page: error pages, web forms, tag pages, listings and profiles had none
+  ([#3639256](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639256)).
+- Repair display faults on phones: the text on hero slides, featured and overlay cards, the checkboxes of
+  web forms, and the side spacing of sections
+  ([#3639256](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639256)).
+- Keep one tab open, and show the sample tabs in the editor only
+  ([#3639257](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639257)).
+- A change to the header, the footer or another layout can be published right after the installation.
+  Before, it was refused until the caches had been rebuilt
+  ([#3639613](https://git.drupalcode.org/project/varbase_components/-/work_items/3639613)).
+- Empty the caches at the very end of an installation. Before, a visit in its last seconds could leave the
+  new site with the layouts of that moment until the caches were rebuilt
+  ([#3638959](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638959)).
+- The status report of a new site no longer calls its layouts invalid when cron ran during the installation
+  ([#3638962](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638962)).
+- The search of a new site finds the text of lists also when cron ran during the installation
+  ([#3638963](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638963)).
+- Give the search index and the cron an empty session after a response. Publishing a page with a listing or
+  a form no longer logs errors, and the search index gets the whole text of the page
+  ([#3638961](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638961)).
+- Give new sites the fallback text format of Drupal. Before, a text that was saved without a format was not
+  printed, and the log got an alert
+  ([#3629533](https://git.drupalcode.org/project/varbase_editor_base/-/work_items/3629533)).
+- Load an image as soon as its edge shows, like the next card of a slider. Before, the edge stayed empty
+  ([#3639155](https://git.drupalcode.org/project/drimage_improved/-/work_items/3639155)).
+- Show an image with a fixed aspect ratio, like in a list of podcast episodes, on a development site.
+  Before, an error stood in its place
+  ([#3639157](https://git.drupalcode.org/project/drimage_improved/-/work_items/3639157)).
+- Give new sites the date formats of the formatter "Smart Date". Before, a page that printed a date in this
+  format showed an error
+  ([#3634045](https://git.drupalcode.org/project/varbase_admin_base/-/work_items/3634045)).
+- Call the link to the Drupal CMS documentation "Documentation". Before, the administration menu had two
+  entries called "Help"
+  ([#3634043](https://git.drupalcode.org/project/varbase_admin_base/-/work_items/3634043)).
+- Show the text of a hero slide in full on phones, and let the image fill the slide. The button was cut off
+  on a small screen
+  ([#3639255](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639255)).
+### Changed
+- Test the template on Drupal CMS as it is released, without any patches
+  ([#3639444](https://git.drupalcode.org/project/rightup/-/work_items/3639444)).
+- Require Varbase Admin Base 1.0.11, Varbase Content Base 1.0.10, Varbase Editor Base 1.0.4 and Vartheme
+  BS5 Rightup 1.0.19.
+
 ## [1.0.15] - 2026-12-28
 ### Fixed
 - A visit during the installation no longer leaves the new site on an HTTP 500 until the caches are rebuilt:
