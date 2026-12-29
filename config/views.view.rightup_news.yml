@@ -28,7 +28,7 @@ dependencies:
 id: rightup_news
 label: 'News lists'
 module: views
-description: 'News lists for the home and category landing pages. Each Canvas placement sets the category, offset and count.'
+description: 'News lists for the home and category landing pages. Each display sets its offset. Each Canvas placement sets the category and the count.'
 tag: ''
 base_table: node_field_data
 base_field: nid
@@ -392,7 +392,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -553,7 +553,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -681,7 +681,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -846,7 +846,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -872,7 +872,7 @@ display:
       pager:
         type: some
         options:
-          offset: 0
+          offset: 1
           items_per_page: 3
       sorts:
         entityqueue_relationship_in_queue:
@@ -978,7 +978,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1004,7 +1004,7 @@ display:
       pager:
         type: some
         options:
-          offset: 0
+          offset: 4
           items_per_page: 4
       sorts:
         entityqueue_relationship_in_queue:
@@ -1106,7 +1106,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1165,7 +1165,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1227,7 +1227,69 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
+        pager: '0'
+        hide_fields: '0'
+        sort_fields: '0'
+        configure_filters: configure_filters
+        disable_filters: '0'
+        configure_sorts: '0'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  latest_more:
+    id: latest_more
+    display_title: 'Latest stories: more'
+    display_plugin: block
+    position: 18
+    display_options:
+      title: ''
+      pager:
+        type: some
+        options:
+          offset: 10
+          items_per_page: 6
+      style:
+        type: components_views_style
+        options:
+          uses_fields: false
+          component_id: 'vartheme_bs5_rightup:views-view-grid'
+          rows_slot: rows
+          prop_mappings:
+            grid_utility_classes: 'gx-4 gy-4'
+            column_utility_classes: ''
+            col_xs: col-12
+            col_sm: ''
+            col_md: col-md-4
+            col_lg: ''
+            col_xl: ''
+            col_xxl: ''
+            column_divider: ''
+            attributes: ''
+      row:
+        type: 'entity:node'
+        options:
+          relationship: none
+          view_mode: rightup_teaser
+      defaults:
+        title: false
+        pager: false
+        style: false
+        row: false
+      display_description: ''
+      exposed_block: true
+      display_extenders: {  }
+      block_description: 'News: Latest stories: more'
+      block_category: 'Lists (Views)'
+      block_hide_empty: true
+      allow:
+        items_per_page: true
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1462,7 +1524,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1701,7 +1763,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -1933,7 +1995,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2156,7 +2218,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2391,7 +2453,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2506,7 +2568,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2532,7 +2594,7 @@ display:
       pager:
         type: some
         options:
-          offset: 0
+          offset: 3
           items_per_page: 2
       sorts:
         entityqueue_relationship_in_queue:
@@ -2626,7 +2688,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2652,7 +2714,7 @@ display:
       pager:
         type: some
         options:
-          offset: 0
+          offset: 1
           items_per_page: 2
       sorts:
         entityqueue_relationship_in_queue:
@@ -2742,7 +2804,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'
@@ -2768,7 +2830,7 @@ display:
       pager:
         type: some
         options:
-          offset: 0
+          offset: 5
           items_per_page: 5
       sorts:
         entityqueue_relationship_in_queue:
@@ -2858,7 +2920,7 @@ display:
       block_hide_empty: true
       allow:
         items_per_page: true
-        offset: offset
+        offset: '0'
         pager: '0'
         hide_fields: '0'
         sort_fields: '0'

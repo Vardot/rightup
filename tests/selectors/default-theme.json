@@ -26,7 +26,7 @@
     "more stories": ".view-id-rightup_news.view-display-id-more",
     "editors' picks": ".view-id-rightup_news.view-display-id-editors_picks",
     "latest stories": ".view-id-rightup_news.view-display-id-latest",
-    "home latest stories": ".view-id-rightup_news.view-display-id-latest_grid",
+    "home latest stories": ".view-id-rightup_news.view-display-id-latest_more",
     "top story": ".view-id-rightup_news.view-display-id-top_hero",
     "top side stories": ".view-id-rightup_news.view-display-id-top_side",
     "top story pair": ".view-id-rightup_news.view-display-id-top_pair",
