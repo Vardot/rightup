@@ -25,7 +25,7 @@ Feature: Frontend Pages - Podcasts page
       And the "<show>" podcast card should show its summary
       And the "<show>" podcast card should show "<count> Episodes"
       And the "<show>" link in the "<show>" podcast card should go to "<path>"
-      And the "View Show" link in the "<show>" podcast card should go to "<path>"
+      And the "View Show <show>" link in the "<show>" podcast card should go to "<path>"
 
     Examples:
       | show           | count | path                     |
@@ -40,6 +40,6 @@ Feature: Frontend Pages - Podcasts page
   Scenario: Check that a podcast card opens its show
     Given I am an anonymous user
      When I go to "/podcasts"
-      And I click "View Show" in the "Field Notes" podcast card
+      And I click "View Show Field Notes" in the "Field Notes" podcast card
      Then the url should match "/podcasts/field-notes$"
       And I should see "Field Notes"

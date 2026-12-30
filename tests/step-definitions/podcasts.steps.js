@@ -206,10 +206,10 @@ Then(/^the "([^"]+)" should show an image with a text alternative$/, async funct
  * Assert a link inside a podcast card goes to a path.
  *
  * Example #1: Then the "Last Call" link in the "Last Call" podcast card should go to "/podcasts/last-call"
- * Example #2: And the "View Show" link in the "Last Call" podcast card should go to "/podcasts/last-call"
+ * Example #2: And the "View Show Last Call" link in the "Last Call" podcast card should go to "/podcasts/last-call"
  * Example #3: Then the "Field Notes" link in the "Field Notes" podcast card should go to "/podcasts/field-notes"
- * Example #4: And the "View Show" link in the "Field Notes" podcast card should go to "/podcasts/field-notes"
- * Example #5: Then the "View Show" link in the "The Long Table" podcast card should go to "/podcasts/long-table"
+ * Example #4: And the "View Show Field Notes" link in the "Field Notes" podcast card should go to "/podcasts/field-notes"
+ * Example #5: Then the "View Show The Long Table" link in the "The Long Table" podcast card should go to "/podcasts/long-table"
  */
 Then(/^the "([^"]+)" link in the "([^"]+)" podcast card should go to "([^"]+)"$/, async function (text, title, path) {
   const link = podcastCard(this, title).locator('a').filter({ hasText: new RegExp(`^\\s*${text}\\s*$`) }).first();
@@ -220,10 +220,10 @@ Then(/^the "([^"]+)" link in the "([^"]+)" podcast card should go to "([^"]+)"$/
 /**
  * Follow a link inside a podcast card.
  *
- * Example #1: When I click "View Show" in the "Field Notes" podcast card
+ * Example #1: When I click "View Show Field Notes" in the "Field Notes" podcast card
  * Example #2: And I click "Last Call" in the "Last Call" podcast card
- * Example #3: When we click "View Show" in the "Office Hours" podcast card
- * Example #4: And I click "View Show" in the "Small Practice" podcast card
+ * Example #3: When we click "View Show Office Hours" in the "Office Hours" podcast card
+ * Example #4: And I click "View Show Small Practice" in the "Small Practice" podcast card
  * Example #5: When I click "The Long Table" in the "The Long Table" podcast card
  */
 When(/^(?:I |we )*click "([^"]+)" in the "([^"]+)" podcast card$/, async function (text, title) {
@@ -830,7 +830,7 @@ Then(/^the page should not scroll horizontally$/, async function () {
  * Tab to a link and assert it shows a visible focus indicator.
  *
  * Example #1: Then the "Last Call" link should show a focus indicator when reached with the keyboard
- * Example #2: And the "View Show" link should show a focus indicator when reached with the keyboard
+ * Example #2: And the "View Show Last Call" link should show a focus indicator when reached with the keyboard
  * Example #3: Then the "No Straight Walls" link should show a focus indicator when reached with the keyboard
  * Example #4: And the "View More Episodes" link should show a focus indicator when reached with the keyboard
  * Example #5: Then the "Field Notes" link should show a focus indicator when reached with the keyboard
@@ -878,7 +878,7 @@ Then(/^every link in the "([^"]+)" should have a readable accessible name$/, asy
 /**
  * Assert every link showing a text is announced by exactly that text.
  *
- * Example #1: Then every "View Show" link should be announced as "View Show"
+ * Example #1: Then every "View Show Last Call" link should be announced as "View Show Last Call"
  * Example #2: And every "View More Episodes" link should be announced as "View More Episodes"
  * Example #3: Then every "View All" link should be announced as "View All"
  * Example #4: And every "Read More" link should be announced as "Read More"

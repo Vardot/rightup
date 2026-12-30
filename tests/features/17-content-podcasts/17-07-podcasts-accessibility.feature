@@ -23,7 +23,7 @@ Feature: Quality - Podcasts accessibility
     Given I am an anonymous user
      When I go to "/podcasts"
      Then the "Last Call" link should show a focus indicator when reached with the keyboard
-      And the "View Show" link should show a focus indicator when reached with the keyboard
+      And the "View Show Last Call" link should show a focus indicator when reached with the keyboard
 
   @a11y @local @development @staging @production
   Scenario: The episode rows show where the keyboard focus is
@@ -48,7 +48,8 @@ Feature: Quality - Podcasts accessibility
      Then every link in the "episodes list" should have a readable accessible name
 
   @a11y @local @development @staging @production
-  Scenario: The View Show links are announced by their label alone
+  Scenario: The View Show links are announced with the name of their show
     Given I am an anonymous user
      When I go to "/podcasts"
-     Then every "View Show" link should be announced as "View Show"
+     Then every "View Show Last Call" link should be announced as "View Show Last Call"
+      And every "View Show Field Notes" link should be announced as "View Show Field Notes"
