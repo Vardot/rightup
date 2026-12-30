@@ -64,6 +64,8 @@ Feature: Content Structure - Utility Page
       And I fill in the WYSIWYG field "Content" with the "<p>Ring twice and wait for the buzzer.</p>"
       And I select "Published" from "Save as"
       And I save the content
+    # The message stands in the content, below the header.
+     Then "main .alert-success" should have a count of 1
     Given I am an anonymous user
      When I go to the content I saved
      Then "h1" should have text "House rules for studio visits"

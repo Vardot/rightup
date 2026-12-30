@@ -6,19 +6,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-### Changed
-- Follow the components of Vartheme BS5 Rightup 1.0.20
-  ([#3639445](https://git.drupalcode.org/project/rightup/-/work_items/3639445)).
+
+## [1.0.17] - 2026-12-30
+### Added
+- Support languages that are written from right to left, such as Arabic and Hebrew, in every component
+  ([#3639259](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639259)).
+- CTA: set the size of the button, and open its link in a new tab
+  ([#3639260](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639260)).
 
 ### Fixed
+- Show the errors of a form at its fields only, and every message below the header. Before, a large list of
+  all errors stood above the header
+  ([#3639262](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639262)).
 - Keep the email field of the newsletter form as high as its button on phones, and when it shows an error
   ([#3639449](https://git.drupalcode.org/project/rightup/-/work_items/3639449)).
-- Lay out the search results of Utility pages and podcasts. Before, a page showed its whole text, and a podcast
-  only its name
-  ([#3639447](https://git.drupalcode.org/project/rightup/-/work_items/3639447)).
 - Show other stories in every list of the homepage after the page is published in Drupal Canvas. Before, the
   lists repeated the same stories
   ([#3639446](https://git.drupalcode.org/project/rightup/-/work_items/3639446)).
+- Lay out the search results of Utility pages and podcasts. Before, a page showed its whole text, and a
+  podcast only its name
+  ([#3639447](https://git.drupalcode.org/project/rightup/-/work_items/3639447)).
+- Follow the components of Vartheme BS5 Rightup, so a new site has one version of each component
+  ([#3639445](https://git.drupalcode.org/project/rightup/-/work_items/3639445)).
+- CTA: the text and the address of the button are empty by default. They were "bg-none"
+  ([#3639260](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639260)).
+- Field Tags: print the label as its heading, and put the utility classes on the wrapper
+  ([#3639260](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639260)).
+- Show the icons on the password page. On a development site, the page stopped with an error
+  ([#3639260](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639260)).
+- Card Hero: print the content of the slots "Actions" and "Card media". Before, a component that was dropped
+  into them did not show
+  ([#3627373](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3627373)).
+
+### Changed
+- Require Vartheme BS5 Rightup 1.0.20.
 
 ## [1.0.16] - 2026-12-29
 ### Fixed
