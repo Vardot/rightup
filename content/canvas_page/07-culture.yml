@@ -204,7 +204,7 @@ default:
       ratio: ratio-1x1
       padded: true
       overlay_color: bg-dark
-      overlay_opacity: bg-opacity-25
+      overlay_opacity: bg-opacity-50
       h_align: text-center
       v_align: align-items-center
   - parent_uuid: 109806e6-08c4-5fce-83b6-224056d8597d
