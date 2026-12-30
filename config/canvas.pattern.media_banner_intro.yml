@@ -27,13 +27,13 @@ component_tree:
   4b714aa3-24dd-4e0b-8fda-cb5561527dff:
     uuid: 4b714aa3-24dd-4e0b-8fda-cb5561527dff
     component_id: sdc.vartheme_bs5_rightup.media-banner
-    component_version: 2233a9bacd7d69e9
+    component_version: 4929c2240c59ba80
     inputs:
       container_type: container
       bg_edge2edge: false
       height: ribbon
       flex_position: center-left
-      overlay_bg: bg-dark
+      overlay_bg: gradient
       overlay_opacity: opacity-50
       object_position: center
       padding_inline_start: ps-5
