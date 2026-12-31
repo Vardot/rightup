@@ -45,7 +45,7 @@ component_tree:
     slot: content
     uuid: 89c3c178-09c9-4e2c-809b-829a986a3f01
     component_id: sdc.vartheme_bs5_rightup.date
-    component_version: 3eae6f5d223f6bda
+    component_version: 3bc310ee8259ab02
     inputs:
       date:
         sourceType: entity-field

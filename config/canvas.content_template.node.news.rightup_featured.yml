@@ -32,21 +32,22 @@ component_tree:
   18a74a54-1676-4f62-8aa2-d8f7a0c638e8:
     uuid: 18a74a54-1676-4f62-8aa2-d8f7a0c638e8
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_image:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}'
-      ratio: ratio-4x3
+      ratio: ratio-16x9
       link_url:
         sourceType: host-entity-url
         absolute: false
       content_vertical_alignment: align-items-center
-      gutters_between: g-4
+      gutters_between: 'g-4 g-lg-6'
       columns_md_size: '07_05'
       columns_lg_size: '07_05'
       columns_xl_size: '07_05'
       columns_xxl_size: '07_05'
+      padded: true
   c062925d-e968-4398-8899-57ef3753195e:
     parent_uuid: 18a74a54-1676-4f62-8aa2-d8f7a0c638e8
     slot: content
@@ -62,12 +63,12 @@ component_tree:
     slot: content
     uuid: d4b39517-441f-4d3d-8cdc-2aaa8915c71f
     component_id: sdc.vartheme_bs5_rightup.taxonomy
-    component_version: 6c96c2405efc9655
+    component_version: 4db27a0ec07102df
     inputs:
       label:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_news_categories␞0␟entity␜␜entity:taxonomy_term:news_categories␝name␞␟value'
-      size: taxonomy-sm
+      size: taxonomy-lg
       color: text-tertiary
       no_padding: true
       justify_content: justify-content-center
@@ -82,7 +83,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝title␞␟value'
       level: 2
-      text_size: h1
+      text_size: display-3
       align: text-center
       url:
         sourceType: host-entity-url
@@ -97,20 +98,19 @@ component_tree:
       text:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_description␞␟value'
-      text_size: fs-5
       text_color: text-body
   89032257-d1d6-45d1-8d79-a4babbe8840f:
     parent_uuid: c062925d-e968-4398-8899-57ef3753195e
     slot: content
     uuid: 89032257-d1d6-45d1-8d79-a4babbe8840f
     component_id: sdc.vartheme_bs5_rightup.byline
-    component_version: cc4869187f83aa8b
+    component_version: fdaa6a81fc196ff8
     inputs:
       author:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝uid␞␟entity␜␜entity:user␝name␞␟value'
       size: fs-6
-      text_color: text-muted
+      text_color: text-body
 exposed_slots: {  }
 page_variant: null
 

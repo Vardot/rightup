@@ -43,12 +43,12 @@ component_tree:
     slot: content
     uuid: c1a100b9-0f5e-46bc-8ec9-de0096c4ad8f
     component_id: sdc.vartheme_bs5_rightup.taxonomy
-    component_version: 6c96c2405efc9655
+    component_version: 4db27a0ec07102df
     inputs:
       label:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_news_categories␞0␟entity␜␜entity:taxonomy_term:news_categories␝name␞␟value'
-      size: taxonomy-sm
+      size: taxonomy-lg
       color: text-tertiary
       no_padding: true
       justify_content: justify-content-start
@@ -63,7 +63,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝title␞␟value'
       level: 1
-      text_size: h1
+      text_size: display-3
       url:
         sourceType: host-entity-url
         absolute: false

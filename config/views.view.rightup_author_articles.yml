@@ -3,7 +3,7 @@ status: true
 dependencies:
   config:
   - node.type.news
-  - core.entity_view_mode.node.impressed_card_medium
+  - core.entity_view_mode.node.rightup_list_category
   - core.entity_view_mode.user.author_banner
   module:
   - node
@@ -272,13 +272,13 @@ display:
           rows_slot: rows
           prop_mappings:
             title: ''
-            default_row_class: '0'
+            default_row_class: '1'
             attributes: ''
       row:
         type: entity:node
         options:
           relationship: none
-          view_mode: impressed_card_medium
+          view_mode: rightup_list_category
       query:
         type: views_query
         options:
