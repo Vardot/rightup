@@ -19,20 +19,29 @@ component_tree:
   179b3860-636c-4074-a550-fd021ff11904:
     uuid: 179b3860-636c-4074-a550-fd021ff11904
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
       columns: 67-33
-      gutter: gx-5 gy-5
+      gutter: 'gx-6 gy-6'
       padding_block_end: pb-5
       section_header: false
       section_footer: false
       aos_once: false
     label: Section
-  56995c7f-6523-4ef7-af34-246d05eed027:
+  ef24d4d3-3f78-530d-89fc-bf5d96fbd944:
     parent_uuid: 179b3860-636c-4074-a550-fd021ff11904
     slot: col_1
+    uuid: ef24d4d3-3f78-530d-89fc-bf5d96fbd944
+    component_id: sdc.vartheme_bs5_rightup.group
+    component_version: a84c76c20ee7a3da
+    inputs:
+      direction: vertical
+      gap: gap-4
+  56995c7f-6523-4ef7-af34-246d05eed027:
+    parent_uuid: ef24d4d3-3f78-530d-89fc-bf5d96fbd944
+    slot: content
     uuid: 56995c7f-6523-4ef7-af34-246d05eed027
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
@@ -41,8 +50,8 @@ component_tree:
       level: 2
     label: Heading
   e7706d44-4876-4238-9ba5-f16ffb96a42c:
-    parent_uuid: 179b3860-636c-4074-a550-fd021ff11904
-    slot: col_1
+    parent_uuid: ef24d4d3-3f78-530d-89fc-bf5d96fbd944
+    slot: content
     uuid: e7706d44-4876-4238-9ba5-f16ffb96a42c
     component_id: block.webform_block
     component_version: b5dca6ca0519bf1b

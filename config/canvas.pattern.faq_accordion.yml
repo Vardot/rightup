@@ -17,7 +17,7 @@ component_tree:
   204f735b-6824-4fda-8877-792d0ae6a481:
     uuid: 204f735b-6824-4fda-8877-792d0ae6a481
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       container_type: container
       columns: '100'

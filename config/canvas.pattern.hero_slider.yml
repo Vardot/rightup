@@ -31,7 +31,7 @@ component_tree:
   667bdc46-7746-4749-8fff-590df86dfef3:
     uuid: 667bdc46-7746-4749-8fff-590df86dfef3
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: none

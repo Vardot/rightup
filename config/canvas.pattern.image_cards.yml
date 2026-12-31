@@ -35,12 +35,12 @@ component_tree:
   d89509c1-aaf5-4aee-b0c4-c83fca5028f7:
     uuid: d89509c1-aaf5-4aee-b0c4-c83fca5028f7
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
       columns: 25-25-25-25
-      gutter: 'gx-5 gy-5'
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-0
       padding_block_end: pb-5
       margin_block_start: mt-5
@@ -97,7 +97,7 @@ component_tree:
     slot: content
     uuid: 414a0e1f-ce30-4d52-a7b4-edc4b9d59839
     component_id: sdc.vartheme_bs5_rightup.image
-    component_version: 20b07c548b4cf729
+    component_version: e5767546e507cdf1
     inputs:
       media:
         target_uuid: afe93cbe-b34e-46e2-9a7e-45ff6424e105
@@ -121,7 +121,6 @@ component_tree:
       text:
         value: '<p>Architects who want to know how a building was argued over before it was built.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   fda214d7-6837-4aba-b4f1-29f00be316a0:
@@ -143,7 +142,7 @@ component_tree:
     slot: content
     uuid: f1d5e5db-4d19-40ef-b0ac-fdceedd06380
     component_id: sdc.vartheme_bs5_rightup.image
-    component_version: 20b07c548b4cf729
+    component_version: e5767546e507cdf1
     inputs:
       media:
         target_uuid: 9390cad4-3619-4c98-94ae-f789202e28be
@@ -167,7 +166,6 @@ component_tree:
       text:
         value: '<p>Product designers looking for the material, the process and the parts that failed.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   611f83d7-3b1c-411a-9cc4-17d5616caec8:
@@ -189,7 +187,7 @@ component_tree:
     slot: content
     uuid: 4dd890a3-8d31-47b6-b681-93a815d7685e
     component_id: sdc.vartheme_bs5_rightup.image
-    component_version: 20b07c548b4cf729
+    component_version: e5767546e507cdf1
     inputs:
       media:
         target_uuid: 34e0d823-b607-4fd8-84af-8516062fe3e2
@@ -213,7 +211,6 @@ component_tree:
       text:
         value: '<p>Artists and curators following the work that fills a room.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   1d7a48f3-ad37-46f9-8ebc-081a3137cb38:
@@ -235,7 +232,7 @@ component_tree:
     slot: content
     uuid: 164593e1-114a-4103-bb6d-90f1076d4878
     component_id: sdc.vartheme_bs5_rightup.image
-    component_version: 20b07c548b4cf729
+    component_version: e5767546e507cdf1
     inputs:
       media:
         target_uuid: 02f79969-1865-4c03-9920-488972ff170d
@@ -259,7 +256,6 @@ component_tree:
       text:
         value: '<p>Studios deciding what to make next, and what to leave out.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   0bdbfc24-7f96-41b3-b253-02112876b608:
