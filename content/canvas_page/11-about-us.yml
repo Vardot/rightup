@@ -14,21 +14,22 @@ default:
   title:
   - value: About Us
   components:
-  - uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
+  - uuid: 3077ebb5-5289-5ef4-afc5-39f5055da534
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
       columns: 67-33
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
+      padding_block_end: pb-3
+  - parent_uuid: 3077ebb5-5289-5ef4-afc5-39f5055da534
     slot: col_1
     uuid: 664231ca-e719-558d-ae8e-3e6be4ec6a9b
     component_id: block.system_breadcrumb_block
     inputs:
       label: Breadcrumbs
       label_display: '0'
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
+  - parent_uuid: 3077ebb5-5289-5ef4-afc5-39f5055da534
     slot: col_1
     uuid: 69b2517c-ec19-5519-b5e0-bd5668e5cf2d
     component_id: sdc.vartheme_bs5_rightup.heading
@@ -36,8 +37,30 @@ default:
       heading_text: About Us
       level: 1
       text_size: h1
+  - uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
+    component_id: sdc.vartheme_bs5_rightup.section
+    inputs:
+      container_type: container
+      columns: 67-33
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      gutter: 'gx-6 gy-6'
   - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
     slot: col_1
+    uuid: 0d74bda2-d074-59e2-8d12-4a3a3c8c11fe
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-5
+  - parent_uuid: 0d74bda2-d074-59e2-8d12-4a3a3c8c11fe
+    slot: content
+    uuid: 5460def8-5d9a-57f0-8776-f15e8cd6d1e9
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+  - parent_uuid: 5460def8-5d9a-57f0-8776-f15e8cd6d1e9
+    slot: content
     uuid: 255810c4-8318-5405-a475-33802a1fc31a
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -48,8 +71,8 @@ default:
           process — not a takedown, just an honest account of how the work really gets made.</p>'
         format: canvas_html_block
       text_color: text-body
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
-    slot: col_1
+  - parent_uuid: 5460def8-5d9a-57f0-8776-f15e8cd6d1e9
+    slot: content
     uuid: 371df731-fa29-5dc7-8cd3-464c54e0f136
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -60,8 +83,8 @@ default:
           it went smoothly.</p>
         format: canvas_html_block
       text_color: text-body
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
-    slot: col_1
+  - parent_uuid: 0d74bda2-d074-59e2-8d12-4a3a3c8c11fe
+    slot: content
     uuid: c5054354-1f26-5b01-a4b6-dad1a4cbb664
     component_id: sdc.vartheme_bs5_rightup.image
     inputs:
@@ -72,8 +95,15 @@ default:
       ratio: ratio-16x9
       fit: object-fit-cover
       width: w-100
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
-    slot: col_1
+  - parent_uuid: 0d74bda2-d074-59e2-8d12-4a3a3c8c11fe
+    slot: content
+    uuid: 15102190-a318-5ef7-8fe4-2517a4c71e24
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+  - parent_uuid: 15102190-a318-5ef7-8fe4-2517a4c71e24
+    slot: content
     uuid: fe3d076b-4500-5c42-9a9d-1b515d331905
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -84,8 +114,8 @@ default:
           run, not funded by any single studio or firm, and sponsored content is always labeled as such.</p>
         format: canvas_html_block
       text_color: text-body
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
-    slot: col_1
+  - parent_uuid: 15102190-a318-5ef7-8fe4-2517a4c71e24
+    slot: content
     uuid: 037d3490-378d-5242-8cbc-3304ce194ade
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -94,8 +124,8 @@ default:
           the whole operation.</p>
         format: canvas_html_block
       text_color: text-body
-  - parent_uuid: 1b450ac8-732a-5462-a61f-c33e1bfa9575
-    slot: col_1
+  - parent_uuid: 0d74bda2-d074-59e2-8d12-4a3a3c8c11fe
+    slot: content
     uuid: d5ee9794-2a20-5e90-93b3-43af581d8bcc
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -107,22 +137,32 @@ default:
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: 67-33
+      columns: '100'
       bg_edge2edge: true
       background_color: bg-accent-subtle
-      vertical_alignment: align-items-center
-      padding_block_start: pt-4
-      padding_block_end: pb-4
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      margin_block_start: mt-5
   - parent_uuid: 5ee0bc2f-bb05-5937-bb46-81846bf7345d
     slot: col_1
+    uuid: efefee8c-3ed0-5ec1-a1f7-3c581f109c21
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: horizontal
+      gap: gap-5
+      wrap: wrap
+      align_items: align-items-center
+      justify_content: justify-content-center
+  - parent_uuid: efefee8c-3ed0-5ec1-a1f7-3c581f109c21
+    slot: content
     uuid: 47e26e41-f30a-563d-86f9-25ec5a5d38bd
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: The best of The Rightup, delivered to you weekly.
       level: 2
-      text_size: h4
-  - parent_uuid: 5ee0bc2f-bb05-5937-bb46-81846bf7345d
-    slot: col_2
+      text_size: display-4
+  - parent_uuid: efefee8c-3ed0-5ec1-a1f7-3c581f109c21
+    slot: content
     uuid: ab15733e-8254-5d96-857a-6f0771aace2c
     component_id: block.webform_block
     inputs:
