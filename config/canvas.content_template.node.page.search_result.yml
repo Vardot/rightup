@@ -19,7 +19,7 @@ component_tree:
   bfb97e5d-e881-5dbc-b606-6732b0c44591:
     uuid: bfb97e5d-e881-5dbc-b606-6732b0c44591
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_position: no-media
       ratio: ratio-4x3
@@ -33,7 +33,7 @@ component_tree:
         sourceType: host-entity-url
         absolute: false
       content_vertical_alignment: align-items-start
-      gutters_between: g-4
+      gutters_between: 'g-2 g-lg-3'
       columns_xs_size: '12_12'
       columns_sm_size: '12_12'
       columns_md_size: '04_08'
@@ -51,6 +51,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:page␝title␞␟value'
       level: 2
+      text_size: h3
   0c17f32e-2f5b-52e4-ba67-1f1cbfaa46b4:
     parent_uuid: bfb97e5d-e881-5dbc-b606-6732b0c44591
     slot: content

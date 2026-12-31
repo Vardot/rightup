@@ -32,7 +32,7 @@ component_tree:
   2f51ec6a-5560-4bfb-b9a2-1c0d6ade5d50:
     uuid: 2f51ec6a-5560-4bfb-b9a2-1c0d6ade5d50
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_position: start
       media_image:
@@ -49,7 +49,7 @@ component_tree:
         sourceType: host-entity-url
         absolute: false
       content_vertical_alignment: align-items-start
-      gutters_between: g-4
+      gutters_between: 'g-2 g-lg-3'
       columns_xs_size: "12_12"
       columns_sm_size: "12_12"
       columns_md_size: "04_08"
@@ -61,7 +61,7 @@ component_tree:
     slot: content
     uuid: 7fe74d8e-c7e7-41b9-90cb-4c55b5f0b7e5
     component_id: sdc.vartheme_bs5_rightup.taxonomy
-    component_version: 6c96c2405efc9655
+    component_version: 4db27a0ec07102df
     inputs:
       label:
         sourceType: entity-field
@@ -78,6 +78,7 @@ component_tree:
         sourceType: entity-field
         expression: "\u2139\uFE0E\u241Centity:node:news\u241Dtitle\u241E\u241Fvalue"
       level: 2
+      text_size: h3
   3d296e31-1f14-4903-8d96-e3e5a1b27252:
     parent_uuid: 2f51ec6a-5560-4bfb-b9a2-1c0d6ade5d50
     slot: content
@@ -98,7 +99,7 @@ component_tree:
     slot: content
     uuid: e23f2cc3-2aa0-457b-a315-9f8114d970ae
     component_id: sdc.vartheme_bs5_rightup.byline
-    component_version: cc4869187f83aa8b
+    component_version: fdaa6a81fc196ff8
     inputs:
       author:
         sourceType: entity-field
