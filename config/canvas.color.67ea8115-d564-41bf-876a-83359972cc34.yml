@@ -7,10 +7,10 @@ cssVariable: '--bs-highlight-color'
 value:
   colorSpace: srgb
   components:
-    - 0.141176
-    - 0.141176
-    - 0.141176
+    - 0.0
+    - 0.0
+    - 0.0
   alpha: null
-  hex: '#242424'
+  hex: '#000000'
 displayFormat: hex
 weight: 20

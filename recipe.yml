@@ -1742,7 +1742,8 @@ config:
             /* Brand kit: Canvas brand kit colours are Bootstrap 5.3 colour variables (--bs-primary,
                --bs-body-color, --bs-link-color...). The theme reads most of them directly; this CSS derives
                what Bootstrap compiles as literals or rgb triplets, so those follow too. At the shipped
-               colours every derived value equals the theme's own, so nothing changes until a colour does. */
+               colours every derived value equals the theme's own, so nothing changes until a colour does.
+               The theme sets the look of a field with the focus. */
             :root:root {
               --bs-focus-ring-color: color-mix(in srgb, var(--bs-primary) 25%, transparent);
             }
@@ -2036,7 +2037,6 @@ config:
             .list-group.list-group { --bs-list-group-active-bg: var(--bs-primary); --bs-list-group-active-border-color: var(--bs-primary); }
             .dropdown-menu.dropdown-menu { --bs-dropdown-link-active-bg: var(--bs-primary); }
             .form-check-input.form-check-input:checked { background-color: var(--bs-primary); border-color: var(--bs-primary); }
-            .form-control.form-control:focus, .form-select.form-select:focus, .form-check-input.form-check-input:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color); }
             .nav-link.nav-link:focus-visible { box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color); }
             .form-range.form-range::-webkit-slider-thumb { background-color: var(--bs-primary); }
             .form-range.form-range::-moz-range-thumb { background-color: var(--bs-primary); }
