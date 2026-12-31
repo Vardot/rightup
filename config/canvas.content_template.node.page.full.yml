@@ -13,21 +13,19 @@ content_entity_type_id: node
 content_entity_type_bundle: page
 content_entity_type_view_mode: full
 component_tree:
-  7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21:
-    uuid: 7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21
+  bf046fca-75a8-5a47-b05b-f3ff0accd453:
+    uuid: bf046fca-75a8-5a47-b05b-f3ff0accd453
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 038d91867e142dd2
+    component_version: 3651aa5ee53ee97a
     inputs:
       container_type: container
-      columns: '100'
-      bg_edge2edge: false
-      section_header: true
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-      margin_block_end: mb-4
+      columns: 67-33
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
+      padding_block_end: pb-3
   2f9b6c1e-83d4-4d0b-8a1f-5b7e9d3c4a62:
-    parent_uuid: 7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21
-    slot: header_slot
+    parent_uuid: bf046fca-75a8-5a47-b05b-f3ff0accd453
+    slot: col_1
     uuid: 2f9b6c1e-83d4-4d0b-8a1f-5b7e9d3c4a62
     component_id: block.system_breadcrumb_block
     component_version: 0d7e961dd03aa710
@@ -35,7 +33,7 @@ component_tree:
       label: Breadcrumbs
       label_display: '0'
   b8e47d30-6f15-4b92-b0c8-1e2a7f5d9c83:
-    parent_uuid: 7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21
+    parent_uuid: bf046fca-75a8-5a47-b05b-f3ff0accd453
     slot: col_1
     uuid: b8e47d30-6f15-4b92-b0c8-1e2a7f5d9c83
     component_id: sdc.vartheme_bs5_rightup.heading
@@ -46,6 +44,18 @@ component_tree:
         expression: ℹ︎␜entity:node:page␝title␞␟value
       level: 1
       text_size: h1
+  7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21:
+    uuid: 7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21
+    component_id: sdc.vartheme_bs5_rightup.section
+    component_version: 3651aa5ee53ee97a
+    inputs:
+      container_type: container
+      columns: 67-33
+      bg_edge2edge: false
+      section_header: false
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      gutter: 'gx-6 gy-6'
   e05a92f7-1c3b-4e68-9d47-6a8b0f2c5d14:
     parent_uuid: 7c1d0a52-4a0e-4f57-9a53-0d5f0c1b6e21
     slot: col_1

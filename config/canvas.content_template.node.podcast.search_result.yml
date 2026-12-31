@@ -26,7 +26,7 @@ component_tree:
   0054376b-ea18-598d-a5f6-2fa041c70321:
     uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_position: start
       media_image:
@@ -43,7 +43,7 @@ component_tree:
         sourceType: host-entity-url
         absolute: false
       content_vertical_alignment: align-items-start
-      gutters_between: g-4
+      gutters_between: 'g-2 g-lg-3'
       columns_xs_size: '12_12'
       columns_sm_size: '12_12'
       columns_md_size: '04_08'
@@ -55,7 +55,7 @@ component_tree:
     slot: content
     uuid: c13f0da8-ea72-5ca3-bd58-58cd6d5e6b24
     component_id: sdc.vartheme_bs5_rightup.taxonomy
-    component_version: 6c96c2405efc9655
+    component_version: 4db27a0ec07102df
     inputs:
       label: Podcast
       no_padding: true
@@ -70,6 +70,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:podcast␝title␞␟value'
       level: 2
+      text_size: h3
   0b2b8a2f-b757-595f-9917-440e402160b9:
     parent_uuid: 0054376b-ea18-598d-a5f6-2fa041c70321
     slot: content
