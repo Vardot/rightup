@@ -40,7 +40,7 @@ component_tree:
       content_vertical_alignment: align-items-start
       columns_md_size: '12_12'
       columns_lg_size: '12_12'
-      columns_xl_size: '06_06'
+      columns_xl_size: '05_07'
       columns_xxl_size: '06_06'
       gutters_between: 'g-4 g-lg-6'
   9d4e3700-aade-4e3a-87d7-6c4376b0cf74:
