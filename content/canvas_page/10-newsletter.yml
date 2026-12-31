@@ -18,8 +18,10 @@ default:
       columns: 67-33
       bg_edge2edge: true
       background_color: bg-accent-subtle
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-6
+      padding_block_end: pb-6
+      margin_block_end: mb-5
+      gutter: 'gx-6 gy-6'
   - parent_uuid: 0a619cdd-3edd-5bc1-82c7-356e62d8ea8b
     slot: col_1
     uuid: 8c9f6b6a-29ee-56ee-86bd-8e36a8424d7c
@@ -29,21 +31,29 @@ default:
       label_display: '0'
   - parent_uuid: 0a619cdd-3edd-5bc1-82c7-356e62d8ea8b
     slot: col_1
+    uuid: 96d14d36-ca0c-50c8-ac61-08ebc5e408de
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+      margin_block_end: mb-5
+  - parent_uuid: 96d14d36-ca0c-50c8-ac61-08ebc5e408de
+    slot: content
     uuid: 877eefa2-f7c5-59da-a516-286b4043a410
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Get the Work Before It's Polished
       level: 1
       text_size: h1
-  - parent_uuid: 0a619cdd-3edd-5bc1-82c7-356e62d8ea8b
-    slot: col_1
+  - parent_uuid: 96d14d36-ca0c-50c8-ac61-08ebc5e408de
+    slot: content
     uuid: a77bb66b-d25f-54e5-b0a0-2b0f8c6ebc78
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
       text:
         value: <p>One email a week. Studio breakdowns, process notes, and the projects we're watching before anyone else is.</p>
         format: canvas_html_block
-      text_size: fs-5
+      text_size: fs-4
       text_color: text-body
   - parent_uuid: 0a619cdd-3edd-5bc1-82c7-356e62d8ea8b
     slot: col_1
@@ -62,7 +72,7 @@ default:
       container_type: container
       columns: 33-33-33
       section_header: true
-      gutter: gx-4 gy-4
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
   - parent_uuid: 6c352c09-9975-56a4-b1ce-cbe560bd3482
@@ -72,7 +82,8 @@ default:
     inputs:
       text: What You’ll Get
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: 6c352c09-9975-56a4-b1ce-cbe560bd3482
     slot: col_1
     uuid: a421a2b3-bf63-5e29-93b8-7fbd4d780cfe
@@ -88,7 +99,7 @@ default:
     inputs:
       heading_text: Studio Breakdowns
       level: 2
-      text_size: h4
+      text_size: h3
   - parent_uuid: a421a2b3-bf63-5e29-93b8-7fbd4d780cfe
     slot: content
     uuid: b6f90d99-fefb-560a-a434-1394843dd659
@@ -113,7 +124,7 @@ default:
     inputs:
       heading_text: Early Episode Access
       level: 2
-      text_size: h4
+      text_size: h3
   - parent_uuid: f3a199bf-4981-573d-b0bf-6e91089d1ef8
     slot: content
     uuid: e554cc33-a689-5387-8400-609584ce330f
@@ -138,7 +149,7 @@ default:
     inputs:
       heading_text: No Filler
       level: 2
-      text_size: h4
+      text_size: h3
   - parent_uuid: 5c8208b5-9795-5d12-8e77-45e0986c8929
     slot: content
     uuid: 9237a2e3-1b62-51ad-a322-bdcfe8319e76
@@ -155,6 +166,7 @@ default:
       columns: '100'
       section_header: true
       padding_block_end: pb-5
+      padding_block_start: pt-5
   - parent_uuid: 741b1fc0-e106-5859-bd0c-ac009a1806d5
     slot: header_slot
     uuid: f0ab13fb-7f7a-504c-bdbc-69ade0d25b1b
@@ -162,7 +174,8 @@ default:
     inputs:
       text: Recent Issues
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: 741b1fc0-e106-5859-bd0c-ac009a1806d5
     slot: col_1
     uuid: 38d15c3f-3bbd-53f3-8b4d-08b6807ca439

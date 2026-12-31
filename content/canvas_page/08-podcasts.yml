@@ -29,11 +29,13 @@ default:
     inputs:
       container_type: container
       columns: 67-33
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-6
+      padding_block_end: pb-6
       bg_edge2edge: true
       background_color: bg-tertiary
       text_color: text-white
+      margin_block_end: mb-5
+      gutter: 'gx-6 gy-6'
   - parent_uuid: 8c8c5fd1-6317-5b2b-a692-fea1f09f5d59
     slot: col_1
     uuid: 72219da1-a614-5026-88d6-9f0fb560119a
@@ -43,6 +45,13 @@ default:
       label_display: '0'
   - parent_uuid: 8c8c5fd1-6317-5b2b-a692-fea1f09f5d59
     slot: col_1
+    uuid: 193a9f08-7d2d-5994-8c81-99e3c1a2faa7
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+  - parent_uuid: 193a9f08-7d2d-5994-8c81-99e3c1a2faa7
+    slot: content
     uuid: b48b099f-d3bd-507d-859a-12f634aa612e
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
@@ -50,8 +59,8 @@ default:
       level: 1
       text_size: h1
       text_color: text-white
-  - parent_uuid: 8c8c5fd1-6317-5b2b-a692-fea1f09f5d59
-    slot: col_1
+  - parent_uuid: 193a9f08-7d2d-5994-8c81-99e3c1a2faa7
+    slot: content
     uuid: 61c9fc7f-c328-5466-85d4-15dfef6dfab8
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
@@ -59,7 +68,7 @@ default:
         value: <p>Every show from The Rightup, in one place — studio interviews, site walks, and the process notes that never make
           it into a case study. New episodes drop weekly, with no polish added after the fact.</p>
         format: canvas_html_block
-      text_size: fs-5
+      text_size: fs-4
       text_color: text-white
   - uuid: a6923ed9-11cf-5efe-a590-b93d09333661
     component_id: sdc.vartheme_bs5_rightup.section
@@ -67,7 +76,7 @@ default:
       container_type: container
       columns: "100"
       section_header: true
-      gutter: gx-4 gy-4
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
   - parent_uuid: a6923ed9-11cf-5efe-a590-b93d09333661
@@ -77,7 +86,8 @@ default:
     inputs:
       text: Podcasts
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: a6923ed9-11cf-5efe-a590-b93d09333661
     slot: col_1
     uuid: 0b7a4e51-6c3d-5f29-9a44-2d8e77c1b4a0

@@ -11,21 +11,22 @@ default:
   title:
   - value: 'Accessibility'
   components:
-  - uuid: 71889ad7-7b3b-5576-9b3b-eec12ed56fea
+  - uuid: 4bb5e16c-fdd0-5e16-9af2-0c40e7d1fab0
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: '100'
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-  - parent_uuid: 71889ad7-7b3b-5576-9b3b-eec12ed56fea
+      columns: 67-33
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
+      padding_block_end: pb-3
+  - parent_uuid: 4bb5e16c-fdd0-5e16-9af2-0c40e7d1fab0
     slot: col_1
     uuid: c57127f0-33cd-581e-8698-c0d6956aea32
     component_id: block.system_breadcrumb_block
     inputs:
       label: Breadcrumbs
       label_display: '0'
-  - parent_uuid: 71889ad7-7b3b-5576-9b3b-eec12ed56fea
+  - parent_uuid: 4bb5e16c-fdd0-5e16-9af2-0c40e7d1fab0
     slot: col_1
     uuid: 7c85ce6f-ef4d-5919-bf8a-6a805897413a
     component_id: sdc.vartheme_bs5_rightup.heading
@@ -33,6 +34,14 @@ default:
       heading_text: 'Accessibility'
       level: 1
       text_size: h1
+  - uuid: 71889ad7-7b3b-5576-9b3b-eec12ed56fea
+    component_id: sdc.vartheme_bs5_rightup.section
+    inputs:
+      container_type: container
+      columns: 67-33
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      gutter: 'gx-6 gy-6'
   - parent_uuid: 71889ad7-7b3b-5576-9b3b-eec12ed56fea
     slot: col_1
     uuid: 6396af68-d61c-580f-8032-3106837691d5

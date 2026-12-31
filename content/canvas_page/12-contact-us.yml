@@ -17,8 +17,8 @@ default:
       container_type: container
       columns: 67-33
       section_header: true
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
       padding_block_end: pb-5
   - parent_uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
     slot: header_slot
@@ -29,32 +29,46 @@ default:
       label_display: '0'
   - parent_uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
     slot: header_slot
+    uuid: ed6532f9-30ea-5bf9-beef-90804dc9473c
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+      margin_block_end: mb-5
+  - parent_uuid: ed6532f9-30ea-5bf9-beef-90804dc9473c
+    slot: content
     uuid: 38e50530-6e0d-5bd6-aa32-71510d33ea73
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Contact Us
       level: 1
       text_size: h1
-  - parent_uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
-    slot: header_slot
+  - parent_uuid: ed6532f9-30ea-5bf9-beef-90804dc9473c
+    slot: content
     uuid: 9964d078-789e-5652-b44c-d660e67fcaa1
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
       text:
         value: <p>Questions, pitches, corrections or partnership ideas — we read everything.</p>
         format: canvas_html_block
-      text_size: fs-5
+      text_size: fs-4
       text_color: text-body
   - parent_uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
     slot: col_1
+    uuid: 5232531b-3c87-57c7-ac18-01ecb1f09828
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-4
+  - parent_uuid: 5232531b-3c87-57c7-ac18-01ecb1f09828
+    slot: content
     uuid: 59dfb897-5d8c-5f0d-a52f-14505ebe00f5
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Ask us about anything
       level: 2
-      text_size: h3
-  - parent_uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
-    slot: col_1
+  - parent_uuid: 5232531b-3c87-57c7-ac18-01ecb1f09828
+    slot: content
     uuid: 1068ddc2-4d62-563e-8be4-494ec2d45b54
     component_id: block.webform_block
     inputs:

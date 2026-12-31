@@ -22,8 +22,8 @@ default:
       section_header: true
       column_divider: true
       column_divider_color: border-black
-      gutter: gx-4 gy-4
-      padding_block_start: pt-5
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
       padding_block_end: pb-5
   - parent_uuid: c23b9219-5384-5448-980f-f6324abfaab0
     slot: header_slot
@@ -78,8 +78,9 @@ default:
       container_type: container
       columns: '100'
       section_header: true
-      gutter: gx-4 gy-4
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
+      padding_block_end: pb-5
   - parent_uuid: 001621f6-07cb-5f0a-b823-caaded24d525
     slot: header_slot
     uuid: d2761706-32e5-560f-849f-36bdbdc50d42
@@ -87,7 +88,8 @@ default:
     inputs:
       text: More Branding
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: 001621f6-07cb-5f0a-b823-caaded24d525
     slot: col_1
     uuid: 2908e7f1-3b3b-582a-99df-4030ecd1f469
@@ -110,7 +112,7 @@ default:
       container_type: container
       columns: '100'
       section_header: true
-      gutter: gx-4 gy-4
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
   - parent_uuid: 30a48f7d-daca-5a5d-8a84-79e35bed2f23
@@ -120,7 +122,8 @@ default:
     inputs:
       text: Editors' Picks
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: 30a48f7d-daca-5a5d-8a84-79e35bed2f23
     slot: col_1
     uuid: 6e807679-e3cd-5210-8c86-b0adc09b2c60
@@ -141,22 +144,33 @@ default:
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: 67-33
+      columns: '100'
       bg_edge2edge: true
       background_color: bg-accent-subtle
-      vertical_alignment: align-items-center
-      padding_block_start: pt-4
-      padding_block_end: pb-4
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      margin_block_start: mt-5
+      margin_block_end: mb-5
   - parent_uuid: 293df468-2655-533f-bab4-89c5bcfccfdf
     slot: col_1
+    uuid: f6bfcf30-0485-51ca-8dc0-372da59e6b67
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: horizontal
+      gap: gap-5
+      wrap: wrap
+      align_items: align-items-center
+      justify_content: justify-content-center
+  - parent_uuid: f6bfcf30-0485-51ca-8dc0-372da59e6b67
+    slot: content
     uuid: 77797fad-8333-5ae0-9357-6e983e9f18c0
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: The best of The Rightup, delivered to you weekly.
       level: 2
-      text_size: h4
-  - parent_uuid: 293df468-2655-533f-bab4-89c5bcfccfdf
-    slot: col_2
+      text_size: display-4
+  - parent_uuid: f6bfcf30-0485-51ca-8dc0-372da59e6b67
+    slot: content
     uuid: 8a4debc3-c3ec-5326-8895-3ba639293ca9
     component_id: block.webform_block
     inputs:
@@ -170,8 +184,8 @@ default:
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: 75-25
-      gutter: gx-5 gy-5
+      columns: 67-25
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
   - parent_uuid: b1347cf6-95a3-5fe8-883d-0bcfdb6bdb86
@@ -181,7 +195,8 @@ default:
     inputs:
       text: The Latest
       text_size: fs-6
-      border_color: border-black
+      border_color: border-tertiary
+      margin_top: mt-0
   - parent_uuid: b1347cf6-95a3-5fe8-883d-0bcfdb6bdb86
     slot: col_1
     uuid: 2d2d826c-3bad-5aa1-ac7f-b556d9acb02f
@@ -201,10 +216,10 @@ default:
         CANVAS_ENTITY_REFERENCE:
           target_uuid: 81a56c89-31ab-4e1b-8c23-35a1f712c03c
           target_type: media
-      ratio: ratio-1x1
+      ratio: ratio-1x2
       padded: true
       overlay_color: bg-dark
-      overlay_opacity: bg-opacity-50
+      overlay_opacity: bg-opacity-25
       h_align: text-center
       v_align: align-items-center
   - parent_uuid: e4539a81-184a-5101-83c5-4885ae1ea61d
@@ -256,45 +271,48 @@ default:
       background_color: bg-tertiary
       text_color: text-white
       horizontal_alignment: text-center
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-6
+      padding_block_end: pb-6
       padding_inline_start: ps-5
       padding_inline_end: pe-5
   - parent_uuid: e58dd55f-f55a-5d0c-b91a-a563d32538d6
     slot: col_1
+    uuid: 10c0435e-aa81-581f-843c-18bef5f3fc28
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-5
+      align_items: align-items-center
+  - parent_uuid: 10c0435e-aa81-581f-843c-18bef5f3fc28
+    slot: content
+    uuid: 724a3a7d-d34d-571c-9026-8921bfdb9074
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-3
+      align_items: align-items-center
+  - parent_uuid: 724a3a7d-d34d-571c-9026-8921bfdb9074
+    slot: content
     uuid: 60449141-9b02-5f81-bd10-5bbdd3afb9ac
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Design News Before It's Polished
       level: 2
-      text_size: h1
+      text_size: display-2
       text_color: text-white
       align: text-center
-  - parent_uuid: e58dd55f-f55a-5d0c-b91a-a563d32538d6
-    slot: col_1
+  - parent_uuid: 724a3a7d-d34d-571c-9026-8921bfdb9074
+    slot: content
     uuid: eb4cdec6-bdbc-5cd7-bab1-e53069d6dc0a
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
       text:
         value: <p class="text-align-center">One email a week. Studio breakdowns, process notes, and the projects we're watching before anyone else is.</p>
         format: canvas_html_block
-      text_size: fs-5
+      text_size: fs-4
       text_color: text-white
-  - parent_uuid: e58dd55f-f55a-5d0c-b91a-a563d32538d6
-    slot: col_1
-    uuid: 299d2a25-4c8f-5ea4-bcb6-b70316b02de0
-    component_id: sdc.vartheme_bs5_rightup.section
-    inputs:
-      container_type: none
-      columns: 33-33-33
-  - parent_uuid: 299d2a25-4c8f-5ea4-bcb6-b70316b02de0
-    slot: col_1
-    uuid: 93d64a9c-e84c-5d00-bd59-b425928ac5af
-    component_id: sdc.vartheme_bs5_rightup.spacer
-    inputs:
-      size: py-0
-  - parent_uuid: 299d2a25-4c8f-5ea4-bcb6-b70316b02de0
-    slot: col_2
+  - parent_uuid: 10c0435e-aa81-581f-843c-18bef5f3fc28
+    slot: content
     uuid: 48d650a6-2120-5ca2-b5d9-4790d33a9889
     component_id: block.webform_block
     inputs:
@@ -304,11 +322,5 @@ default:
       default_data: ''
       redirect: false
       lazy: false
-  - parent_uuid: 299d2a25-4c8f-5ea4-bcb6-b70316b02de0
-    slot: col_3
-    uuid: 3319a57b-70bb-51d5-846f-84a5eec087f1
-    component_id: sdc.vartheme_bs5_rightup.spacer
-    inputs:
-      size: py-0
   path:
   - alias: /branding

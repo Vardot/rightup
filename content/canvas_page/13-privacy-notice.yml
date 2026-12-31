@@ -11,21 +11,22 @@ default:
   title:
   - value: 'Privacy Notice'
   components:
-  - uuid: 4839756e-ce73-51b5-8de3-e395396b3568
+  - uuid: 05bb2862-ae43-52c8-9619-7eb483476112
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: '100'
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-  - parent_uuid: 4839756e-ce73-51b5-8de3-e395396b3568
+      columns: 67-33
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
+      padding_block_end: pb-3
+  - parent_uuid: 05bb2862-ae43-52c8-9619-7eb483476112
     slot: col_1
     uuid: 11738974-bdec-5494-ad21-9356bfe0c3cd
     component_id: block.system_breadcrumb_block
     inputs:
       label: Breadcrumbs
       label_display: '0'
-  - parent_uuid: 4839756e-ce73-51b5-8de3-e395396b3568
+  - parent_uuid: 05bb2862-ae43-52c8-9619-7eb483476112
     slot: col_1
     uuid: 4cba23f0-8cf4-5d55-98e4-0bff1f04bfc8
     component_id: sdc.vartheme_bs5_rightup.heading
@@ -33,6 +34,14 @@ default:
       heading_text: 'Privacy Notice'
       level: 1
       text_size: h1
+  - uuid: 4839756e-ce73-51b5-8de3-e395396b3568
+    component_id: sdc.vartheme_bs5_rightup.section
+    inputs:
+      container_type: container
+      columns: 67-33
+      padding_block_start: pt-5
+      padding_block_end: pb-5
+      gutter: 'gx-6 gy-6'
   - parent_uuid: 4839756e-ce73-51b5-8de3-e395396b3568
     slot: col_1
     uuid: 5a3df973-be33-56c0-ba39-bacfb88cce18

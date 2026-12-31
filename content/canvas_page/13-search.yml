@@ -11,25 +11,23 @@ default:
   title:
   - value: Search
   components:
-  - uuid: 5829d0cd-2e79-5573-af47-f2409022992f
+  - uuid: fad6b558-0e31-5052-8ae1-f122766f1842
     component_id: sdc.vartheme_bs5_rightup.section
     inputs:
       container_type: container
-      columns: 67-33
-      gutter: gx-5 gy-5
-      vertical_alignment: align-items-start
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-      section_header: true
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: header_slot
+      columns: '100'
+      gutter: 'gx-6 gy-6'
+      padding_block_start: pt-6
+      padding_block_end: pb-6
+  - parent_uuid: fad6b558-0e31-5052-8ae1-f122766f1842
+    slot: col_1
     uuid: 084739a9-b016-5e33-ae6c-50b24c5ccd17
     component_id: block.system_breadcrumb_block
     inputs:
       label: Breadcrumbs
       label_display: '0'
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: header_slot
+  - parent_uuid: fad6b558-0e31-5052-8ae1-f122766f1842
+    slot: col_1
     uuid: 6d366794-a175-5514-a17a-e3988a1c71f9
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
@@ -37,20 +35,24 @@ default:
       level: 1
       text_size: h1
       align: text-start
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: header_slot
+  - parent_uuid: fad6b558-0e31-5052-8ae1-f122766f1842
+    slot: col_1
     uuid: 5c92e553-80ee-57e4-9ad2-806e3a060268
     component_id: block.views_exposed_filter_block.search-results_block
     inputs:
       label_display: '0'
       label: 'Exposed form: search-results_block'
       views_label: ''
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: header_slot
-    uuid: f1e26191-fad3-5385-bfe3-744e251ef277
-    component_id: sdc.vartheme_bs5_rightup.spacer
+  - uuid: 5829d0cd-2e79-5573-af47-f2409022992f
+    component_id: sdc.vartheme_bs5_rightup.section
     inputs:
-      size: py-4
+      container_type: container
+      columns: 67-25
+      gutter: 'gx-6 gy-6'
+      vertical_alignment: align-items-start
+      padding_block_start: pt-0
+      padding_block_end: pb-5
+      section_header: true
   - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
     slot: header_slot
     uuid: ddb48d1a-343c-5697-be9f-013cec6a795b
@@ -70,75 +72,94 @@ default:
       exposed: {}
   - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
     slot: col_2
+    uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    component_id: sdc.vartheme_bs5_rightup.group
+    inputs:
+      direction: vertical
+      gap: gap-0
+      padding_inline_start: ps-4
+      padding_inline_end: pe-4
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: 5675d2d1-1ae6-5c20-8f4a-01b00a50425c
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Category
       level: 2
-      text_size: h6
+      text_size: h5
       font_weight: fw-medium
       align: text-start
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: 3b4c4519-782f-5b50-93eb-703d1a18e0fa
     component_id: block.facet_block.search_category
     inputs:
       label: Category
       label_display: '0'
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: f181e600-cdb2-5610-b3a0-b58e4faab3d4
     component_id: sdc.vartheme_bs5_rightup.divider
     inputs:
       border_width: border-1
       border_color: border-black
       opacity: opacity-100
-      margin_top: mt-3
-      margin_bottom: mb-3
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+      margin_top: mt-2
+      margin_bottom: mb-4
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: c5e45c44-2e3b-5d4a-808d-958e0deda277
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Content Type
       level: 2
-      text_size: h6
+      text_size: h5
       font_weight: fw-medium
       align: text-start
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: 9789470e-ec3d-5d6d-9742-6d4d947618d3
     component_id: block.facet_block.search_content_type
     inputs:
       label: Content Type
       label_display: '0'
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: e3dffab0-5341-5af4-ba66-61d173bd06e9
     component_id: sdc.vartheme_bs5_rightup.divider
     inputs:
       border_width: border-1
       border_color: border-black
       opacity: opacity-100
-      margin_top: mt-3
-      margin_bottom: mb-3
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+      margin_top: mt-2
+      margin_bottom: mb-4
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: 4182975b-10d9-53a6-877c-2ab64c082ec3
     component_id: sdc.vartheme_bs5_rightup.heading
     inputs:
       heading_text: Date Published
       level: 2
-      text_size: h6
+      text_size: h5
       font_weight: fw-medium
       align: text-start
-  - parent_uuid: 5829d0cd-2e79-5573-af47-f2409022992f
-    slot: col_2
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
     uuid: 5bc75de6-7364-553d-8c92-ebd7a7190028
     component_id: block.views_exposed_filter_block.search-date_block
     inputs:
       label: Date Published
       label_display: '0'
       views_label: ''
+  - parent_uuid: f2f9ed7e-a5ee-5397-999e-d7611d7a12c4
+    slot: content
+    uuid: 4ba641a5-57ed-5bc5-ac29-ad8520ad2e30
+    component_id: sdc.vartheme_bs5_rightup.divider
+    inputs:
+      border_width: border-1
+      border_color: border-black
+      opacity: opacity-100
+      margin_top: mt-2
+      margin_bottom: mb-0
   path:
   - alias: /search
