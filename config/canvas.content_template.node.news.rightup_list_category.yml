@@ -1,0 +1,86 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.vartheme_bs5_rightup.card-featured
+    - canvas.component.sdc.vartheme_bs5_rightup.heading
+    - canvas.component.sdc.vartheme_bs5_rightup.taxonomy
+    - canvas.component.sdc.vartheme_bs5_rightup.text
+    - core.entity_view_mode.node.rightup_list_category
+    - field.field.media.image.field_media_image
+    - field.field.node.news.field_description
+    - field.field.node.news.field_featured_image
+    - field.field.node.news.field_news_categories
+    - image.style.canvas_parametrized_width
+    - media.type.image
+    - node.type.news
+    - taxonomy.vocabulary.news_categories
+  module:
+    - file
+    - media
+    - node
+    - options
+    - taxonomy
+    - user
+id: node.news.rightup_list_category
+content_entity_type_id: node
+content_entity_type_bundle: news
+content_entity_type_view_mode: rightup_list_category
+component_tree:
+  aa44ca12-3519-54ad-8f63-8734fcda1ac2:
+    uuid: aa44ca12-3519-54ad-8f63-8734fcda1ac2
+    component_id: sdc.vartheme_bs5_rightup.card-featured
+    component_version: 94fcfc59b14c6d12
+    inputs:
+      media_image:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:news␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}'
+      ratio: ratio-4x3
+      link_url:
+        sourceType: host-entity-url
+        absolute: false
+      content_vertical_alignment: align-items-start
+      columns_md_size: '03_09'
+      columns_lg_size: '03_09'
+      columns_xl_size: '03_09'
+      columns_xxl_size: '03_09'
+  2258235d-66b8-56e0-a71b-e6820412dc93:
+    parent_uuid: aa44ca12-3519-54ad-8f63-8734fcda1ac2
+    slot: content
+    uuid: 2258235d-66b8-56e0-a71b-e6820412dc93
+    component_id: sdc.vartheme_bs5_rightup.taxonomy
+    component_version: 4db27a0ec07102df
+    inputs:
+      label:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:news␝field_news_categories␞0␟entity␜␜entity:taxonomy_term:news_categories␝name␞␟value'
+      no_padding: true
+  6f9c6e47-1deb-5147-aca7-5ab3e723a83a:
+    parent_uuid: aa44ca12-3519-54ad-8f63-8734fcda1ac2
+    slot: content
+    uuid: 6f9c6e47-1deb-5147-aca7-5ab3e723a83a
+    component_id: sdc.vartheme_bs5_rightup.heading
+    component_version: 0889e2ce906c3164
+    inputs:
+      heading_text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:news␝title␞␟value'
+      level: 2
+      text_size: h3
+      url:
+        sourceType: host-entity-url
+        absolute: false
+  d736a300-4998-5fd9-92a5-8dd644c268c7:
+    parent_uuid: aa44ca12-3519-54ad-8f63-8734fcda1ac2
+    slot: content
+    uuid: d736a300-4998-5fd9-92a5-8dd644c268c7
+    component_id: sdc.vartheme_bs5_rightup.text
+    component_version: a67ef6b9d036abac
+    inputs:
+      text:
+        sourceType: entity-field
+        expression: 'ℹ︎␜entity:node:news␝field_description␞␟value'
+      text_color: text-muted
+exposed_slots: {  }
+page_variant: null
+

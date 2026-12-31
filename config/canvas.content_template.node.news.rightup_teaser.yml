@@ -26,7 +26,7 @@ component_tree:
   18ab4c89-20c4-4b6b-86ef-43ec35671bb2:
     uuid: 18ab4c89-20c4-4b6b-86ef-43ec35671bb2
     component_id: sdc.vartheme_bs5_rightup.article-teaser
-    component_version: 20aca1f113c14059
+    component_version: 206562eff18544f3
     inputs:
       media_image:
         sourceType: entity-field
@@ -39,7 +39,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝title␞␟value'
       heading_level: 3
-      heading_size: h4
+      heading_size: h3
       heading_url:
         sourceType: host-entity-url
         absolute: false

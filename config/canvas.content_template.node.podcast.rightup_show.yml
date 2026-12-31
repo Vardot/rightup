@@ -3,6 +3,7 @@ status: true
 dependencies:
   config:
     - canvas.component.sdc.vartheme_bs5_rightup.button
+    - canvas.component.sdc.vartheme_bs5_rightup.group
     - canvas.component.sdc.vartheme_bs5_rightup.heading
     - canvas.component.sdc.vartheme_bs5_rightup.image
     - canvas.component.sdc.vartheme_bs5_rightup.section
@@ -27,19 +28,19 @@ component_tree:
   2167b81c-343d-4421-8fc9-3c22a688d675:
     uuid: 2167b81c-343d-4421-8fc9-3c22a688d675
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 038d91867e142dd2
+    component_version: 3651aa5ee53ee97a
     inputs:
       container_type: none
       columns: 20-80
-      gutter: 'gx-4 gy-4'
-      margin_block_end: mb-4
+      gutter: 'gx-6 gy-6'
+      margin_block_end: mb-5
       vertical_alignment: align-items-center
   c45a845f-e9e2-4030-8319-0434a33709b4:
     parent_uuid: 2167b81c-343d-4421-8fc9-3c22a688d675
     slot: col_1
     uuid: c45a845f-e9e2-4030-8319-0434a33709b4
     component_id: sdc.vartheme_bs5_rightup.image
-    component_version: 20b07c548b4cf729
+    component_version: e5767546e507cdf1
     inputs:
       media:
         sourceType: entity-field
@@ -47,9 +48,28 @@ component_tree:
       ratio: ratio-1x1
       fit: object-fit-cover
       width: w-100
-  b14fc0be-6a63-49b3-8f65-3de87f4b8e20:
+  e737240c-ccaa-5b70-8bc1-895d5cd27147:
     parent_uuid: 2167b81c-343d-4421-8fc9-3c22a688d675
     slot: col_2
+    uuid: e737240c-ccaa-5b70-8bc1-895d5cd27147
+    component_id: sdc.vartheme_bs5_rightup.group
+    component_version: a84c76c20ee7a3da
+    inputs:
+      direction: vertical
+      gap: gap-3
+      align_items: align-items-start
+  d78eeaa7-8e9a-5287-83f0-208efbf937fa:
+    parent_uuid: e737240c-ccaa-5b70-8bc1-895d5cd27147
+    slot: content
+    uuid: d78eeaa7-8e9a-5287-83f0-208efbf937fa
+    component_id: sdc.vartheme_bs5_rightup.group
+    component_version: a84c76c20ee7a3da
+    inputs:
+      direction: vertical
+      gap: gap-0
+  b14fc0be-6a63-49b3-8f65-3de87f4b8e20:
+    parent_uuid: d78eeaa7-8e9a-5287-83f0-208efbf937fa
+    slot: content
     uuid: b14fc0be-6a63-49b3-8f65-3de87f4b8e20
     component_id: sdc.vartheme_bs5_rightup.heading
     component_version: 0889e2ce906c3164
@@ -58,11 +78,11 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:podcast␝title␞␟value'
       level: 2
-      text_size: h1
+      text_size: display-3
       text_color: text-white
   8c8b9b78-7842-4f0f-8572-64fb27c004e8:
-    parent_uuid: 2167b81c-343d-4421-8fc9-3c22a688d675
-    slot: col_2
+    parent_uuid: d78eeaa7-8e9a-5287-83f0-208efbf937fa
+    slot: content
     uuid: 8c8b9b78-7842-4f0f-8572-64fb27c004e8
     component_id: sdc.vartheme_bs5_rightup.text
     component_version: a67ef6b9d036abac
@@ -72,8 +92,8 @@ component_tree:
         expression: 'ℹ︎␜entity:node:podcast␝field_description␞␟value'
       text_color: text-white
   9a583789-8df1-419c-8ee3-9b9a20a2f1f9:
-    parent_uuid: 2167b81c-343d-4421-8fc9-3c22a688d675
-    slot: col_2
+    parent_uuid: e737240c-ccaa-5b70-8bc1-895d5cd27147
+    slot: content
     uuid: 9a583789-8df1-419c-8ee3-9b9a20a2f1f9
     component_id: sdc.vartheme_bs5_rightup.button
     component_version: f7a537484db43170

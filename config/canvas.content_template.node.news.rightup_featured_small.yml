@@ -27,7 +27,7 @@ component_tree:
   bead7a7c-85d8-4670-8b88-ac054e463b7e:
     uuid: bead7a7c-85d8-4670-8b88-ac054e463b7e
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_position: end
       media_image:
@@ -42,17 +42,18 @@ component_tree:
       columns_lg_size: '12_12'
       columns_xl_size: '06_06'
       columns_xxl_size: '06_06'
+      gutters_between: 'g-4 g-lg-6'
   9d4e3700-aade-4e3a-87d7-6c4376b0cf74:
     parent_uuid: bead7a7c-85d8-4670-8b88-ac054e463b7e
     slot: content
     uuid: 9d4e3700-aade-4e3a-87d7-6c4376b0cf74
     component_id: sdc.vartheme_bs5_rightup.taxonomy
-    component_version: 6c96c2405efc9655
+    component_version: 4db27a0ec07102df
     inputs:
       label:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝field_news_categories␞0␟entity␜␜entity:taxonomy_term:news_categories␝name␞␟value'
-      size: taxonomy-sm
+      size: taxonomy-lg
       color: text-tertiary
       no_padding: true
       justify_content: justify-content-start
@@ -67,7 +68,7 @@ component_tree:
         sourceType: entity-field
         expression: 'ℹ︎␜entity:node:news␝title␞␟value'
       level: 3
-      text_size: h4
+      text_size: h3
       url:
         sourceType: host-entity-url
         absolute: false

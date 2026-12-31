@@ -17,7 +17,6 @@ dependencies:
     - entityqueue.entity_queue.rightup_featured
     - entityqueue.entity_queue.rightup_top_stories
     - node.type.news
-    - node.type.podcast
     - node.type.podcast_episode
   module:
     - entityqueue
@@ -341,7 +340,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-grid'
           rows_slot: rows
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4'
+            grid_utility_classes: gx-6 gy-6
             column_utility_classes: ''
             col_xs: col-12
             col_sm: ''
@@ -505,6 +504,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-unformatted'
           rows_slot: rows
           prop_mappings:
+            row_divider_space: '4'
             title: ''
             title_level: ''
             default_row_class: ''
@@ -791,19 +791,12 @@ display:
         type: components_views_style
         options:
           uses_fields: false
-          component_id: 'vartheme_bs5_rightup:views-view-grid'
-          rows_slot: rows
+          component_id: vartheme_bs5_rightup:card-slider
+          rows_slot: cards
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4'
-            column_utility_classes: ''
-            col_xs: col-12
-            col_sm: ''
-            col_md: col-md-4
-            col_lg: ''
-            col_xl: ''
-            col_xxl: ''
-            column_divider: ''
-            attributes: ''
+            id: on-display
+            label: On Display
+            visible_items: '3'
       row:
         type: 'entity:node'
         options:
@@ -927,7 +920,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-grid'
           rows_slot: rows
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4 mt-4'
+            grid_utility_classes: gx-6 gy-6 mt-0
             column_utility_classes: ''
             col_xs: col-12
             col_sm: ''
@@ -1059,6 +1052,7 @@ display:
           component_id: 'vartheme_bs5_rightup:card-slider'
           rows_slot: cards
           prop_mappings:
+            divider_color: border-white
             id: on-display
             label: 'On Display'
             title_color: text-white
@@ -1143,8 +1137,8 @@ display:
           prop_mappings:
             title: ''
             title_level: ''
-            default_row_class: ''
-            row_divider: '1'
+            default_row_class: '1'
+            row_divider: ''
             row_divider_color: ''
             attributes: ''
       row:
@@ -1199,7 +1193,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-grid'
           rows_slot: rows
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4'
+            grid_utility_classes: gx-6 gy-6
             column_utility_classes: ''
             col_xs: col-12
             col_sm: ''
@@ -1261,7 +1255,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-grid'
           rows_slot: rows
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4'
+            grid_utility_classes: gx-6 gy-6
             column_utility_classes: ''
             col_xs: col-12
             col_sm: ''
@@ -1733,7 +1727,7 @@ display:
           component_id: 'vartheme_bs5_rightup:views-view-grid'
           rows_slot: rows
           prop_mappings:
-            grid_utility_classes: 'gx-4 gy-4'
+            grid_utility_classes: gx-6 gy-6
             column_utility_classes: ''
             col_xs: col-12
             col_sm: ''
@@ -1960,9 +1954,9 @@ display:
           prop_mappings:
             title: ''
             title_level: ''
-            default_row_class: ''
-            row_divider: '1'
-            row_divider_color: border-light
+            default_row_class: '1'
+            row_divider: ''
+            row_divider_color: ''
             attributes: ''
       row:
         type: 'entity:node'
@@ -2035,7 +2029,7 @@ display:
           plugin_id: bundle
           operator: in
           value:
-            podcast: podcast
+            podcast_episode: podcast_episode
           group: 1
           exposed: false
           expose:
@@ -2149,11 +2143,51 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        show_status:
+          id: show_status
+          table: node_field_data
+          field: status
+          relationship: field_podcast
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
         title:
           id: title
           table: node_field_data
           field: title
-          relationship: none
+          relationship: field_podcast
           group_type: group
           admin_label: ''
           entity_type: node
@@ -2166,7 +2200,7 @@ display:
           expose:
             operator_id: title_op
             label: Show
-            description: 'The podcast show title, for example Last Call. Leave empty for every show.'
+            description: 'The podcast show title, for example Last Call. Leave empty for the show of the newest episode.'
             use_operator: false
             operator: title_op
             operator_limit_selection: false
@@ -2199,7 +2233,7 @@ display:
       row:
         type: 'entity:node'
         options:
-          relationship: none
+          relationship: field_podcast
           view_mode: rightup_show
       defaults:
         title: false
@@ -2209,7 +2243,18 @@ display:
         relationships: false
         filters: false
         filter_groups: false
-      relationships: {  }
+        rendering_language: false
+      relationships:
+        field_podcast:
+          id: field_podcast
+          table: node__field_podcast
+          field: field_podcast
+          relationship: none
+          group_type: group
+          admin_label: Show
+          plugin_id: standard
+          required: false
+      rendering_language: '***LANGUAGE_language_interface***'
       display_description: ''
       exposed_block: true
       display_extenders: {  }
