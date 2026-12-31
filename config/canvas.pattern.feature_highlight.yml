@@ -27,12 +27,12 @@ component_tree:
   69b0d4ff-5693-4716-833f-739a9c5aa603:
     uuid: 69b0d4ff-5693-4716-833f-739a9c5aa603
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
       columns: '100'
-      gutter: 'gx-5 gy-5'
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
       margin_block_start: mt-5
@@ -46,7 +46,7 @@ component_tree:
     slot: col_1
     uuid: 78c8804d-1957-407e-92ae-cc431bccce7f
     component_id: sdc.vartheme_bs5_rightup.card-featured
-    component_version: 760a4a6c1117384e
+    component_version: 94fcfc59b14c6d12
     inputs:
       media_position: end
       media_image:

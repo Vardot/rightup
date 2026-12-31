@@ -20,7 +20,7 @@ component_tree:
   c41c397b-c04a-4cf5-aa17-436be0577a28:
     uuid: c41c397b-c04a-4cf5-aa17-436be0577a28
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 038d91867e142dd2
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
@@ -98,7 +98,7 @@ component_tree:
   a60d5fcd-d8d5-412e-9888-0b7b98d68aab:
     uuid: a60d5fcd-d8d5-412e-9888-0b7b98d68aab
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 038d91867e142dd2
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container

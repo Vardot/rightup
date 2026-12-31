@@ -19,12 +19,12 @@ component_tree:
   63f0b4b0-6dc1-4e8a-9066-811bdaea07bd:
     uuid: 63f0b4b0-6dc1-4e8a-9066-811bdaea07bd
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
       columns: 33-33-33
-      gutter: 'gx-5 gy-5'
+      gutter: 'gx-6 gy-6'
       padding_block_start: pt-5
       padding_block_end: pb-5
       margin_block_start: mt-5
@@ -137,7 +137,6 @@ component_tree:
       text:
         value: '<p>How a studio works, what it turns down and what a project really took to make.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   261234b6-9e4e-437a-a4c1-a3f3e8c6321e:
@@ -192,6 +191,5 @@ component_tree:
       text:
         value: '<p>A new conversation every week with the people behind the work.</p>'
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text

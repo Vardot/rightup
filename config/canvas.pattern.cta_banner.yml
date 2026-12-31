@@ -19,7 +19,7 @@ component_tree:
   620d4371-d5a7-4d05-947f-2474e2cf2c2a:
     uuid: 620d4371-d5a7-4d05-947f-2474e2cf2c2a
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: false
       container_type: none
@@ -61,7 +61,7 @@ component_tree:
     inputs:
       heading_text: 'Get the Work Before It’s Polished'
       level: 2
-      text_size: h1
+      text_size: display-2
       text_color: text-white
       align: text-center
     label: Heading
@@ -84,7 +84,7 @@ component_tree:
       text:
         value: '<p class="text-align-center">One email a week: studio breakdowns, process notes and the projects we are watching.</p>'
         format: canvas_html_block
-      text_size: fs-6
+      text_size: fs-4
       text_color: text-white
     label: Text
   b30f9144-27ff-4e63-a996-6ae3fd4adb8b:

@@ -19,11 +19,11 @@ component_tree:
   aa4cd243-a564-405d-83fb-27454c5db46f:
     uuid: aa4cd243-a564-405d-83fb-27454c5db46f
     component_id: sdc.vartheme_bs5_rightup.section
-    component_version: 4171719f53c41b9d
+    component_version: 3651aa5ee53ee97a
     inputs:
       bg_edge2edge: true
       container_type: container
-      gutter: gx-4 gy-4
+      gutter: 'gx-6 gy-6'
       margin_block_start: mt-5
       margin_block_end: mb-5
       vertical_alignment: align-items-stretch
@@ -75,7 +75,6 @@ component_tree:
       text:
         value: <p>The Rightup covers studios, architecture, product, branding, process and culture, reported first-hand from the people doing the work.</p>
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   6059c74a-d85c-4b0f-b537-91f3998a3988:
@@ -142,7 +141,6 @@ component_tree:
       text:
         value: <p>Read the latest reporting, interviews and process notes.</p>
         format: canvas_html_block
-      text_size: fs-6
       text_color: text-subtle-text
     label: Text
   e2f96d54-fe49-443d-ac5a-e9fa19569cb3:
