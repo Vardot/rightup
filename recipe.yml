@@ -960,7 +960,7 @@ config:
                 expose_sort_order: false
                 sort_asc_label: Asc
                 sort_desc_label: Desc
-                text_input_required: ''
+                text_input_required: '<p>Enter a keyword to search articles and podcasts.</p>'
                 text_input_required_format: content_format
                 bef:
                   general:
@@ -1033,6 +1033,13 @@ config:
                     autosubmit_textfield_delay: 500
                     autosubmit_hide: true
                     autosubmit_exposed_input: false
+                  filter:
+                    created:
+                      plugin_id: default
+                      advanced:
+                        rewrite:
+                          filter_rewrite_values: '- Any -|Any time'
+                          filter_rewrite_values_key: false
             defaults:
               exposed_form: false
             display_description: Date Published filter for the search results rail.
