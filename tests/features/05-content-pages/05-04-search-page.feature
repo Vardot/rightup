@@ -5,6 +5,14 @@ Feature: Frontend Pages - Search page
       So that I find the story I am looking for quickly.
 
   @check @local @development @staging @production
+  Scenario: Check that the search page without a keyword says what to do
+    Given I am an anonymous user
+     When I go to "/search"
+     Then I should see "Enter a keyword to search articles and podcasts."
+      And I should see "Any time"
+      And "label:visible:has-text('- Any -')" should have a count of 0
+
+  @check @local @development @staging @production
   Scenario: Check that the Category tabs start on All, with four categories at most
     Given I am an anonymous user
      When I go to "/search?keywords=client"
