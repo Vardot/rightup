@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.18] - 2027-01-01
+### Fixed
+- Follow the approved design on all pages, in the header, the footer and the brand kit. Existing sites keep
+  their pages
+  ([#3639451](https://git.drupalcode.org/project/rightup/-/work_items/3639451)).
+- Accessibility: a clear focus ring on links and buttons, a hero slider that waits for the visitor, and
+  names for links and rows of cards
+  ([#3639264](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/work_items/3639264)).
+- The text on the advertisement banner can be read
+  ([#3639450](https://git.drupalcode.org/project/rightup/-/work_items/3639450)).
+
+### Changed
+- Require Vartheme BS5 Rightup 1.0.21.
+
 ## [1.0.17] - 2026-12-30
 ### Added
 - Support languages that are written from right to left, such as Arabic and Hebrew, in every component
