@@ -2924,12 +2924,12 @@ config:
               '#title': Email
               '#title_display': invisible
               '#placeholder': 'Email Address'
-              '#autocomplete': 'off'
+              '#autocomplete': email
               '#required': true
               '#wrapper_attributes':
                 class:
                   - mb-0
-                style: 'flex:999 1 0;min-width:10rem;margin-inline-end:calc(var(--bs-border-width) * -1)'
+                style: 'flex:999 1 0;min-width:min(10rem,100%);margin-inline-end:calc(var(--bs-border-width) * -1)'
               '#attributes':
                 class:
                   - w-100

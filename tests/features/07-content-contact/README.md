@@ -14,5 +14,5 @@ FEATURES="tests/features/07-content-contact/**/*.feature" ddev yarn test:chromiu
 | --- | --- | --- |
 | `07-01-contact-us-page.feature` | Contact Us Canvas page rendering | 9 |
 | `07-02-business-contact-webform.feature` | Business Contact webform interaction on /contact-us | 5 |
-| `07-03-newsletter-webform.feature` | Newsletter form added to Home + Contact via Canvas, with back-end check | 3 |
+| `07-03-newsletter-webform.feature` | Newsletter form added to Home + Contact via Canvas, with back-end check, and twice on a topic page | 4 |
 | `07-04-form-messages.feature` | The errors of the contact form stand at its fields, and the thank-you text is in view | 2 |
