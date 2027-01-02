@@ -45,6 +45,15 @@ Feature: Frontend Pages - News Listing Page
       And the "Chiara Romano" byline and the Share links should sit on one row
 
   @check @local @development @staging @production
+  Scenario: Check that the author of an article leads to the page of the author
+    Given I am an anonymous user
+     When I go to "/news/architecture-unease-how-brutalism-became-beautiful-again"
+      And wait
+      And I click "Chiara Romano"
+      And wait
+     Then I should see "Chiara Romano" in the "h1" element
+
+  @check @local @development @staging @production
   Scenario: Check that an article page shows the caption of its image
     Given I am an anonymous user
      When I go to "/news/architecture-unease-how-brutalism-became-beautiful-again"

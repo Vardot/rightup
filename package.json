@@ -19,6 +19,6 @@
   },
   "devDependencies": {
     "eslint": "^9.0.0",
-    "@vardot/varbase-e2e": "^2.0.8"
+    "@vardot/varbase-e2e": "^2.0.10"
   }
 }

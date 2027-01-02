@@ -1530,16 +1530,14 @@ config:
             slot: content
           af0e1c2d-76ab-5a1c-94d6-3f8a22b9dc2a:
             uuid: af0e1c2d-76ab-5a1c-94d6-3f8a22b9dc2a
-            component_id: sdc.vartheme_bs5_rightup.byline
-            component_version: fdaa6a81fc196ff8
+            component_id: block.views_block.rightup_news-author
+            component_version: 690c6d5392828730
             inputs:
-              author:
-                sourceType: entity-field
-                expression: ℹ︎␜entity:node:news␝uid␞␟entity␜␜entity:user␝name␞␟value
-              size: fs-6
-              text_color: text-body
-              show_prefix: false
-              font_weight: fw-medium
+              label: 'News: Author'
+              label_display: '0'
+              views_label: ''
+              items_per_page: null
+              exposed: {}
             parent_uuid: 652f2893-9f52-51b3-9aa0-d6fa35ec08cb
             slot: content
           0c25c8b6-326d-5881-b5d2-2bdde61064e7:
@@ -2185,6 +2183,7 @@ config:
         - 'view podcast_episode revisions'
     user.role.site_admin:
       grantPermissions:
+        - 'administer brand kit'
         - 'create podcast content'
         - 'delete any podcast content'
         - 'delete own podcast content'

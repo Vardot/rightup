@@ -85,7 +85,8 @@ Then(/^(?:the page should have|(?:I |we )*should have) a working footer$/, async
   if (!text.includes('Accessibility')) throw friendly('Footer is missing the "Accessibility" link.', 'Check the Footer menu in the Canvas Footer region.');
 
   // Footer credit text (one per line):
-  if (!text.includes('The Rightup')) throw friendly('Footer is missing the "The Rightup" credit line.');
+  const credit = `©${new Date().getFullYear()}, The Rightup`;
+  if (!text.includes(credit)) throw friendly(`Footer is missing the "${credit}" credit line.`);
   if (!text.includes('All Rights Reserved')) throw friendly('Footer is missing the "All Rights Reserved" credit line.');
 
   // Social media menu profiles - full links (one per line):
