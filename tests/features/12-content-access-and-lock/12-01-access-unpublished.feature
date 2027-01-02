@@ -25,6 +25,7 @@ Feature: Content Management - Access Unpublished
      When I fill in "Test Unpublished News Post" for "Title"
       And I fill in "Test description for unpublished news post." for "#edit-field-description-0-value" by attr
       And I select "Culture" from "Categories"
+      And I add the "Museum gallery room" image as the featured image
       And I scroll to the bottom
       And I press the "Save" button
       And wait

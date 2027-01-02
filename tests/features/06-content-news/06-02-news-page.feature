@@ -67,3 +67,13 @@ Feature: Frontend Pages - News Listing Page
       And I fill in the field "#edit-field-description-0-value" with "One tram, nine makers, a single route."
       And I try to save the content
      Then saving should be refused because "Categories" is required
+
+  @check @local @development @staging @production
+  Scenario: Check that a news post is not saved until it is given a picture
+    Given I am a logged in user with the "Content editor" user
+     When I go to "/node/add/news"
+      And I fill in "Title" with "A Pop-Up on the Night Tram"
+      And I fill in the field "#edit-field-description-0-value" with "One tram, nine makers, a single route."
+      And I select "Culture" from "Categories"
+      And I try to save the content
+     Then saving should be refused because "Featured image" is required

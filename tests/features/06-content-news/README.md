@@ -12,6 +12,6 @@ FEATURES="tests/features/06-content-news/**/*.feature" ddev yarn test:chromium
 
 | Feature file | Description | Scenarios |
 | --- | --- | --- |
-| `06-02-news-page.feature` | Frontend Pages - News Listing Page | 8 |
+| `06-02-news-page.feature` | Frontend Pages - News Listing Page | 9 |
 
-**Total: 8 scenarios across 1 feature file.**
+**Total: 9 scenarios across 1 feature file.**

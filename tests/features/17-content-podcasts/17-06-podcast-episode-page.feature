@@ -22,7 +22,7 @@ Feature: Frontend Pages - Podcast episode page
      When I go to "/podcasts/last-call/no-straight-walls"
      Then the "listen on" should list 5 items
       And the episode should offer every platform of the "Last Call" podcast, in order
-      And the "RSS" link in the "listen on" should go to "/podcasts/feed"
+      And "a[href^='/podcasts/feed/']" should have a count of 1
 
   @check @local @development @staging @production
   Scenario: Check that the audio player plays and pauses the episode
@@ -109,3 +109,4 @@ Feature: Frontend Pages - Podcast episode page
       And I should see "Email"
       And I should see "Subscribe"
       And the "more podcasts" should list 3 podcasts
+      And the "more podcasts" should not list "Last Call"

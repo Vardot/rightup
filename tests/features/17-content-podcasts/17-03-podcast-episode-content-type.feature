@@ -30,6 +30,15 @@ Feature: Content Structure - Podcast episode content type
      Then the media library should offer only the "Image" media type
 
   @check @local @development @staging @production
+  Scenario: Check that remote audio comes only from the services that the player knows
+    Given I am a logged in user with the "Content editor" user
+     When I go to "/node/add/podcast_episode"
+      And I open the "Audio" tab of the content form
+      And I open the "field_audio" media library
+      And I click on the element ".ui-dialog a[data-title='Remote audio']"
+     Then eventually I should see "Allowed providers: SoundCloud, Spotify, Apple Podcasts." within 20 seconds
+
+  @check @local @development @staging @production
   Scenario: Check that a podcast episode is not saved until it is given a podcast
     Given I am a logged in user with the "Content editor" user
      When I go to "/node/add/podcast_episode"
@@ -95,3 +104,21 @@ Feature: Content Structure - Podcast episode content type
       And I should see "10 Episodes" in the "episode count"
      When I go to "/podcasts"
      Then the "Office Hours" podcast card should show "10 Episodes"
+
+  @check @local @development @staging
+  Scenario: Check that an episode without audio stays out of the Podcasts section of the home page
+    Given I am a logged in user with the "Content editor" user
+     When I go to "/node/add/podcast_episode"
+      And I fill in "Title" with "Sketchbooks on the Night Bus"
+      And I fill in "Podcast" with "Last Call"
+      And I fill in "Summary" with "Why three illustrators still draw on the commute home."
+      And I add the "Microphone with headphones" image as the cover art
+      And I select "Published" from "Save as"
+      And I open the "Audio" tab of the content form
+      And I fill in "Episode number" with "20"
+      And I save the content
+     Then I should see "Episode 20"
+     When I am an anonymous user
+      And I go to "/"
+     Then the "podcast episodes" should list 3 episodes
+      And the "podcast episodes" should not list "Sketchbooks on the Night Bus"

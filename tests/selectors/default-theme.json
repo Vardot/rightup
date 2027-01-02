@@ -16,7 +16,7 @@
     "episode count": ".view-id-podcast_episodes.view-display-id-count_by_podcast",
     "more episodes": ".block-views-blockpodcast-episodes-more-by-podcast",
     "listen on": ".podcast-platforms",
-    "audio player": ".audio-player-local",
+    "audio player": ".audio-player-remote",
     "audio transcript": ".read-more",
     "share": "nav.webshare",
     "episode details": ".view-id-podcast_episodes.view-display-id-details",

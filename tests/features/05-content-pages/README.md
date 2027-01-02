@@ -15,10 +15,10 @@ FEATURES="tests/features/05-content-pages/**/*.feature" ddev yarn test:chromium
 | `05-01-utility-page-permissions.feature` | Content Structure - Utility Page | 8 |
 | `05-02-standard-breadcrumbs.feature` | Content Structure - Standard Breadcrumbs | 2 |
 | `05-03-category-landing-pages.feature` | Frontend Pages - Category landing pages | 9 |
-| `05-04-search-page.feature` | Frontend Pages - Search page | 11 |
+| `05-04-search-page.feature` | Frontend Pages - Search page | 13 |
 | `05-05-search-page-accessibility.feature` | Quality - Search page accessibility | 7 |
 
-**Total: 37 scenarios across 5 feature files.**
+**Total: 39 scenarios across 5 feature files.**
 
 ## Notes
 

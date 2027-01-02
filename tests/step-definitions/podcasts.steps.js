@@ -264,7 +264,8 @@ Then(/^the episode should offer every platform of the "([^"]+)" podcast, in orde
   const want = demoListenLinks(title);
   if (!want.length) throw friendly({ action: 'find the Listen on links of', target: title, hint: 'No such podcast in content/node.' });
   const got = await region(this, 'listen on').locator('a').evaluateAll((as) => as.map((a) => ({
-    uri: a.origin === location.origin ? a.pathname : a.href.replace(/\/$/, ''),
+    // The link to the feed ends with the ID of the podcast.
+    uri: a.origin === location.origin ? a.pathname.replace(/^(\/podcasts\/feed)\/\d+$/, '$1') : a.href.replace(/\/$/, ''),
     // The theme adds a visually hidden new-tab hint to external links; the platform name is what is compared.
     title: a.textContent.replace(/\s+/g, ' ').trim().replace(/ \(opens in a new tab\)$/, ''),
   })));
@@ -514,15 +515,15 @@ Then(/^the media library should offer only the "([^"]+)" media type$/, async fun
 });
 
 /**
- * Pick an image from the media library as the Cover art of the content form.
+ * Pick an image from the media library as the picture of the content form.
  *
  * Example #1: When I add the "Microphone with headphones" image as the cover art
  * Example #2: And I add the "Microphone with headphones" image as the cover art
- * Example #3: When we add the "Museum gallery room" image as the cover art
- * Example #4: And I add the "Green grid poster" image as the cover art
+ * Example #3: When we add the "Museum gallery room" image as the featured image
+ * Example #4: And I add the "Green grid poster" image as the featured image
  * Example #5: Given I add the "Mirrored corridor" image as the cover art
  */
-When(/^(?:I |we )*add the "([^"]+)" image as the cover art$/, { timeout: 120000 }, async function (name) {
+When(/^(?:I |we )*add the "([^"]+)" image as the (cover art|featured image)$/, { timeout: 120000 }, async function (name, label) {
   const page = this.page;
   const budget = budgetOf(this);
   const dialog = page.locator('.ui-dialog .media-library-view').first();
@@ -549,7 +550,7 @@ When(/^(?:I |we )*add the "([^"]+)" image as the cover art$/, { timeout: 120000 
   await page.locator('.ui-dialog-buttonpane button').filter({ hasText: 'Insert selected' }).first().click();
   await dialog.waitFor({ state: 'detached', timeout: 30000 }).catch(() => {});
   await smartSettle(page, budget);
-  const chosen = page.locator('fieldset.js-media-library-widget').filter({ hasText: 'Cover art' }).locator('.js-media-library-item');
+  const chosen = page.locator('fieldset.js-media-library-widget').filter({ hasText: new RegExp(label, 'i') }).locator('.js-media-library-item');
   await chosen.first().waitFor({ state: 'attached', timeout: 20000 });
 });
 

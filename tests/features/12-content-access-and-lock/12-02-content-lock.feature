@@ -14,6 +14,7 @@ Feature: Content Management - Content Lock
      When I fill in "Test Content Lock News Post" for "Title"
       And I fill in "Test description for content lock news post." for "#edit-field-description-0-value" by attr
       And I select "Culture" from "Categories"
+      And I add the "Museum gallery room" image as the featured image
       And I scroll to the bottom
       And I submit by id "edit-submit"
       And wait

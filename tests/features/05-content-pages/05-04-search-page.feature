@@ -10,7 +10,17 @@ Feature: Frontend Pages - Search page
      When I go to "/search"
      Then I should see "Enter a keyword to search articles and podcasts."
       And I should see "Any time"
+      And "main h2:visible:text-is('Category')" should have a count of 0
+      And "main h2:visible:text-is('Content Type')" should have a count of 0
       And "label:visible:has-text('- Any -')" should have a count of 0
+
+  # The main pages are Canvas pages, listed with the same card.
+  @check @local @development @staging @production
+  Scenario: Check that the search finds a main page of the site
+    Given I am an anonymous user
+     When I go to "/search?keywords=contact"
+     Then ".view-display-id-results_block .views-row:first-child .card h2" should have text "Contact Us"
+      And ".view-display-id-results_block .views-row:first-child a.stretched-link[href='/contact-us']" should have a count of 1
 
   @check @local @development @staging @production
   Scenario: Check that the Category tabs start on All, with four categories at most

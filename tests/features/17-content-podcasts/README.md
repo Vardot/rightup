@@ -19,14 +19,14 @@ FEATURES="tests/features/17-content-podcasts/**/*.feature" ddev yarn test:chromi
 | --- | --- | --- |
 | `17-01-podcast-permissions.feature` | Content Structure - Podcast and Podcast episode permissions | 16 |
 | `17-02-podcast-content-type.feature` | Content Structure - Podcast content type | 5 |
-| `17-03-podcast-episode-content-type.feature` | Content Structure - Podcast episode content type | 6 |
+| `17-03-podcast-episode-content-type.feature` | Content Structure - Podcast episode content type | 8 |
 | `17-04-podcasts-page.feature` | Frontend Pages - Podcasts page | 8 |
 | `17-05-podcast-show-page.feature` | Frontend Pages - Podcast show page | 8 |
 | `17-06-podcast-episode-page.feature` | Frontend Pages - Podcast episode page | 10 |
 | `17-07-podcasts-accessibility.feature` | Quality - Podcasts accessibility | 8 |
 | `17-08-podcasts-responsive.feature` | Frontend Pages - Podcasts on a phone | 3 |
 
-**Total: 64 scenarios across 8 feature files.**
+**Total: 66 scenarios across 8 feature files.**
 
 ## Notes
 

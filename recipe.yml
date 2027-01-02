@@ -36,6 +36,9 @@ config:
     # have to be filled in.
     field.field.node.news.field_news_categories:
       setRequired: true
+    # Without a picture the lead story leaves a large empty area.
+    field.field.node.news.field_featured_image:
+      setRequired: true
     field.field.node.podcast_episode.field_episode_number:
       setRequired: true
     # Canvas makes a component for every block as soon as the block exists, and
@@ -342,14 +345,15 @@ config:
               justify_content: justify-content-start
           2dfaf4b9-0ca0-578a-b001-cb68a728c6c3:
             uuid: 2dfaf4b9-0ca0-578a-b001-cb68a728c6c3
-            component_id: sdc.vartheme_bs5_rightup.audio-player-local
-            component_version: de925c16eca13054
+            component_id: sdc.vartheme_bs5_rightup.audio-player-remote
+            component_version: 819d7e678c6c2129
             parent_uuid: 1e04eebd-89a4-530e-9d4f-c73e86fe5300
             slot: content
             inputs:
-              audio_url:
+              # An uploaded file, or the address at SoundCloud, Spotify or Apple Podcasts.
+              url:
                 sourceType: entity-field
-                expression: ℹ︎␜entity:node:podcast_episode␝field_audio␞␟entity␜␜entity:media:audio␝field_media_audio_file␞␟entity␜␜entity:file␝uri␞␟value
+                expression: ℹ︎␜entity:node:podcast_episode␝field_audio␞␟entity␜[␜entity:media:audio␝field_media_audio_file␞␟entity␜␜entity:file␝uri␞␟url][␜entity:media:remote_audio␝field_media_oembed_audio␞␟value]
               autoplay: false
               loop: false
               preload: none
@@ -649,6 +653,13 @@ config:
     field.field.media.image.field_media_image:
       simpleConfigUpdate:
         settings.title_field: true
+    # The player of an episode knows these three services.
+    media.type.remote_audio:
+      simpleConfigUpdate:
+        source_configuration.providers:
+          - SoundCloud
+          - Spotify
+          - 'Apple Podcasts'
     # The contact form lives in a Canvas page. There its Ajax submit gets the
     # whole page back and shows "Oops, something went wrong", and a redirect
     # confirmation throws inside the component and renders as an error. Submit
@@ -682,6 +693,7 @@ config:
           plugin_id: search_api_options
           operator: or
           value:
+            entity:canvas_page: entity:canvas_page
             entity:node: entity:node
           group: 1
           exposed: false
@@ -812,7 +824,7 @@ config:
             group_type: group
             admin_label: ''
             plugin_id: search_api
-            order: ASC
+            order: DESC
             expose:
               label: ''
               field_identifier: ''
@@ -939,16 +951,49 @@ config:
                   last: Last »
                 quantity: 9
             row:
-              type: search_api
+              type: fields
               options:
+                default_field_elements: false
+                hide_empty: true
+            # Content shows in its view mode. A Canvas page has no view modes,
+            # the theme makes its card from the title and the description.
+            fields:
+              search_api_rendered_item:
+                id: search_api_rendered_item
+                table: search_api_index_content
+                field: search_api_rendered_item
+                plugin_id: search_api_rendered_item
+                label: ''
                 view_modes:
                   entity:canvas_page:
-                    canvas_page: default
+                    canvas_page: ''
                   entity:node:
                     news: search_result
                     page: search_result
                     podcast: search_result
                     podcast_episode: search_result
+              title_1:
+                id: title_1
+                table: search_api_datasource_content_entity_canvas_page
+                field: title
+                entity_type: canvas_page
+                plugin_id: search_api_field
+                label: ''
+                element_type: h3
+                field_rendering: false
+                fallback_handler: search_api
+                fallback_options:
+                  link_to_item: true
+              description:
+                id: description
+                table: search_api_datasource_content_entity_canvas_page
+                field: description
+                entity_type: canvas_page
+                plugin_id: search_api_field
+                label: ''
+                element_type: p
+                field_rendering: false
+                fallback_handler: search_api
             # The sort shows as links, so changing it keeps the chosen category.
             exposed_form:
               type: bef
@@ -984,6 +1029,7 @@ config:
             defaults:
               pager: false
               row: false
+              fields: false
               exposed_form: false
               exposed_block: false
             display_description: The results listing, placed on the Canvas search page beside the facet rail.
@@ -1076,10 +1122,6 @@ config:
             - search_api_list:content
     search_api.index.content:
       simpleConfigUpdate:
-        # Index on cron, not on save. The install imports this recipe's content
-        # before the active theme has been rebuilt, so indexing it inline renders
-        # every node under the theme the request started with.
-        options.index_directly: false
         # Content Type facets on the node bundle and Date Published filters on
         # the authored date, so both have to be in the index.
         field_settings.type:
@@ -1287,6 +1329,25 @@ config:
         display.default.display_options.style.options.component_id: vartheme_bs5_rightup:views-view-grid
         display.default.display_options.style.options.prop_mappings.grid_utility_classes: gx-6 gy-6
         display.more.display_options.style.options.component_id: vartheme_bs5_rightup:card-slider
+        # The ECA model "rightup_more_podcasts" sets the podcast of an episode here.
+        display.default.display_options.filters.nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          relationship: none
+          group_type: group
+          admin_label: 'Not this podcast'
+          entity_type: node
+          entity_field: nid
+          plugin_id: numeric
+          operator: '!='
+          value:
+            min: ''
+            max: ''
+            value: '0'
+          group: 1
+          exposed: false
+          is_grouped: false
         display.more.display_options.style.options.rows_slot: cards
         display.more.display_options.style.options.prop_mappings:
           id: more-podcasts
