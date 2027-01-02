@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.19] - 2027-01-02
+### Fixed
+- The search page says what to do when no keyword is given, and the date filter starts with "Any time"
+  ([#3639453](https://git.drupalcode.org/project/rightup/-/work_items/3639453)).
+- Add descriptions and pictures for sharing to the main pages
+  ([#3639454](https://git.drupalcode.org/project/rightup/-/work_items/3639454)).
+- Fix remote audio in episodes, stories that were listed twice, and the search for new content and main
+  pages
+  ([#3639455](https://git.drupalcode.org/project/rightup/-/work_items/3639455)).
+- Fix the newsletter field that left the screen with large text
+  ([#3639456](https://git.drupalcode.org/project/rightup/-/work_items/3639456)).
+- The author of a story links to the author page, the footer shows the current year, and a Site Admin may
+  edit the brand kit
+  ([#3639457](https://git.drupalcode.org/project/rightup/-/work_items/3639457)).
+
+### Changed
+- Require the newest releases of the Varbase recipes and the theme.
+
 ## [1.0.18] - 2027-01-01
 ### Fixed
 - Follow the approved design on all pages, in the header, the footer and the brand kit. Existing sites keep
