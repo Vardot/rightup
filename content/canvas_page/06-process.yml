@@ -6,6 +6,8 @@ _meta:
   depends:
     4906f0d7-0353-4d54-9837-086dd60336a9: file
     81a56c89-31ab-4e1b-8c23-35a1f712c03c: media
+    136d7d91-4a18-4fc8-b65a-2db144b77240: file
+    48c9fc14-4475-4ba5-b11e-f0d4c7bd492d: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Process
+  description:
+  - value: 'How design work gets done: briefs, sketches, pitches, feedback and client meetings.'
+  image:
+  - entity: 48c9fc14-4475-4ba5-b11e-f0d4c7bd492d
   components:
   - uuid: a30adebd-555f-5ed2-8acc-e7865ffb070f
     component_id: sdc.vartheme_bs5_rightup.section

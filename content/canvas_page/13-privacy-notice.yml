@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: 'Privacy Notice'
+  description:
+  - value: 'How this site collects, uses and stores personal data, and which cookies it sets.'
   components:
   - uuid: 05bb2862-ae43-52c8-9619-7eb483476112
     component_id: sdc.vartheme_bs5_rightup.section
@@ -48,7 +50,7 @@ default:
     component_id: sdc.vartheme_bs5_rightup.text
     inputs:
       text:
-        value: '<p><strong>Draft for demo only.</strong> This privacy notice is placeholder text. Editors must edit it and replace it with this site''s own privacy statement before launch.</p><p>How this site collects, uses and stores personal data. Replace this page with your own privacy notice before launch.</p>'
+        value: '<p><strong>Draft for demo only.</strong> This privacy notice is placeholder text. Editors must edit it and replace it with this site''s own privacy statement before launch.</p><p>How this site collects, uses and stores personal data, and which cookies it sets. Replace this page with your own privacy notice before launch.</p>'
         format: canvas_html_block
       text_color: text-body
   path:

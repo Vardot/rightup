@@ -690,7 +690,7 @@ workflow:
       - SUITE: "15-quality-a"
         FEATURES_GLOB: "tests/features/15-quality/15-{02,05}-*.feature"
       - SUITE: "15-quality-b"
-        FEATURES_GLOB: "tests/features/15-quality/15-{01,03,04}-*.feature"
+        FEATURES_GLOB: "tests/features/15-quality/15-{01,03,04,06}-*.feature"
       - SUITE: "17-content-podcasts-a"
         FEATURES_GLOB: "tests/features/17-content-podcasts/17-{01,02}-*.feature"
       - SUITE: "17-content-podcasts-b"

@@ -13,6 +13,10 @@ default:
   - target_id: 1
   title:
   - value: About Us
+  description:
+  - value: 'The Rightup is an independent magazine about design and architecture. Read what we cover, who writes it and how often we publish.'
+  image:
+  - entity: 539f71e6-b97d-4900-872b-80d3a10ae9d2
   components:
   - uuid: 3077ebb5-5289-5ef4-afc5-39f5055da534
     component_id: sdc.vartheme_bs5_rightup.section

@@ -6,6 +6,8 @@ _meta:
   depends:
     4906f0d7-0353-4d54-9837-086dd60336a9: file
     81a56c89-31ab-4e1b-8c23-35a1f712c03c: media
+    bcf5d0ac-e23f-4bc5-bbe1-43165a9bdb76: file
+    f99ee5a2-64b7-49b2-b31c-d9409afe3c08: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Branding
+  description:
+  - value: 'Logos, typefaces and brand identities, and how studios arrived at them.'
+  image:
+  - entity: f99ee5a2-64b7-49b2-b31c-d9409afe3c08
   components:
   - uuid: c23b9219-5384-5448-980f-f6324abfaab0
     component_id: sdc.vartheme_bs5_rightup.section

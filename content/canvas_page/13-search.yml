@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: Search
+  description:
+  - value: 'Search the stories, podcasts and pages of The Rightup by category, content type and date.'
   components:
   - uuid: fad6b558-0e31-5052-8ae1-f122766f1842
     component_id: sdc.vartheme_bs5_rightup.section

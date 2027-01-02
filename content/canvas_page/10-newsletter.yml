@@ -3,6 +3,9 @@ _meta:
   entity_type: canvas_page
   uuid: 57e4fc88-35a3-5d77-8d72-b507d1be954d
   default_langcode: en
+  depends:
+    f1a802c8-7cc9-4413-ba6a-5d18dd8aeabd: file
+    8235799f-3a5b-4c70-958d-df36f4bdcd44: media
 default:
   status:
   - value: true
@@ -10,6 +13,10 @@ default:
   - target_id: 1
   title:
   - value: Newsletter
+  description:
+  - value: 'One email a week from The Rightup: studio breakdowns, process notes and early access to new Last Call episodes.'
+  image:
+  - entity: 8235799f-3a5b-4c70-958d-df36f4bdcd44
   components:
   - uuid: 0a619cdd-3edd-5bc1-82c7-356e62d8ea8b
     component_id: sdc.vartheme_bs5_rightup.section

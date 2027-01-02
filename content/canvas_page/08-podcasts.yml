@@ -23,6 +23,10 @@ default:
   - target_id: 1
   title:
   - value: Podcasts
+  description:
+  - value: 'Every show from The Rightup in one place: studio interviews, site walks and process notes. New episodes every week.'
+  image:
+  - entity: 1bbdc230-2b35-45e4-9cbe-a98c374aaaa4
   components:
   - uuid: 8c8c5fd1-6317-5b2b-a692-fea1f09f5d59
     component_id: sdc.vartheme_bs5_rightup.section

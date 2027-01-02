@@ -6,6 +6,8 @@ _meta:
   depends:
     4906f0d7-0353-4d54-9837-086dd60336a9: file
     81a56c89-31ab-4e1b-8c23-35a1f712c03c: media
+    487ba764-acc1-49c3-b351-377129c5eadb: file
+    05874fa4-b6c6-4bd0-8daf-3c3830f6888c: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Product
+  description:
+  - value: 'Product design stories: chairs, lamps, kettles and the decisions that shaped them.'
+  image:
+  - entity: 05874fa4-b6c6-4bd0-8daf-3c3830f6888c
   components:
   - uuid: 13bff5ae-93a4-54ed-835b-4389532e8aca
     component_id: sdc.vartheme_bs5_rightup.section

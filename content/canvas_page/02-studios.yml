@@ -6,6 +6,8 @@ _meta:
   depends:
     4906f0d7-0353-4d54-9837-086dd60336a9: file
     81a56c89-31ab-4e1b-8c23-35a1f712c03c: media
+    f117db62-0c4c-4cd6-a00f-99be644de182: file
+    d03fc580-a33e-4a2f-8334-21f688b3fc5f: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Studios
+  description:
+  - value: 'Stories from inside design studios: how they start, how they work and which clients they turn down.'
+  image:
+  - entity: d03fc580-a33e-4a2f-8334-21f688b3fc5f
   components:
   - uuid: a64ad8e1-1dfc-58d1-b524-37a3bc25a732
     component_id: sdc.vartheme_bs5_rightup.section

@@ -17,5 +17,6 @@ FEATURES="tests/features/15-quality/**/*.feature" ddev yarn test:chromium
 | `15-03-performance.feature` | Quality - Performance budgets | 6 |
 | `15-04-accessibility-structure.feature` | Quality - Accessibility structure | 47 |
 | `15-05-component-versions.feature` | Quality - Component versions | 7 |
+| `15-06-search-engines.feature` | Quality - Search engines | 10 |
 
-**Total: 117 scenarios across 5 feature files.**
+**Total: 127 scenarios across 6 feature files.**

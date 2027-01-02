@@ -6,6 +6,8 @@ _meta:
   depends:
     b5154ddf-cc48-41af-9911-b49b351c5517: file
     8c3b5cff-ace6-45ab-9613-3c34007fea48: media
+    79c7c9b9-254b-4e61-96a8-0d6ef65ef8df: file
+    02f79969-1865-4c03-9920-488972ff170d: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Home
+  description:
+  - value: 'Design news before it''s polished: studios, architecture, product, branding, process and culture, with podcasts and a weekly newsletter.'
+  image:
+  - entity: 02f79969-1865-4c03-9920-488972ff170d
   components:
   - uuid: a20becc6-5e31-5b4a-acc3-49824a6f1f5b
     component_id: sdc.vartheme_bs5_rightup.section

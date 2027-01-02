@@ -6,6 +6,8 @@ _meta:
   depends:
     4906f0d7-0353-4d54-9837-086dd60336a9: file
     81a56c89-31ab-4e1b-8c23-35a1f712c03c: media
+    aa25aa6a-9ab1-4071-a993-f859690ccbf3: file
+    afe93cbe-b34e-46e2-9a7e-45ff6424e105: media
 default:
   status:
   - value: true
@@ -13,6 +15,10 @@ default:
   - target_id: 1
   title:
   - value: Architecture
+  description:
+  - value: 'Buildings and the ideas behind them: new designs, reused materials and old places with a new purpose.'
+  image:
+  - entity: afe93cbe-b34e-46e2-9a7e-45ff6424e105
   components:
   - uuid: 1c2877c5-1e86-59d6-9d9f-97c68d414924
     component_id: sdc.vartheme_bs5_rightup.section

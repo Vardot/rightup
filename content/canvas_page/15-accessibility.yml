@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: 'Accessibility'
+  description:
+  - value: 'This site aims to meet WCAG 2.2 AA, the guidelines for accessible web content.'
   components:
   - uuid: 4bb5e16c-fdd0-5e16-9af2-0c40e7d1fab0
     component_id: sdc.vartheme_bs5_rightup.section

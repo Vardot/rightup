@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: Contact Us
+  description:
+  - value: 'Send The Rightup a question, a pitch, a correction or a partnership idea. We read everything.'
   components:
   - uuid: 0726c4e6-2caa-5eb9-92c0-5d536a31e055
     component_id: sdc.vartheme_bs5_rightup.section

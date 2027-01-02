@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: 'Advertise'
+  description:
+  - value: 'Reach the studios, architects and designers who read The Rightup.'
   components:
   - uuid: 67ba8ca4-a7d3-59bb-b303-5e9402150509
     component_id: sdc.vartheme_bs5_rightup.section

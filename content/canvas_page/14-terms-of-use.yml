@@ -10,6 +10,8 @@ default:
   - target_id: 1
   title:
   - value: 'Terms of Use'
+  description:
+  - value: 'The terms readers agree to when they use this site.'
   components:
   - uuid: ae063338-54d3-5e8d-9633-34eec3fe7cba
     component_id: sdc.vartheme_bs5_rightup.section
